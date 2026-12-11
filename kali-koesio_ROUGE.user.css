@@ -592,5 +592,13 @@ html body button:hover {
     background: var(--violet-btn-hover) !important;
     box-shadow: 0 3px 8px rgba(60, 40, 90, 0.28) !important;
 }
+
+/* ---- Badge « Réponse client » : bien visible ---- */
+span.badge.badge-status501 {
+    background-color: #d92d2d !important;
+    border: 1px solid #a81c1c !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
 /* ---- FINNNNNNNNN ---- */
 }
