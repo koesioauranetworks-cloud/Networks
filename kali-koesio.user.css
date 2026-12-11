@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème
 @namespace    koesio
-@version      1.1.0
+@version      1.1.1
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio.user.css
@@ -333,11 +333,15 @@ html body input[name="cancel"] {
     font-weight: 600 !important;
 }
 
-/* Annuler : gris un peu plus foncé pour le contraste */
-html body input.button-cancel,
-html body input[name="cancel"] {
-    background: #77726a !important;
-    border-color: #5f5b54 !important;
+/* Annuler : fond blanc, texte et contour rouges */
+html body input.button.button-cancel[name="cancel"] {
+    background: #ffffff !important;
+    color: #c62828 !important;
+    -webkit-text-fill-color: #c62828 !important;
+    border: 1px solid #c62828 !important;
+}
+html body input.button.button-cancel[name="cancel"]:hover {
+    background: #fdecea !important;
 }
 
 /* ---- Corps des messages : hauteur adaptée au contenu ---- */
