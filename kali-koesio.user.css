@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème
 @namespace    koesio
-@version      1.1.2
+@version      1.2
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio.user.css
@@ -16,6 +16,19 @@
     --bg: #f3f4f7;       /* fond principal : gris très clair */
     --bg-2: #e9eaef;     /* menu gauche, barre d'outils éditeur */
     --bg-3: #dcdee6;     /* survol */
+    --text: #222222;
+    --border: #d3d6de;
+    --link: #1f4e99;
+    --head: #e2574c;     /* bandeaux rouges */
+    --violet: #6a4c86;   /* barre du haut, boutons, cartes */
+    --font: roboto, arial, tahoma, verdana, helvetica, sans-serif;
+}
+/* ===== Palette ===== */
+:root {
+    --bg: #f3f4f7;       /* fond principal : gris très clair */
+    --bg-2: #e9eaef;     /* barre d'outils éditeur, lignes de listes */
+    --bg-3: #dcdee6;     /* survol */
+    --menu-bg: #f8f8fb;  /* menu de gauche, du haut en bas */
     --text: #222222;
     --border: #d3d6de;
     --link: #1f4e99;
@@ -53,13 +66,6 @@ input, select, textarea {
 #id-top { background-color: var(--violet) !important; }
 #id-top input { background: #faf6ec !important; color: var(--text) !important; }
 
-/* Bloc imprimer / aide / version */
-#id-top .login_block_other,
-#id-top .login_block_other * {
-    color: #3a3a3a !important;
-    background: transparent !important;
-}
-
 /* Menus déroulants (profil, recherche, favoris) */
 html body #id-top .dropdown-menu,
 html body #id-top .dropdown-content,
@@ -88,24 +94,218 @@ html body #id-top .dropdown-content a[class*="button"] {
     border-radius: 4px !important;
 }
 
-/* ===== Menu de gauche ===== */
-#id-left, .side-nav, .side-nav-vert, .vmenu {
-    background: var(--bg-2) !important;
-    color: var(--text) !important;
+/* ===== Bloc imprimer / aide / version ===== */
+
+/* Fond du bloc : même gris que le menu */
+html body .login_block,
+html body .login_block_other,
+html body .login_block_tools,
+html body #id-top .login_block,
+html body #id-top .login_block_other,
+html body #id-top .login_block_tools,
+html body #id-left .login_block,
+html body #id-left .login_block_other {
+    background: var(--menu-bg) !important;
+    background-color: var(--menu-bg) !important;
 }
-#id-left { border-right: 1px solid var(--border) !important; }
+
+/* Icônes : pastilles rondes violettes, icône blanche (légèrement remontées) */
+html body #id-top .login_block_other a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
+    position: relative !important;
+    top: -6px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 4px !important;
+    padding: 0 !important;
+    background-color: var(--violet) !important;
+    border: 1.5px solid var(--violet) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55) !important;
+    transition: background-color 0.18s ease !important;
+}
+html body #id-top .login_block_other a:hover {
+    background-color: #55386f !important;
+    border-color: #55386f !important;
+}
+html body #id-top .login_block_other a,
+html body #id-top .login_block_other a i,
+html body #id-top .login_block_other a span,
+html body #id-top .login_block_other a [class*="fa"],
+html body #id-top .login_block_other a [class*="picto"] {
+    color: #ffffff !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+}
+html body #id-top .login_block_other a img {
+    filter: brightness(0) invert(1) !important;
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* Numéro de version : UNE seule pastille lavande */
+html body #id-top .login_block_other .aversion,
+html body #id-top .login_block_other > span:not([class*="fa"]):not([class*="picto"]) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
+    position: relative !important;
+    top: -6px !important;
+    height: 26px !important;
+    padding: 0 12px !important;
+    background-color: #ece6f7 !important;
+    border: 1px solid #cfc3e6 !important;
+    border-radius: 13px !important;
+    color: #4a3470 !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+}
+/* Éléments à l'intérieur de la pastille : ni fond ni contour (évite le double contour) */
+html body #id-top .login_block_other span span {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    color: #4a3470 !important;
+    font-size: 13px !important;
+}
+
+/* ===== Menu de gauche ===== */
 #id-left *, .side-nav-vert * { background-color: transparent !important; }
 #id-left a, #id-left a:visited { color: var(--link) !important; }
-#id-left .menu_titre, #id-left .menu_titre a,
-#id-left a.vmenu, #id-left span.vmenu {
-    color: #3b2a5c !important;
-    font-weight: 600 !important;
+
+/* Colonne : même fond du haut en bas */
+html body #id-left,
+html body .side-nav,
+html body .side-nav-vert,
+html body #id-left .vmenu,
+html body #id-left div.vmenu,
+html body #id-left .blockvmenu,
+html body #id-left .menu_top,
+html body #id-left > div {
+    background: var(--menu-bg) !important;
+    background-color: var(--menu-bg) !important;
 }
-#id-left .menu_contenu:hover {
-    background: var(--bg-3) !important;
-    border-radius: 4px;
+html body #id-left {
+    border-right: 1px solid #e3e5ec !important;
+    box-shadow: 2px 0 8px rgba(40, 30, 70, 0.05) !important;
 }
-#id-left div.blockvmenu { border-color: var(--border) !important; }
+
+/* Police, sans toucher aux icônes */
+html body #id-left,
+html body #id-left *:not(i):not(img):not([class*="fa"]):not([class*="picto"]):not([class*="icon"]) {
+    font-family: var(--font) !important;
+}
+
+/* Blocs et séparateur entre sections */
+html body #id-left div.blockvmenu {
+    border: none !important;
+    margin: 0 0 14px !important;
+    padding: 8px 8px 4px !important;
+}
+html body #id-left div.blockvmenu + div.blockvmenu {
+    border-top: 1px solid #e8e9f0 !important;
+    padding-top: 14px !important;
+    margin-top: 6px !important;
+}
+
+/* Titres de section (collés à gauche, retour à la ligne si trop longs) */
+html body #id-left .menu_titre {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 6px 10px 10px 6px !important;
+    overflow: visible !important;
+}
+html body #id-left .menu_titre,
+html body #id-left .menu_titre a,
+html body #id-left .menu_titre a.vmenu,
+html body #id-left .menu_titre span.vmenu {
+    min-width: 0 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    color: var(--violet) !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+}
+html body #id-left .menu_titre a,
+html body #id-left .menu_titre a.vmenu,
+html body #id-left .menu_titre span.vmenu {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+html body #id-left .menu_titre img,
+html body #id-left .menu_titre [class*="fa"],
+html body #id-left .menu_titre [class*="picto"] {
+    flex: none !important;
+    width: 20px !important;
+    margin: 1px 0 0 !important;
+    text-align: center !important;
+}
+
+/* Liens : pastilles */
+html body #id-left .menu_contenu br { display: none !important; }
+html body #id-left .menu_contenu {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 38px !important;
+    height: auto !important;
+    margin: 2px 8px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    transition: background 0.18s ease !important;
+}
+html body #id-left .menu_contenu a,
+html body #id-left .menu_contenu a:visited,
+html body #id-left a.vsmenu {
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    color: #3a3f4d !important;
+    text-decoration: none !important;
+    transition: color 0.18s ease, transform 0.18s ease !important;
+}
+/* Petit point devant chaque lien */
+html body #id-left .menu_contenu a::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-right: 11px;
+    border-radius: 50%;
+    background: #d3c9e6;
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+/* Survol */
+html body #id-left .menu_contenu:hover {
+    background: #efeaf8 !important;
+    box-shadow: none !important;
+}
+html body #id-left .menu_contenu:hover a {
+    color: var(--violet) !important;
+    transform: translateX(2px);
+}
+html body #id-left .menu_contenu:hover a::before {
+    background: var(--violet);
+    transform: scale(1.35);
+}
 
 /* ===== Listes ===== */
 tr.oddeven, .oddeven { background: var(--bg-2) !important; }
@@ -140,12 +340,38 @@ html body table.liste td[class*="subject"] {
     white-space: normal !important;
 }
 
-/* ---- Badge « Pris en charge » : vert olive d'origine ---- */
+/* Badge « Pris en charge » : vert olive d'origine */
 html body .badge.badge-status2 {
     background-color: #9a9a24 !important;
     color: #ffffff !important;
     border: 1px solid #7f7f1a !important;
     font-weight: 600 !important;
+}
+
+/* Tickets sous GTR : ligne colorée selon la pastille */
+html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
+    background: #fff1d6 !important;
+}
+html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) td:first-child {
+    box-shadow: inset 6px 0 0 #d97706 !important;
+}
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] .badge-green) {
+    background: #e3f4e1 !important;
+}
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] .badge-green) td:first-child {
+    box-shadow: inset 6px 0 0 #2e9e4f !important;
+}
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-yellow, .badge-orange, .badge-warning)) {
+    background: #fff6cc !important;
+}
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-yellow, .badge-orange, .badge-warning)) td:first-child {
+    box-shadow: inset 6px 0 0 #e0b400 !important;
+}
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-red, .badge-danger)) {
+    background: #fde2e0 !important;
+}
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-red, .badge-danger)) td:first-child {
+    box-shadow: inset 6px 0 0 #d32f2f !important;
 }
 
 /* ===== Boutons ===== */
@@ -164,6 +390,28 @@ input.button:hover, a.button:hover, a.butAction:hover, .butAction:hover {
 input.button-cancel, input[name="cancel"], .button-cancel {
     background: #8a8578 !important;
     border-color: #77726a !important;
+}
+
+/* Enregistrer / Annuler : texte net */
+html body input[type="submit"].button-save,
+html body input[type="submit"].button,
+html body input.button-cancel,
+html body input[name="cancel"] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+/* Annuler : fond blanc, texte et contour rouges */
+html body input.button.button-cancel[name="cancel"] {
+    background: #ffffff !important;
+    color: #c62828 !important;
+    -webkit-text-fill-color: #c62828 !important;
+    border: 1px solid #c62828 !important;
+}
+html body input.button.button-cancel[name="cancel"]:hover {
+    background: #fdecea !important;
 }
 
 /* Boutons d'état du ticket : style neutre */
@@ -270,10 +518,10 @@ html body .timeline-item .timeline-header .messaging-title img {
     filter: brightness(0.35) contrast(1.4) !important;
 }
 
-/* Corps du message : Roboto, 16px */
+/* Corps du message : Roboto 16px, hauteur adaptée au contenu */
 html body .timeline-item.timeline-item .timeline-body.timeline-body {
-    padding: 20px 28px !important;
-    min-height: 90px !important;
+    min-height: 0 !important;
+    padding: 12px 24px !important;
 }
 html body .timeline-item.timeline-item .timeline-body.timeline-body,
 html body .timeline-item.timeline-item .timeline-body.timeline-body *:not(i):not(a):not([class*="fa"]):not([class*="icon"]) {
@@ -289,7 +537,15 @@ html body .timeline-item.timeline-item .timeline-body.timeline-body a {
     color: var(--link) !important;
 }
 html body .timeline-item .timeline-body p {
-    margin: 0 0 10px !important;
+    margin: 0 0 6px !important;
+}
+html body .timeline-item .timeline-body p:last-child,
+html body .timeline-item .timeline-body div:last-child {
+    margin-bottom: 0 !important;
+}
+html body .timeline-item .timeline-body p:empty,
+html body .timeline-item .timeline-body div:empty {
+    display: none !important;
 }
 
 /* Pied de carte */
@@ -321,207 +577,35 @@ html body .timeline-item.timeline-item:has([class*="fa-user-lock"]) .timeline-fo
     border-color: #efe3c3 !important;
 }
 
-/* ---- Boutons Enregistrer / Annuler : texte blanc net ---- */
-html body input[type="submit"].button-save,
-html body input[type="submit"].button,
-html body input.button-cancel,
-html body input[name="cancel"] {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    text-shadow: none !important;
-    opacity: 1 !important;
-    font-weight: 600 !important;
+/* ---- Boutons d'action : violet plus clair ---- */
+:root {
+    --violet-btn: #8a6cb0;
+    --violet-btn-hover: #7656a0;
 }
-
-/* Annuler : fond blanc, texte et contour rouges */
-html body input.button.button-cancel[name="cancel"] {
-    background: #ffffff !important;
-    color: #c62828 !important;
-    -webkit-text-fill-color: #c62828 !important;
-    border: 1px solid #c62828 !important;
-}
-html body input.button.button-cancel[name="cancel"]:hover {
-    background: #fdecea !important;
-}
-
-/* ---- Corps des messages : hauteur adaptée au contenu ---- */
-html body .timeline-item.timeline-item .timeline-body.timeline-body {
-    min-height: 0 !important;
-    padding: 12px 24px !important;
-}
-html body .timeline-item .timeline-body p {
-    margin: 0 0 6px !important;
-}
-html body .timeline-item .timeline-body p:last-child,
-html body .timeline-item .timeline-body div:last-child {
-    margin-bottom: 0 !important;
-}
-html body .timeline-item .timeline-body p:empty,
-html body .timeline-item .timeline-body div:empty {
-    display: none !important;
-}
-
-/* ---- Tickets sous GTR : ligne mise en évidence ---- */
-html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
-    background: #fff1d6 !important;
-}
-html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) td:first-child {
-    box-shadow: inset 6px 0 0 #d97706 !important;
-}
-
- /* ---- Tickets sous GTR : ligne colorée selon la pastille ---- */
-/* Base : GTR actif, pastille de couleur non reconnue */
-html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
-    background: #fff1d6 !important;
-}
-html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) td:first-child {
-    box-shadow: inset 6px 0 0 #d97706 !important;
-}
-/* Pastille verte */
-html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] .badge-green) {
-    background: #e3f4e1 !important;
-}
-html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] .badge-green) td:first-child {
-    box-shadow: inset 6px 0 0 #2e9e4f !important;
-}
-/* Pastille jaune / orange */
-html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-yellow, .badge-orange, .badge-warning)) {
-    background: #fff6cc !important;
-}
-html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-yellow, .badge-orange, .badge-warning)) td:first-child {
-    box-shadow: inset 6px 0 0 #e0b400 !important;
-}
-/* Pastille rouge */
-html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-red, .badge-danger)) {
-    background: #fde2e0 !important;
-}
-html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-red, .badge-danger)) td:first-child {
-    box-shadow: inset 6px 0 0 #d32f2f !important;
-}
-
-/* ===== Menu de gauche : look moderne ===== */
-/* Colonne */
-html body .side-nav,
-html body .side-nav-vert,
-html body #id-left {
-    background: #f8f8fb !important;
-}
-html body #id-left {
-    border-right: 1px solid #e3e5ec !important;
-    box-shadow: 2px 0 8px rgba(40, 30, 70, 0.05) !important;
-}
-/* Police, sans toucher aux icônes */
-html body #id-left,
-html body #id-left *:not(i):not(img):not([class*="fa"]):not([class*="picto"]):not([class*="icon"]) {
-    font-family: var(--font) !important;
-}
-/* Blocs et séparateur entre sections */
-html body #id-left div.blockvmenu {
+html body a.butAction,
+html body .butAction,
+html body a.button,
+html body input.button,
+html body input[type="submit"],
+html body input[type="button"],
+html body button {
+    background: var(--violet-btn) !important;
     border: none !important;
-    margin: 0 0 14px !important;
-    padding: 8px 8px 4px !important;
+    border-radius: 6px !important;
+    box-shadow: 0 1px 2px rgba(60, 40, 90, 0.20) !important;
+    color: #ffffff !important;
+    transition: background 0.18s ease, box-shadow 0.18s ease !important;
 }
-html body #id-left div.blockvmenu + div.blockvmenu {
-    border-top: 1px solid #e8e9f0 !important;
-    padding-top: 14px !important;
-    margin-top: 6px !important;
+html body a.butAction:hover,
+html body .butAction:hover,
+html body a.button:hover,
+html body input.button:hover,
+html body input[type="submit"]:hover,
+html body input[type="button"]:hover,
+html body button:hover {
+    background: var(--violet-btn-hover) !important;
+    box-shadow: 0 3px 8px rgba(60, 40, 90, 0.28) !important;
 }
-/* Titres de section (retour à la ligne si trop longs) */
-html body #id-left .menu_titre {
-    display: flex !important;
-    align-items: flex-start !important;
-    gap: 10px !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 6px 10px 10px 22px !important;
-    overflow: visible !important;
-}
-html body #id-left .menu_titre,
-html body #id-left .menu_titre a,
-html body #id-left .menu_titre a.vmenu,
-html body #id-left .menu_titre span.vmenu {
-    min-width: 0 !important;
-    padding: 0;
-    font-size: 13.5px !important;
-    font-weight: 700 !important;
-    line-height: 1.3 !important;
-    letter-spacing: 0.04em !important;
-    text-transform: uppercase !important;
-    color: var(--violet) !important;
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-    overflow-wrap: anywhere !important;
-}
-html body #id-left .menu_titre img,
-html body #id-left .menu_titre [class*="fa"],
-html body #id-left .menu_titre [class*="picto"] {
-    flex: none !important;
-    width: 20px !important;
-    margin: 1px 0 0 !important;
-    text-align: center !important;
-}
-/* Liens : pastilles */
-html body #id-left .menu_contenu br { display: none !important; }
-html body #id-left .menu_contenu {
-    display: flex !important;
-    align-items: center !important;
-    min-height: 38px !important;
-    height: auto !important;
-    margin: 2px 8px !important;
-    padding: 0 !important;
-    border-radius: 10px !important;
-    transition: background 0.18s ease !important;
-}
-html body #id-left .menu_contenu a,
-html body #id-left .menu_contenu a:visited,
-html body #id-left a.vsmenu {
-    flex: 1 !important;
-    display: flex !important;
-    align-items: center !important;
-    min-height: 38px !important;
-    padding: 0 14px !important;
-    font-size: 16px !important;
-    font-weight: 500 !important;
-    color: #3a3f4d !important;
-    text-decoration: none !important;
-    transition: color 0.18s ease, transform 0.18s ease !important;
-}
-/* Petit point devant chaque lien */
-html body #id-left .menu_contenu a::before {
-    content: "";
-    flex: none;
-    width: 6px;
-    height: 6px;
-    margin-right: 11px;
-    border-radius: 50%;
-    background: #d3c9e6;
-    transition: background 0.18s ease, transform 0.18s ease;
-}
-/* Survol */
-html body #id-left .menu_contenu:hover {
-    background: #efeaf8 !important;
-    box-shadow: none !important;
-}
-html body #id-left .menu_contenu:hover a {
-    color: var(--violet) !important;
-    transform: translateX(2px);
-}
-html body #id-left .menu_contenu:hover a::before {
-    background: var(--violet);
-    transform: scale(1.35);
-}
-/* ---- Titres du menu : collés à gauche ---- */
-html body #id-left .menu_titre {
-    padding-left: 6px !important;
-    margin-left: 0 !important;
-}
-html body #id-left .menu_titre a,
-html body #id-left .menu_titre a.vmenu,
-html body #id-left .menu_titre span.vmenu {
-    text-decoration: none !important;
-}
-
     
 /* ---- FINNNNNNNNN ---- */
 }
