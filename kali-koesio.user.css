@@ -1,0 +1,379 @@
+/* ==UserStyle==
+@name         Kali Koesio - thème
+@namespace    koesio
+@version      1.0.0
+@description  Thème gris et violet pour Kali
+@author       Koesio
+@updateURL    https://TON-SERVEUR/kali-koesio.user.css
+@downloadURL  https://TON-SERVEUR/kali-koesio.user.css
+==/UserStyle== */
+
+@-moz-document url-prefix("https://kali.koesio.com/") {
+
+
+/* ===== Palette ===== */
+:root {
+    --bg: #f3f4f7;       /* fond principal : gris très clair */
+    --bg-2: #e9eaef;     /* menu gauche, barre d'outils éditeur */
+    --bg-3: #dcdee6;     /* survol */
+    --text: #222222;
+    --border: #d3d6de;
+    --link: #1f4e99;
+    --head: #e2574c;     /* bandeaux rouges */
+    --violet: #6a4c86;   /* barre du haut, boutons, cartes */
+    --font: roboto, arial, tahoma, verdana, helvetica, sans-serif;
+}
+
+/* ===== Base ===== */
+html, body, #id-container, #id-right {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+a, a:visited { color: var(--link) !important; }
+
+table, td, th, div.fiche, .tagtable, .tagtr, .tagtd, .div-table-responsive {
+    background-color: transparent !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+div.fiche, .div-table-responsive { border-radius: 8px; }
+
+input, select, textarea {
+    background: #ffffff !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+    border-radius: 6px !important;
+}
+
+/* ===== Barre du haut ===== */
+#id-top, #id-top * {
+    color: #fff !important;
+    background-color: transparent !important;
+}
+#id-top { background-color: var(--violet) !important; }
+#id-top input { background: #faf6ec !important; color: var(--text) !important; }
+
+/* Bloc imprimer / aide / version */
+#id-top .login_block_other,
+#id-top .login_block_other * {
+    color: #3a3a3a !important;
+    background: transparent !important;
+}
+
+/* Menus déroulants (profil, recherche, favoris) */
+html body #id-top .dropdown-menu,
+html body #id-top .dropdown-content,
+html body #id-top [class*="dropdown-menu"] {
+    background: #ffffff !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18) !important;
+}
+html body #id-top .dropdown-menu *,
+html body #id-top .dropdown-content *,
+html body #id-top [class*="dropdown-menu"] * {
+    color: #1f1f1f !important;
+}
+html body #id-top .dropdown-menu a,
+html body #id-top .dropdown-menu a:visited,
+html body #id-top .dropdown-content a {
+    color: var(--link) !important;
+}
+html body #id-top .dropdown-menu a[class*="button"],
+html body #id-top .dropdown-menu .btn,
+html body #id-top .dropdown-content a[class*="button"] {
+    background: var(--violet) !important;
+    color: #ffffff !important;
+    border: 1px solid #55386f !important;
+    border-radius: 4px !important;
+}
+
+/* ===== Menu de gauche ===== */
+#id-left, .side-nav, .side-nav-vert, .vmenu {
+    background: var(--bg-2) !important;
+    color: var(--text) !important;
+}
+#id-left { border-right: 1px solid var(--border) !important; }
+#id-left *, .side-nav-vert * { background-color: transparent !important; }
+#id-left a, #id-left a:visited { color: var(--link) !important; }
+#id-left .menu_titre, #id-left .menu_titre a,
+#id-left a.vmenu, #id-left span.vmenu {
+    color: #3b2a5c !important;
+    font-weight: 600 !important;
+}
+#id-left .menu_contenu:hover {
+    background: var(--bg-3) !important;
+    border-radius: 4px;
+}
+#id-left div.blockvmenu { border-color: var(--border) !important; }
+
+/* ===== Listes ===== */
+tr.oddeven, .oddeven { background: var(--bg-2) !important; }
+tr.oddeven:hover, .oddeven:hover { background: var(--bg-3) !important; }
+
+table.liste tr.oddeven:nth-of-type(odd)  { background: #eceff4 !important; }
+table.liste tr.oddeven:nth-of-type(even) { background: #f7f8fa !important; }
+table.liste tr.oddeven:hover             { background: #dde2ea !important; }
+
+/* Bandeaux rouges (filtres, titres de sections) */
+tr.liste_titre, tr.liste_titre_filter, .liste_titre,
+tr.liste_titre td, tr.liste_titre th,
+tr.liste_titre_filter td, tr.liste_titre_filter th {
+    background: var(--head) !important;
+    color: #2a0d0a !important;
+}
+tr.liste_titre a, tr.liste_titre_filter a { color: #2a0d0a !important; }
+
+/* Colonne Sujet : texte plus grand */
+html body table.liste td small,
+html body table.liste td .small,
+html body table.liste td.small,
+html body table.liste td[class*="subject"],
+html body table.liste td[class*="subject"] *,
+html body table.liste td:has(a[href*="ticket/card.php"]) small {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+}
+html body table.liste td[class*="subject"] {
+    min-width: 220px !important;
+    padding-right: 12px !important;
+    white-space: normal !important;
+}
+
+/* ---- Badge « Pris en charge » : vert olive d'origine ---- */
+html body .badge.badge-status2 {
+    background-color: #9a9a24 !important;
+    color: #ffffff !important;
+    border: 1px solid #7f7f1a !important;
+    font-weight: 600 !important;
+}
+
+/* ===== Boutons ===== */
+input[type="submit"], input[type="button"], button,
+input.button, a.button, a.butAction, .butAction {
+    background: var(--violet) !important;
+    color: #fff !important;
+    border: 1px solid #55386f !important;
+    border-radius: 4px !important;
+    opacity: 1 !important;
+}
+input[type="submit"]:hover, input[type="button"]:hover, button:hover,
+input.button:hover, a.button:hover, a.butAction:hover, .butAction:hover {
+    background: #55386f !important;
+}
+input.button-cancel, input[name="cancel"], .button-cancel {
+    background: #8a8578 !important;
+    border-color: #77726a !important;
+}
+
+/* Boutons d'état du ticket : style neutre */
+a.butStatus,
+a.butAction.butStatus {
+    background: #ffffff !important;
+    color: #333333 !important;
+    border: 1px solid #c9c9c9 !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+}
+a.butStatus:hover,
+a.butAction.butStatus:hover {
+    background: #f3eff9 !important;
+    border-color: #6a4c86 !important;
+    color: #3b2a5c !important;
+}
+
+/* ===== Éditeur de message ===== */
+.cke, .cke_inner, .cke_contents, .cke_wysiwyg_div, .cke_wysiwyg_frame,
+.cke_editable, body.cke_editable, html:has(body.cke_editable) {
+    background: #fff !important;
+    color: var(--text) !important;
+}
+.cke_top {
+    background: var(--bg-2) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+.cke_chrome { border: 1px solid var(--border) !important; }
+
+/* Zone plus haute, mais redimensionnable */
+.cke_contents,
+.cke_wysiwyg_frame,
+.cke_wysiwyg_div {
+    min-height: 450px !important;
+}
+.cke_resizer { display: block !important; }
+
+/* ===== Message initial du ticket : zone encadrée ===== */
+div.longmessagecut,
+div.longmessagecut.small {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    max-height: 500px !important;
+    color: #1a1a1a !important;
+    background: #ffffff !important;
+    border: 2px solid #8a72a8 !important;
+    border-left: 6px solid #6a4c86 !important;
+    border-radius: 6px !important;
+    padding: 14px 18px !important;
+    box-shadow: 0 2px 6px rgba(60, 45, 20, 0.18) !important;
+    margin: 8px 0 !important;
+    box-sizing: border-box !important;
+}
+div.longmessagecut * {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+}
+
+/* ===== Timeline : cartes de messages ===== */
+html body .timeline-item.timeline-item {
+    background: #fff !important;
+    border: 1px solid #d9d0e8 !important;
+    border-left: 4px solid var(--violet) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 1px 3px rgba(60, 45, 90, 0.10) !important;
+    overflow: hidden;
+}
+
+/* En-tête (lavande légère) */
+html body .timeline-item.timeline-item .timeline-header {
+    background: #f3eff9 !important;
+    border-bottom: 1px solid #e4dcf0 !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+}
+html body .timeline-item .timeline-header,
+html body .timeline-item .timeline-header *:not([class*="fa"]):not([class*="picto"]):not([class*="icon"]) {
+    font-family: var(--font) !important;
+}
+html body .timeline-item .timeline-header .messaging-author a,
+html body .timeline-item .timeline-header .messaging-author a:visited,
+html body .timeline-item .timeline-header .usertext {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #3b2a5c !important;
+}
+html body .timeline-item .timeline-header .messaging-title,
+html body .timeline-item .timeline-header .messaging-title *:not([class*="fa"]):not([class*="picto"]):not([class*="icon"]) {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #1a1a1a !important;
+}
+
+/* Icône cadenas des messages privés */
+html body .timeline-item .timeline-header .messaging-title [class*="lock"],
+html body .timeline-item .timeline-header .messaging-title [class*="picto"],
+html body .timeline-item .timeline-header .messaging-title [class*="fa-"] {
+    color: #8a5200 !important;
+    opacity: 1 !important;
+}
+html body .timeline-item .timeline-header .messaging-title img {
+    opacity: 1 !important;
+    filter: brightness(0.35) contrast(1.4) !important;
+}
+
+/* Corps du message : Roboto, 16px */
+html body .timeline-item.timeline-item .timeline-body.timeline-body {
+    padding: 20px 28px !important;
+    min-height: 90px !important;
+}
+html body .timeline-item.timeline-item .timeline-body.timeline-body,
+html body .timeline-item.timeline-item .timeline-body.timeline-body *:not(i):not(a):not([class*="fa"]):not([class*="icon"]) {
+    font-family: var(--font) !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    color: #1c1c1c !important;
+    overflow-wrap: anywhere;
+}
+html body .timeline-item.timeline-item .timeline-body.timeline-body a {
+    font-family: var(--font) !important;
+    font-size: 16px !important;
+    color: var(--link) !important;
+}
+html body .timeline-item .timeline-body p {
+    margin: 0 0 10px !important;
+}
+
+/* Pied de carte */
+html body .timeline-item.timeline-item .timeline-footer {
+    background: #f9f7fc !important;
+    border-top: 1px solid #e4dcf0 !important;
+    padding: 8px 18px !important;
+    font-size: 12.5px !important;
+}
+
+/* Messages privés : crème discret */
+html body .timeline-item.timeline-item:has([class*="fa-lock"]),
+html body .timeline-item.timeline-item:has([class*="fa-user-lock"]) {
+    background: #fffcf2 !important;
+    border: 1px solid #efe3c3 !important;
+    border-left: 4px solid #d8bb7a !important;
+    box-shadow: 0 1px 3px rgba(80, 60, 20, 0.08) !important;
+}
+html body .timeline-item.timeline-item:has([class*="fa-lock"]) .timeline-header,
+html body .timeline-item.timeline-item:has([class*="fa-user-lock"]) .timeline-header {
+    background: #fcf4de !important;
+    border-bottom: 1px solid #efe3c3 !important;
+}
+html body .timeline-item.timeline-item:has([class*="fa-lock"]) .timeline-body,
+html body .timeline-item.timeline-item:has([class*="fa-user-lock"]) .timeline-body,
+html body .timeline-item.timeline-item:has([class*="fa-lock"]) .timeline-footer,
+html body .timeline-item.timeline-item:has([class*="fa-user-lock"]) .timeline-footer {
+    background: transparent !important;
+    border-color: #efe3c3 !important;
+}
+
+/* ---- Boutons Enregistrer / Annuler : texte blanc net ---- */
+html body input[type="submit"].button-save,
+html body input[type="submit"].button,
+html body input.button-cancel,
+html body input[name="cancel"] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+
+/* Annuler : gris un peu plus foncé pour le contraste */
+html body input.button-cancel,
+html body input[name="cancel"] {
+    background: #77726a !important;
+    border-color: #5f5b54 !important;
+}
+
+/* ---- Corps des messages : hauteur adaptée au contenu ---- */
+html body .timeline-item.timeline-item .timeline-body.timeline-body {
+    min-height: 0 !important;
+    padding: 12px 24px !important;
+}
+html body .timeline-item .timeline-body p {
+    margin: 0 0 6px !important;
+}
+html body .timeline-item .timeline-body p:last-child,
+html body .timeline-item .timeline-body div:last-child {
+    margin-bottom: 0 !important;
+}
+html body .timeline-item .timeline-body p:empty,
+html body .timeline-item .timeline-body div:empty {
+    display: none !important;
+}
+
+/* ---- Tickets sous GTR : ligne mise en évidence ---- */
+html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
+    background: #fff1d6 !important;
+}
+html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) td:first-child {
+    box-shadow: inset 6px 0 0 #d97706 !important;
+}
+/* ---- Badge « Réponse client » : bien visible ---- */
+span.badge.badge-status501 {
+    background-color: #d92d2d !important;
+    border: 1px solid #a81c1c !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+
+
+
+
+}
