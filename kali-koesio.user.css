@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème
 @namespace    koesio
-@version      1.0.1
+@version      1.0.0
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://TON-SERVEUR/kali-koesio.user.css
@@ -365,13 +365,6 @@ html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([titl
     box-shadow: inset 6px 0 0 #d97706 !important;
 }
 
-/* ---- Badge « Réponse client » : bien visible ---- */
-span.badge.badge-status501 {
-    background-color: #d92d2d !important;
-    border: 1px solid #a81c1c !important;
-    color: #0000FF !important;
-    font-weight: 700 !important;
-}
 
 
 }
