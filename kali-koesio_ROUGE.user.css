@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      1.0.0
+@version      1.1.0
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -372,8 +372,37 @@ span.badge.badge-status501 {
     font-weight: 700 !important;
 }
 
+ /* ---- Tickets sous GTR : ligne colorée selon la pastille ---- */
+/* Base : GTR actif, pastille de couleur non reconnue */
+html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
+    background: #fff1d6 !important;
+}
+html body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) td:first-child {
+    box-shadow: inset 6px 0 0 #d97706 !important;
+}
+/* Pastille verte */
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] .badge-green) {
+    background: #e3f4e1 !important;
+}
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] .badge-green) td:first-child {
+    box-shadow: inset 6px 0 0 #2e9e4f !important;
+}
+/* Pastille jaune / orange */
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-yellow, .badge-orange, .badge-warning)) {
+    background: #fff6cc !important;
+}
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-yellow, .badge-orange, .badge-warning)) td:first-child {
+    box-shadow: inset 6px 0 0 #e0b400 !important;
+}
+/* Pastille rouge */
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-red, .badge-danger)) {
+    background: #fde2e0 !important;
+}
+html body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-red, .badge-danger)) td:first-child {
+    box-shadow: inset 6px 0 0 #d32f2f !important;
+}
 
 
 
-
+/* ---- FINNNNNNNNN ---- */
 }
