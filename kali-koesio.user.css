@@ -77,7 +77,6 @@ html body #id-top .dropdown-menu a[class*="button"],
 html body #id-top .dropdown-menu .btn,
 html body #id-top .dropdown-content a[class*="button"] {
     background: var(--violet) !important;
-    color: #ffffff !important;
     border: 1px solid #55386f !important;
     border-radius: 4px !important;
 }
@@ -455,7 +454,7 @@ html body button:hover {
     background: var(--violet-btn-hover) !important;
     box-shadow: 0 3px 8px rgba(60, 40, 90, 0.28) !important;
 }
-input.button-cancel, input[name="cancel"], .button-cancel {
+.button-cancel {
     background: #8a8578 !important;
     border-color: #77726a !important;
 }
@@ -643,6 +642,143 @@ html body .timeline-item.timeline-item:has([class*="fa-lock"]) .timeline-footer,
 html body .timeline-item.timeline-item:has([class*="fa-user-lock"]) .timeline-footer {
     background: transparent !important;
     border-color: #efe3c3 !important;
+}
+
+/* ===== Timeline : icônes rondes par type d'événement ===== */
+html body ul.timeline > li > span.fas,
+html body ul.timeline > li > span.fa {
+    box-sizing: border-box !important;
+    border: 2px solid #ffffff !important;          /* coupe proprement le trait vertical */
+    box-shadow: 0 1px 3px rgba(60, 40, 90, 0.25) !important;
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 19px !important;
+    line-height: 38px !important;
+    left: 6px !important;
+    top: -1px !important;
+}
+
+/* Communication (mail, message) : bleu + enveloppe */
+html body ul.timeline > li > span.fas.fa-cog {
+    background: #dbe9fb !important;
+    color: #1f5fb4 !important;
+}
+html body ul.timeline > li > span.fas.fa-cog::before {
+    content: "\f0e0" !important;
+}
+
+/* Action (statut, cause…) : lavande + journal */
+html body ul.timeline > li > span.fas.fa-user-cog {
+    background: #ece6f7 !important;
+    color: #6a4c86 !important;
+}
+html body ul.timeline > li > span.fas.fa-user-cog::before {
+    content: "\f1da" !important;
+}
+
+/* Message privé (général) : crème + cadenas (doit rester après les deux règles du dessus) */
+html body ul.timeline > li[class*="msg_private"] > span.fas {
+    background: #fcf0cf !important;
+    color: #b7791f !important;
+}
+html body ul.timeline > li[class*="msg_private"] > span.fas::before {
+    content: "\f023" !important;
+}
+
+/* Notification automatique : gris + cloche */
+html body ul.timeline > li.timeline-code-ticket_msg_private_notif > span.fas {
+    background: #e9ecf1 !important;
+    color: #5b6573 !important;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_private_notif > span.fas::before {
+    content: "\f0f3" !important;    /* cloche */
+}
+
+/* Note interne écrite par un utilisateur : jaune + note adhésive */
+html body ul.timeline > li.timeline-code-ticket_msg_private > span.fas {
+    background: #f9dc8c !important;
+    color: #8a5200 !important;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_private > span.fas::before {
+    content: "\f249" !important;    /* note adhésive */
+}
+
+/* ===== Timeline : un code couleur par type d'événement ===== */
+
+/* --- NOTIFICATION automatique : gris, discret --- */
+html body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item.timeline-item {
+    background: #f5f6f8 !important;
+    border: 1px solid #d5d9e0 !important;
+    border-left: 4px solid #8b94a3 !important;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item.timeline-item .timeline-header {
+    background: #eceef2 !important;
+    border-bottom: 1px solid #d5d9e0 !important;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item.timeline-item .timeline-footer {
+    border-color: #d5d9e0 !important;
+}
+
+/* --- NOTE INTERNE (message privé d'un utilisateur) : jaune post-it --- */
+html body ul.timeline > li.timeline-code-ticket_msg_private > .timeline-item.timeline-item {
+    background: #fff7d1 !important;
+    border: 1px solid #ecd37a !important;
+    border-left: 5px solid #e0a800 !important;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_private > .timeline-item.timeline-item .timeline-header {
+    background: #fdeaa0 !important;
+    border-bottom: 1px solid #ecd37a !important;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_private > .timeline-item.timeline-item .timeline-footer {
+    border-color: #ecd37a !important;
+}
+
+/* --- MAIL ENVOYÉ (communication sortante) : bleu --- */
+html body ul.timeline > li.timeline-code-ticket_msg_sentbymail > .timeline-item.timeline-item {
+    border: 1px solid #cfe0f5 !important;
+    border-left: 4px solid #1f5fb4 !important;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_sentbymail > .timeline-item.timeline-item .timeline-header {
+    background: #e6f0fc !important;
+    border-bottom: 1px solid #cfe0f5 !important;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_sentbymail > .timeline-item.timeline-item .timeline-footer {
+    background: #f3f8fe !important;
+    border-top: 1px solid #cfe0f5 !important;
+}
+
+/* --- Étiquettes devant le titre --- */
+html body ul.timeline > li > .timeline-item .timeline-header .messaging-title::before {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    padding: 2px 8px;
+    margin-right: 8px;
+    border-radius: 10px;
+    vertical-align: middle;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item .timeline-header .messaging-title::before {
+    content: "Notification";
+    background: #dfe3ea;
+    color: #4a5363;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_private > .timeline-item .timeline-header .messaging-title::before {
+    content: "Note interne";
+    background: #f6d56a;
+    color: #6b4500;
+}
+html body ul.timeline > li.timeline-code-ticket_msg_sentbymail > .timeline-item .timeline-header .messaging-title::before {
+    content: "Mail envoyé";
+    background: #1f5fb4;
+    color: #ffffff;
+}
+html body ul.timeline > li:has(> span.fa-user-cog) > .timeline-item .timeline-header .messaging-title::before {
+    content: "Action";
+    background: #6a4c86;
+    color: #ffffff;
 }
     
 /* ---- FINNNNNNNNN ---- */
