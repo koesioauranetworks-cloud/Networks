@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      2.1
+@version      2.2
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -783,8 +783,9 @@ html body ul.timeline > li:has(> span.fa-user-cog) > .timeline-item .timeline-he
 
     
 /* --- ------------------------------------------------------------------------------------------------------------------------------ --- */
+
 /* ==========================================================
-   TABLEAU DE BORD TICKETS - 8 CARTES
+   TABLEAU DE BORD TICKETS - 8 CARTES RESPONSIVES
    ========================================================== */
 
 /* 1. INITIALISATION DES COMPTEURS */
@@ -799,8 +800,9 @@ html body .div-table-responsive {
         escalade
         retour-escalade
         reponse-client;
+
     position: relative !important;
-    padding-top: 100px !important;
+    padding-top: 0 !important;
 }
 
 /* 2. COMPTAGE DES STATUTS */
@@ -837,26 +839,35 @@ html body .div-table-responsive tr.row-with-select:has(.badge-status501) {
     counter-increment: reponse-client;
 }
 
-/* 3. POSITIONNEMENT DES CARTES */
+/* 3. ZONE DES CARTES */
 
 html body .div-table-responsive {
-    position: relative !important;
+    display: flow-root !important;
 }
+
+/* Réservation de l'espace des cartes */
+html body .div-table-responsive::before {
+    content: "";
+    display: block;
+    height: 94px;
+}
+
+/* 4. STYLE COMMUN DES CARTES */
 
 html body .div-table-responsive table tbody tr.row-with-select:last-child td {
     position: static !important;
 }
 
-/* 4. STYLE COMMUN DES CARTES */
-
 html body .div-table-responsive table tbody tr.row-with-select:last-child td::before {
     position: absolute !important;
-    top: 12px !important;
-    display: block !important;
+    top: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     box-sizing: border-box !important;
     width: calc(12.5% - 10px) !important;
     height: 76px !important;
-    padding-top: 7px !important;
+    padding: 0 4px 20px !important;
     border-radius: 10px !important;
     text-align: center !important;
     font-family: Arial, sans-serif !important;
@@ -879,7 +890,7 @@ html body .div-table-responsive table tbody tr.row-with-select:last-child td::af
     z-index: 21;
 }
 
-/* 5. CARTE 1 - PRISE EN CHARGE */
+/* 5. POSITIONNEMENT DES 8 CARTES */
 
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(1)::before {
     content: counter(pris-charge);
@@ -887,14 +898,11 @@ html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth
     background: #e7efff;
     color: #356ac3;
 }
-
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(1)::after {
     content: "PRISE EN CHARGE";
     left: 5px;
     color: #356ac3;
 }
-
-/* 6. CARTE 2 - EN COURS */
 
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(2)::before {
     content: counter(en-cours);
@@ -902,14 +910,11 @@ html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth
     background: #e3f5ec;
     color: #18845d;
 }
-
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(2)::after {
     content: "EN COURS";
     left: calc(12.5% + 5px);
     color: #18845d;
 }
-
-/* 7. CARTE 3 - ATTENTE CLIENT */
 
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(3)::before {
     content: counter(attente-client);
@@ -917,14 +922,11 @@ html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth
     background: #fff3d9;
     color: #ae790b;
 }
-
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(3)::after {
     content: "ATTENTE CLIENT";
     left: calc(25% + 5px);
     color: #ae790b;
 }
-
-/* 8. CARTE 4 - ATTENTE TIERS */
 
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(4)::before {
     content: counter(attente-tiers);
@@ -932,14 +934,11 @@ html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth
     background: #fcebdd;
     color: #bd6929;
 }
-
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(4)::after {
     content: "ATTENTE TIERS";
     left: calc(37.5% + 5px);
     color: #bd6929;
 }
-
-/* 9. CARTE 5 - RESOLU */
 
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(5)::before {
     content: counter(resolu);
@@ -947,14 +946,11 @@ html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth
     background: #e4f4e7;
     color: #288449;
 }
-
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(5)::after {
     content: "RÉSOLU";
     left: calc(50% + 5px);
     color: #288449;
 }
-
-/* 10. CARTE 6 - ESCALADÉ */
 
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(6)::before {
     content: counter(escalade);
@@ -962,14 +958,11 @@ html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth
     background: #fce5e5;
     color: #b52f2f;
 }
-
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(6)::after {
     content: "ESCALADÉ";
     left: calc(62.5% + 5px);
     color: #b52f2f;
 }
-
-/* 11. CARTE 7 - RETOUR ESCALADE */
 
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(7)::before {
     content: counter(retour-escalade);
@@ -977,14 +970,11 @@ html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth
     background: #f0e8fa;
     color: #8052b5;
 }
-
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(7)::after {
     content: "RETOUR ESCALADE";
     left: calc(75% + 5px);
     color: #8052b5;
 }
-
-/* 12. CARTE 8 - RÉPONSE CLIENT */
 
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(8)::before {
     content: counter(reponse-client);
@@ -992,13 +982,89 @@ html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth
     background: #e4f3f7;
     color: #287c98;
 }
-
 html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(8)::after {
     content: "RÉPONSE CLIENT";
     left: calc(87.5% + 5px);
     color: #287c98;
 }
 
+/* ==========================================================
+   6. ADAPTATION AU ZOOM / PETITE LARGEUR
+   ========================================================== */
+
+/* Écrans ou fenêtres de largeur intermédiaire */
+@media screen and (max-width: 1200px) {
+
+    html body .div-table-responsive::before {
+        height: 180px !important;
+    }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td::after {
+        width: calc(25% - 10px) !important;
+    }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(1)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(1)::after { left: 5px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(2)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(2)::after { left: calc(25% + 5px) !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(3)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(3)::after { left: calc(50% + 5px) !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(4)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(4)::after { left: calc(75% + 5px) !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(5)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(5)::after { left: 5px !important; top: 100px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(6)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(6)::after { left: calc(25% + 5px) !important; top: 100px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(7)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(7)::after { left: calc(50% + 5px) !important; top: 100px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(8)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(8)::after { left: calc(75% + 5px) !important; top: 100px !important; }
+}
+
+/* Fenêtre étroite : 2 cartes par ligne */
+@media screen and (max-width: 700px) {
+
+    html body .div-table-responsive::before {
+        height: 380px !important;
+    }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td::after {
+        width: calc(50% - 10px) !important;
+    }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(1)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(1)::after { left: 5px !important; top: 10px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(2)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(2)::after { left: calc(50% + 5px) !important; top: 10px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(3)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(3)::after { left: 5px !important; top: 100px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(4)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(4)::after { left: calc(50% + 5px) !important; top: 100px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(5)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(5)::after { left: 5px !important; top: 190px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(6)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(6)::after { left: calc(50% + 5px) !important; top: 190px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(7)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(7)::after { left: 5px !important; top: 280px !important; }
+
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(8)::before,
+    html body .div-table-responsive table tbody tr.row-with-select:last-child td:nth-child(8)::after { left: calc(50% + 5px) !important; top: 280px !important; }
+}
 
 
 
