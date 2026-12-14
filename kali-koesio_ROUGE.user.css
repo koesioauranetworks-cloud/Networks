@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.1
+@version      3.2
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -873,6 +873,18 @@ html body span.badge.badge-status:not(.badge-dot)::before {
     background: currentColor;
     margin-top: -2px;                        /* point recentré sur le texte */
 }
+
+/* ---- Commandes client : couleurs par statut (pages Commandes uniquement)
+   Même style que d'origine (pastille pleine), seules les couleurs changent ---- */
+html body.mod-order span.badge.badge-status {
+    box-shadow: none !important;
+    outline: none !important;
+}
+html body.mod-order span.badge.badge-status1 { background: #3b82f6 !important; border: 1px solid #3b82f6 !important; color: #ffffff !important; }  /* Validée */
+html body.mod-order span.badge.badge-status4 { background: #f08c00 !important; border: 1px solid #f08c00 !important; color: #ffffff !important; }  /* En cours (expédition) */
+html body.mod-order span.badge.badge-status6 { background: #22a06b !important; border: 1px solid #22a06b !important; color: #ffffff !important; }  /* Livrée */
+html body.mod-order span.badge.badge-status9 { background: #e5484d !important; border: 1px solid #e5484d !important; color: #ffffff !important; }  /* Annulée */
+/* Brouillon : gris d'origine, inchangé */
 
 /* ===== Boutons ===== */
 html body a.butAction,
