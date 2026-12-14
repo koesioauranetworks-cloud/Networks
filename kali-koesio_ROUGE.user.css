@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.7
+@version      3.11
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2120,6 +2120,93 @@ html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_option
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_cause > td:last-child::after,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_customer_priority > td:last-child::after {
     color: #6b7280;
+}
+
+/* ===== Fenêtres de confirmation (Résoudre, Clôturer, Supprimer…) =====
+   Dolibarr leur donne une hauteur fixe : gros vide sous le texte.
+   La fenêtre prend maintenant la hauteur de son contenu. */
+html body .ui-dialog .ui-dialog-content[id^="dialog-confirm"] {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 70vh !important;
+    overflow: auto !important;
+    padding: 14px 18px 10px !important;
+}
+html body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 12px 40px rgba(40, 30, 70, 0.25) !important;
+    border: 1px solid #e3d9f1 !important;
+}
+/* Titre : même fond que la fenêtre, même style que « CLASSIFICATION »,
+   simple trait violet dessous */
+html body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) .ui-dialog-titlebar {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid #6a4c86 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 12px 18px !important;
+}
+html body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) .ui-dialog-title {
+    color: #6a4c86 !important;
+    font-family: var(--font) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+/* Croix de fermeture : bien visible, rond lavande au survol */
+html body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close {
+    width: 28px !important;
+    height: 28px !important;
+    margin-top: -14px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    font-size: 0 !important;          /* cache le texte « Close » */
+    text-indent: 0 !important;
+    overflow: hidden !important;
+    top: 50% !important;
+    right: 12px !important;
+}
+html body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close .ui-icon,
+html body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close .ui-button-icon-space {
+    display: none !important;
+}
+html body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close::before {
+    content: "\2715";
+    display: block;
+    color: #6b7280;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 28px;
+    text-align: center;
+}
+html body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close:hover {
+    background: #ece5f7 !important;
+}
+html body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close:hover::before {
+    color: #6a4c86;
+}
+html body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) .ui-dialog-buttonpane {
+    margin-top: 0 !important;
+    border-top: 1px solid #ece5f7 !important;
+}
+
+/* ===== Échanges du ticket : message affiché en entier (plus de « Lire plus ») =====
+   Le texte complet est déjà dans la page : on cache l'extrait et les liens. */
+html body .readmore-block .readmore-block__excerpt {
+    display: none !important;
+}
+html body .readmore-block .readmore-block__full-text {
+    display: block !important;
+}
+html body .readmore-block .read-more-link,
+html body .readmore-block .read-less-link {
+    display: none !important;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
