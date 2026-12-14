@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.11
+@version      3.13
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -1200,35 +1200,35 @@ html body div.tabBar table > tbody > tr.liste_titre.liste_titre > td {
     padding-bottom: 11px !important;
 }
 /* Espace avant le bandeau « Message initial » (son tableau suit celui de « Assigné à ») */
-html body div.tabBar .fichehalfright table.tableforfield:not(.bordertopimp):has(> tbody > tr.liste_titre:first-child) {
+html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright table.tableforfield:not(.bordertopimp):has(> tbody > tr.liste_titre:first-child) {
     margin-top: 16px !important;
 }
 /* Colonne de droite : Type, Symptôme, Sévérité, Tags, Assigné à en TUILES (2 colonnes).
    Libellé en petites majuscules, valeur en gros. Le message initial n'est pas concerné. */
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) {
     display: block !important;
     border: none !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
     padding: 0 0 12px !important;
 }
 /* Le bandeau de titre prend toute la largeur */
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.liste_titre {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.liste_titre {
     grid-column: 1 / -1 !important;
     display: flex !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.liste_titre > td {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.liste_titre > td {
     display: block !important;
     flex: 1 1 auto !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.liste_titre > td:empty {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.liste_titre > td:empty {
     display: none !important;
 }
 /* Chaque ligne devient une tuile */
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) {
     display: flex !important;
     flex-direction: column !important;
     gap: 4px !important;
@@ -1238,7 +1238,7 @@ html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecu
     border: 1px solid #e9e3f3 !important;
     border-radius: 10px !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td {
     display: block !important;
     width: auto !important;
     max-width: none !important;
@@ -1247,19 +1247,19 @@ html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecu
     background: transparent !important;
 }
 /* Libellé : petites majuscules grises (avec le crayon à droite s'il y en a un) */
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child,
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child td {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child,
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child td {
     color: #7b6f8f !important;
     font-size: 11px !important;
     font-weight: 700 !important;
     letter-spacing: 0.06em !important;
     text-transform: uppercase !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child table {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child table {
     width: 100% !important;
 }
 /* Valeur : en gros */
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:not(:first-child) {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:not(:first-child) {
     color: #1f2330 !important;
     font-size: 14.5px !important;
     font-weight: 700 !important;
@@ -1267,11 +1267,11 @@ html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecu
     overflow-wrap: anywhere !important;
 }
 /* Les tuiles prennent la hauteur de leur contenu (Dolibarr fixe 28 px par ligne) */
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) {
     height: auto !important;
     min-height: 0 !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td {
     flex: none !important;
     height: auto !important;
     overflow: visible !important;
@@ -1279,26 +1279,26 @@ html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecu
 }
 
 /* Le bandeau « Classification » prend sa vraie hauteur (sinon les tuiles passent dessous) */
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.liste_titre,
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.liste_titre > td,
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child :is(table, tr, td) {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.liste_titre,
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.liste_titre > td,
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child :is(table, tr, td) {
     height: auto !important;
     min-height: 0 !important;
 }
 /* Une tuile seule sur sa ligne prend toute la largeur (pas de trou à droite) */
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:nth-child(odd of :not(.liste_titre)):last-child {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:nth-child(odd of :not(.liste_titre, [style*="display: none"])):last-child {
     grid-column: 1 / -1 !important;
 }
 
 /* Bandeaux « Classification » et « Message initial » : même largeur que les tuiles,
    coins arrondis, barre violette à gauche, crayon aligné à droite */
-html body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) {
     padding: 0 !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield:has(> tbody > tr.liste_titre:first-child) {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:has(> tbody > tr.liste_titre:first-child) {
     border-top: none !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td {
     background: #f1ecf9 !important;
     box-shadow: none !important;
     border: none !important;
@@ -1306,24 +1306,24 @@ html body div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titr
     height: auto !important;
     vertical-align: middle !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td:first-child {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td:first-child {
     box-shadow: inset 4px 0 0 #6a4c86 !important;
     border-radius: 10px 0 0 10px !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td:last-child {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td:last-child {
     border-radius: 0 10px 10px 0 !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td:only-child,
-html body div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre:has(> td:not(:first-child):empty) > td:first-child {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td:only-child,
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre:has(> td:not(:first-child):empty) > td:first-child {
     border-radius: 10px !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre:has(> td:not(:first-child):empty) > td:first-child {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre:has(> td:not(:first-child):empty) > td:first-child {
     width: 100% !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td:not(:first-child):empty {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td:not(:first-child):empty {
     display: none !important;
 }
-html body div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td table {
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td table {
     width: 100% !important;
 }
 
@@ -1539,15 +1539,44 @@ html body .arearef[data-module-part="ticket"] .pagination.paginationref li.litex
 /* Boutons de changement de statut (« En cours », « Résolu »…) toujours tout en bas
    de la colonne de droite. Chez certains, Kali les insère juste sous la
    Classification : on les renvoie en bas sans toucher au reste. */
-html body div.tabBar .fichehalfright:has(.navBarForStatus) {
+html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright:has(.navBarForStatus) {
     display: flex !important;
     flex-direction: column !important;
 }
-html body div.tabBar .fichehalfright:has(.navBarForStatus) > form {
+html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright:has(.navBarForStatus) > form {
     display: contents !important;
 }
-html body div.tabBar .fichehalfright .navBarForStatus {
+html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright .navBarForStatus {
     order: 99 !important;
+}
+
+/* Fiche client : lignes repliées (section fermée) → vraiment cachées,
+   et titres de section (« Informations spécifiques… ») sur toute la largeur */
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr[style*="display: none"],
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr[style*="display:none"],
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:has(> td:only-child > script):not(:has(> td > :not(script, style))) {
+    display: none !important;
+}
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.trextrafieldseparator {
+    grid-column: 1 / -1 !important;
+    display: block !important;
+    margin-top: 8px !important;
+    padding: 6px 2px !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid #6a4c86 !important;
+    border-radius: 0 !important;
+}
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.trextrafieldseparator > td {
+    display: block !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #6a4c86 !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
 }
 
 /* Criticité client (P1, P2…) : bien visible dans la fiche.
@@ -2207,6 +2236,15 @@ html body .readmore-block .readmore-block__full-text {
 html body .readmore-block .read-more-link,
 html body .readmore-block .read-less-link {
     display: none !important;
+}
+
+/* ===== Fiches (clients…) : valeurs en pastille grise copiables =====
+   Ex. « Ref. client final » : Dolibarr bloque la sélection de ces pastilles.
+   Un clic sélectionne maintenant toute la valeur, puis Ctrl+C. */
+html body td.valuefield li.select2-search-choice-dolibarr {
+    user-select: all !important;
+    -webkit-user-select: all !important;
+    cursor: copy !important;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
