@@ -1,0 +1,878 @@
+/* ==UserStyle==
+@name         Kali Koesio - mode sombre
+@namespace    koesio
+@version      1.0
+@description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
+@author       Koesio
+@updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
+@downloadURL  https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
+==/UserStyle== */
+
+@-moz-document url-prefix("https://kali.koesio.com/") {
+/* =====================================================================
+   MODE SOMBRE – calque posé par-dessus le thème clair « Kali Koesio ».
+   Généré automatiquement à partir du thème clair (couleurs claires →
+   sombres, textes foncés → clairs), puis règles « base » pour les
+   éléments de Dolibarr que le thème clair ne touche pas.
+   Ne pas modifier à la main : demander une regénération.
+   ===================================================================== */
+:root:root {
+    --bg: #121318;
+    --bg-2: #1d1e22;
+    --bg-3: #17181b;
+    --text: #dadada;
+    --border: #3f4146;
+    --link: #80a7e5;
+}
+html:root input,
+html:root select,
+html:root textarea {
+    background: #1b1d23 !important;
+}
+html:root #id-top,
+html:root #id-top * {
+    color: #ffffff !important;
+}
+html:root #id-top input {
+    background: #2d281b !important;
+}
+html:root body #id-top li.tmenusel,
+html:root body #id-top li.tmenusel *,
+html:root body #id-top li.tmenusel a,
+html:root body #id-top li.tmenusel [class*="fa-"] {
+    color: #b49ad3 !important;
+}
+html:root body #id-top .dropdown-menu,
+html:root body #id-top .dropdown-content,
+html:root body #id-top [class*="dropdown-menu"] {
+    background: #1b1d23 !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.288) !important;
+}
+html:root body #id-top .dropdown-menu *,
+html:root body #id-top .dropdown-content *,
+html:root body #id-top [class*="dropdown-menu"] * {
+    color: #dbdbdb !important;
+}
+html:root body #id-top .dropdown-menu a[class*="button"],
+html:root body #id-top .dropdown-menu .btn,
+html:root body #id-top .dropdown-content a[class*="button"] {
+    border: 1px solid #55386f !important;
+}
+html:root body #id-top .dropdown-menu a[class*="button"],
+html:root body #id-top .dropdown-menu a[class*="button"] *,
+html:root body #id-top .dropdown-menu .btn,
+html:root body #id-top .dropdown-menu .btn *,
+html:root body #id-top .dropdown-content a[class*="button"],
+html:root body #id-top .dropdown-content a[class*="button"] * {
+    color: #ffffff !important;
+}
+html:root body #id-top .dropdown-menu .user-footer a.button-top-menu-dropdown {
+    background: #8a6cb0 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+    color: #ffffff !important;
+}
+html:root body #id-top .dropdown-menu .user-footer a.button-top-menu-dropdown * {
+    color: #ffffff !important;
+}
+html:root body #id-top .dropdown-menu .user-footer a.button-top-menu-dropdown:hover {
+    background: #7656a0 !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.48) !important;
+}
+html:root body #id-top .dropdown-menu .user-footer a[href*="logout"] {
+    background: #b9524a !important;
+}
+html:root body #id-top .dropdown-menu .user-footer a[href*="logout"]:hover {
+    background: #9f433c !important;
+}
+html:root body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):hover::before {
+    background: rgba(43, 43, 43, 0.13);
+}
+html:root body #id-top .login_block_other a {
+    box-shadow: 0 0 0 2px #1b1d23 !important;
+}
+html:root body #id-top .login_block_other a:hover {
+    background-color: #55386f !important;
+    border-color: #55386f !important;
+}
+html:root body #id-top .login_block_other a,
+html:root body #id-top .login_block_other a i,
+html:root body #id-top .login_block_other a span,
+html:root body #id-top .login_block_other a [class*="fa"],
+html:root body #id-top .login_block_other a [class*="picto"] {
+    color: #ffffff !important;
+}
+html:root body #id-top .login_block_other .aversion,
+html:root body #id-top .login_block_other > span:not([class*="fa"]):not([class*="picto"]) {
+    background-color: #1f1a29 !important;
+    border: 1px solid #40394f !important;
+    color: #ab97ce !important;
+}
+html:root body #id-top .login_block_other span span {
+    color: #ab97ce !important;
+}
+html:root body #id-left {
+    border-right: 1px solid #30333c !important;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08) !important;
+}
+html:root body #id-left div.blockvmenu {
+    background: #1b1d23 !important;
+    border: 1px solid #363941 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.096) !important;
+}
+html:root body #id-left .menu_titre {
+    border-bottom: 1px solid #36333e !important;
+}
+html:root body #id-left .menu_titre,
+html:root body #id-left .menu_titre a,
+html:root body #id-left .menu_titre span.vmenu {
+    color: #b49ad3 !important;
+}
+html:root body #id-left .menu_titre img,
+html:root body #id-left .menu_titre :is(span, i)[class*="fa-"]:empty {
+    background-color: #211b2b !important;
+    color: #b49ad3 !important;
+}
+html:root body #id-left .menu_contenu a,
+html:root body #id-left .menu_contenu a:visited,
+html:root body #id-left a.vsmenu {
+    color: #c1c5d0 !important;
+}
+html:root body #id-left .menu_contenu a::before {
+    background: #121016;
+}
+html:root body #id-left .menu_contenu:hover {
+    background: #211b2b !important;
+}
+html:root body #id-left .menu_contenu:hover a {
+    color: #b49ad3 !important;
+}
+html:root table.liste tr.oddeven:nth-of-type(odd) {
+    background: #1e2126 !important;
+}
+html:root table.liste tr.oddeven:nth-of-type(even) {
+    background: #23262b !important;
+}
+html:root table.liste tr.oddeven:hover {
+    background: #181a1d !important;
+}
+html:root body table.liste tr.oddeven > td {
+    border-bottom: 1px solid #393c42 !important;
+}
+html:root tr.liste_titre,
+html:root tr.liste_titre_filter,
+html:root .liste_titre,
+html:root tr.liste_titre td,
+html:root tr.liste_titre th,
+html:root tr.liste_titre_filter td,
+html:root tr.liste_titre_filter th {
+    color: #f2cdc9 !important;
+}
+html:root tr.liste_titre a,
+html:root tr.liste_titre_filter a {
+    color: #f2cdc9 !important;
+}
+html:root body table.liste tr.oddeven a[href*="ticket/card.php"] > span.fa-ticket-alt {
+    background: #1f2124 !important;
+    color: #b0b4bf !important;
+}
+html:root body table.liste tr.oddeven:has(> td > span[title="Support - Incident"], > td[title="INC"]) a[href*="ticket/card.php"] > span.fa-ticket-alt {
+    background: #2c1716 !important;
+    color: #e18784 !important;
+}
+html:root body table.liste tr.oddeven:has(> td > span[title="Support - Assistance"], > td[title="ASS"]) a[href*="ticket/card.php"] > span.fa-ticket-alt {
+    background: #172029 !important;
+    color: #82ade3 !important;
+}
+html:root body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
+    --gtr-bg: #1a2518;
+}
+html:root body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] .badge-green) {
+    --gtr-bg: #1a2518;
+}
+html:root body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-yellow, .badge-orange, .badge-warning)) {
+    --gtr-bg: #281f0f;
+}
+html:root body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-red, .badge-danger)) {
+    --gtr-bg: #2b1513;
+}
+html:root body table.liste td[data-key$="gti_status"]:has(:is(.badge-yellow, .badge-orange, .badge-warning)) {
+    color: #f4bf71 !important;
+}
+html:root body table.liste td[data-key$="gti_status"]:has(:is(.badge-red, .badge-danger)) {
+    color: #e58080 !important;
+}
+html:root body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(-n/**/+12)::before,
+html:root body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13)::before {
+    background: color-mix(in srgb, var(--c) 7%, #1b1d23);
+    border: 1px solid color-mix(in srgb, var(--c) 25%, #333333);
+    box-shadow: inset 0 4px 0 var(--c), 0 2px 6px rgba(0, 0, 0, 0.128);
+}
+html:root body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"])::before {
+    color: #999ea9;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(1) {
+    --c: #959ba7;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(2) {
+    --c: #f0cc4c;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(3) {
+    --c: #e4e458;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(4) {
+    --c: #5be1b1;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(5) {
+    --c: #f0a84c;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(6) {
+    --c: #e0925c;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(7) {
+    --c: #dd5f5f;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(8) {
+    --c: #66bad7;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(9) {
+    --c: #ea538e;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(10) {
+    --c: #9b77c5;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(11) {
+    --c: #71cb76;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(12) {
+    --c: #6790d6;
+}
+html:root body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13) {
+    --c: #8b9bb1;
+}
+html:root body .badge.badge-status2 {
+    background-color: #9a9a24 !important;
+    color: #ffffff !important;
+    border: 1px solid #9a9a24 !important;
+}
+html:root span.badge.badge-status501 {
+    background-color: #d92d2d !important;
+    border: 1px solid #d92d2d !important;
+    color: #ffffff !important;
+}
+html:root body.mod-order span.badge.badge-status1 {
+    background: #3b82f6 !important;
+    border: 1px solid #3b82f6 !important;
+    color: #ffffff !important;
+}
+html:root body.mod-order span.badge.badge-status4 {
+    background: #f08c00 !important;
+    border: 1px solid #f08c00 !important;
+    color: #ffffff !important;
+}
+html:root body.mod-order span.badge.badge-status6 {
+    background: #22a06b !important;
+    border: 1px solid #22a06b !important;
+    color: #ffffff !important;
+}
+html:root body.mod-order span.badge.badge-status9 {
+    background: #e5484d !important;
+    border: 1px solid #e5484d !important;
+    color: #ffffff !important;
+}
+html:root body a.butAction,
+html:root body .butAction,
+html:root body a.button,
+html:root body input.button,
+html:root body input[type="submit"],
+html:root body input[type="button"],
+html:root body button {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32) !important;
+    color: #ffffff !important;
+}
+html:root body a.butAction:hover,
+html:root body .butAction:hover,
+html:root body a.button:hover,
+html:root body input.button:hover,
+html:root body input[type="submit"]:hover,
+html:root body input[type="button"]:hover,
+html:root body button:hover {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.448) !important;
+}
+html:root .button-cancel {
+    background: #4e4b44 !important;
+    border-color: #77726a !important;
+}
+html:root body input[type="submit"].button-save,
+html:root body input[type="submit"].button,
+html:root body input.button-cancel,
+html:root body input[name="cancel"] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html:root body input.button.button-cancel[name="cancel"] {
+    background: #1b1d23 !important;
+    color: #e58080 !important;
+    -webkit-text-fill-color: #e58080 !important;
+    border: 1px solid #c62828 !important;
+}
+html:root body input.button.button-cancel[name="cancel"]:hover {
+    background: #321a17 !important;
+}
+html:root a.butStatus,
+html:root a.butAction.butStatus {
+    background: #1b1d23 !important;
+    color: #d1d1d1 !important;
+    border: 1px solid #494949 !important;
+}
+html:root a.butStatus:hover,
+html:root a.butAction.butStatus:hover {
+    background: #231d2c !important;
+    border-color: #6a4c86 !important;
+    color: #a996cf !important;
+}
+html:root .cke,
+html:root .cke_inner,
+html:root .cke_contents,
+html:root .cke_wysiwyg_div,
+html:root .cke_wysiwyg_frame,
+html:root .cke_editable,
+html:root body.cke_editable,
+html:root:has(body.cke_editable) {
+    background: #1b1d23 !important;
+}
+html:root div.longmessagecut,
+html:root div.longmessagecut.small {
+    color: #dedede !important;
+    background: #1b1d23 !important;
+    border: 2px solid #54426b !important;
+    border-left: 6px solid #6a4c86 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.288) !important;
+}
+html:root body div.tabBar > div.arearef {
+    background: #1b1d23 !important;
+    border: 1px solid #363941 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.096) !important;
+}
+html:root body div.tabBar .fichecenter > .fichehalfleft,
+html:root body div.tabBar .fichecenter > .fichehalfright {
+    background: #1b1d23 !important;
+    border: 1px solid #363941 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.096) !important;
+}
+html:root body div.tabBar table.tableforfield > tbody > tr > td {
+    border-bottom: 1px solid #34373d !important;
+}
+html:root body div.tabBar table.tableforfield > tbody > tr > td:first-child {
+    color: #b0b4bf !important;
+}
+html:root body div.tabs {
+    background: #1b1d23 !important;
+    border: 1px solid #363941 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.096) !important;
+}
+html:root body div.tabs .tabsElem a.tab {
+    color: #c1c5d0 !important;
+}
+html:root body div.tabs .tabsElem:not(.tabsElemActive) div.tab:hover {
+    background: #211b2b !important;
+}
+html:root body div.tabs .tabsElem:not(.tabsElemActive) div.tab:hover a.tab {
+    color: #b49ad3 !important;
+}
+html:root body div.tabs .tabsElemActive div.tab.tabactive {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+html:root body div.tabs .tabsElemActive div.tab.tabactive a.tab,
+html:root body div.tabs .tabsElemActive div.tab.tabactive a.tab [class*="fa-"] {
+    color: #ffffff !important;
+}
+html:root body div.tabs a.tab .badge {
+    background: #1f1a29 !important;
+    color: #ab97ce !important;
+}
+html:root body div.tabs .tabsElemActive a.tab .badge {
+    background: rgba(43, 43, 43, 0.25) !important;
+    color: #ffffff !important;
+}
+html:root body .navBarForStatus a.butStatus {
+    border-color: #3b3d43 !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.096) !important;
+}
+html:root body div.tabBar table.tableforfield > tbody > tr.trextrafieldseparator > td {
+    color: #b49ad3 !important;
+}
+html:root body div.tabBar table.tableforfield > tbody > tr.trextrafieldseparator > td strong,
+html:root body div.tabBar table.tableforfield > tbody > tr.trextrafieldseparator > td [class*="fa-"] {
+    color: #b49ad3 !important;
+}
+html:root body div.tabBar tr.liste_titre,
+html:root body div.tabBar tr.liste_titre td,
+html:root body div.tabBar tr.liste_titre th {
+    color: #b49ad3 !important;
+}
+html:root body div.tabBar table > tbody > tr.liste_titre.liste_titre > td,
+html:root body div.tabBar table > tbody > tr.liste_titre.liste_titre > th {
+    background: #1f1929 !important;
+    border-bottom: 1px solid #3f374c !important;
+}
+html:root body div.tabBar tr.liste_titre .fa-pencil-alt {
+    color: #ad99cc !important;
+}
+html:root body div.tabBar tr.liste_titre a:hover .fa-pencil-alt {
+    color: #b49ad3 !important;
+}
+html:root body div.tabBar tr.liste_titre.liste_titre td td {
+    color: #b49ad3 !important;
+}
+html:root body div.tabBar table > tbody > tr.liste_titre.liste_titre > td {
+    background: #221b2c !important;
+}
+html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) {
+    background: #25202f !important;
+    border: 1px solid #393244 !important;
+}
+html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child,
+html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child td {
+    color: #a8a1b6 !important;
+}
+html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:not(:first-child) {
+    color: #ced2df !important;
+}
+html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td {
+    background: #221b2c !important;
+}
+html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield > tbody > tr.liste_titre > td:first-child {
+    box-shadow: inset 4px 0 0 #6a4c86 !important;
+}
+html:root body .arearef .refid > span.valignmiddle:first-child:hover,
+html:root body .arearef .refidno > span.smallonsmartphone:hover,
+html:root body td.valuefield.ticket_extras_ref_customer:not(:empty):hover {
+    background: #1f1929 !important;
+    box-shadow: 0 0 0 3px #1f1929 !important;
+}
+html:root body .arearef .refid > span.valignmiddle:first-child:hover::after,
+html:root body .arearef .refidno > span.smallonsmartphone:hover::after,
+html:root body td.valuefield.ticket_extras_ref_customer:not(:empty):hover::after {
+    color: #b39dc8;
+}
+html:root body .arearef[data-module-part="ticket"] .divphotoref .photoref {
+    border: 1px solid #3c3249 !important;
+    background: #25202f !important;
+}
+html:root body .arearef[data-module-part="ticket"] .refid > span.valignmiddle:first-child {
+    color: #b39dc8 !important;
+}
+html:root body .arearef[data-module-part="ticket"] .refid > span[title="ID de suivi"] {
+    background: #121318;
+    color: #999ea9 !important;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > span.smallonsmartphone {
+    color: #ced2df !important;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > a.editfielda .fa-pencil-alt {
+    color: #ad99cc !important;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > a[href*="/user/card.php"] {
+    background: #121318;
+    border: 1px solid #393b40;
+    color: #ced2df !important;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > a[href*="/user/card.php"]::before {
+    color: #999ea9;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > span.fa-building,
+html:root body .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child),
+html:root body .arearef[data-module-part="ticket"] .refidno > a.refurl {
+    background: #1f1929 !important;
+    border: 1px solid #3d344b;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > span.fa-building {
+    border-left: 1px solid #3d344b;
+    color: #b39dc8 !important;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > a.refurl {
+    border-right: 1px solid #3d344b;
+    color: #b497ce !important;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > br + a.refurl {
+    border-left: 1px solid #3d344b;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > br + a.refurl::before {
+    color: #b39dc8;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > a[href*="/ticket/list.php?socid"] {
+    border: 1px solid #3d344b;
+    color: #b39dc8 !important;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > a[href*="/ticket/list.php?socid"] .fa-ticket-alt {
+    color: #b39dc8 !important;
+}
+html:root body .arearef[data-module-part="ticket"] .refidno > a[href*="/ticket/list.php?socid"]:hover {
+    background: #221b2c;
+}
+html:root body .arearef[data-module-part="ticket"] .pagination.paginationref li.litext a {
+    background: #221b2c;
+    color: #b39dc8 !important;
+}
+html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.trextrafieldseparator {
+    border-bottom: 2px solid #6a4c86 !important;
+}
+html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.trextrafieldseparator > td {
+    color: #b39dc8 !important;
+}
+html:root body div.tabBar td.valuefield.ticket_extras_customer_priority {
+    color: #b49ad3 !important;
+}
+html:root body div.tabBar td.valuefield.ticket_extras_customer_priority::before {
+    color: #b49ad3;
+}
+html:root body .timeline-item.timeline-item {
+    background: #1b1d23 !important;
+    border: 1px solid #3f384a !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16) !important;
+}
+html:root body .timeline-item.timeline-item .timeline-header {
+    background: #231d2c !important;
+    border-bottom: 1px solid #3b3347 !important;
+}
+html:root body .timeline-item .timeline-header .messaging-author a,
+html:root body .timeline-item .timeline-header .messaging-author a:visited,
+html:root body .timeline-item .timeline-header .usertext {
+    color: #a996cf !important;
+}
+html:root body .timeline-item .timeline-header .messaging-title,
+html:root body .timeline-item .timeline-header .messaging-title *:not([class*="fa"]):not([class*="picto"]):not([class*="icon"]) {
+    color: #dedede !important;
+}
+html:root body .timeline-item .timeline-header .messaging-title [class*="lock"],
+html:root body .timeline-item .timeline-header .messaging-title [class*="picto"],
+html:root body .timeline-item .timeline-header .messaging-title [class*="fa-"] {
+    color: #f4bf71 !important;
+}
+html:root body .timeline-item.timeline-item .timeline-body.timeline-body,
+html:root body .timeline-item.timeline-item .timeline-body.timeline-body *:not(i):not(a):not([class*="fa"]):not([class*="icon"]) {
+    color: #dddddd !important;
+}
+html:root body .timeline-item.timeline-item .timeline-footer {
+    background: #262030 !important;
+    border-top: 1px solid #3b3347 !important;
+}
+html:root body .timeline-item.timeline-item:has([class*="fa-lock"]),
+html:root body .timeline-item.timeline-item:has([class*="fa-user-lock"]) {
+    background: #393116 !important;
+    border: 1px solid #524933 !important;
+    border-left: 4px solid #d8bb7a !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.128) !important;
+}
+html:root body .timeline-item.timeline-item:has([class*="fa-lock"]) .timeline-header,
+html:root body .timeline-item.timeline-item:has([class*="fa-user-lock"]) .timeline-header {
+    background: #2c2614 !important;
+    border-bottom: 1px solid #524933 !important;
+}
+html:root body .timeline-item.timeline-item:has([class*="fa-lock"]) .timeline-body,
+html:root body .timeline-item.timeline-item:has([class*="fa-user-lock"]) .timeline-body,
+html:root body .timeline-item.timeline-item:has([class*="fa-lock"]) .timeline-footer,
+html:root body .timeline-item.timeline-item:has([class*="fa-user-lock"]) .timeline-footer {
+    border-color: #524933 !important;
+}
+html:root body ul.timeline > li > span.fas,
+html:root body ul.timeline > li > span.fa {
+    border: 2px solid #333333 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+html:root body ul.timeline > li > span.fas.fa-cog {
+    background: #141e2a !important;
+    color: #7cabe9 !important;
+}
+html:root body ul.timeline > li > span.fas.fa-user-cog {
+    background: #1f1a29 !important;
+    color: #b39dc8 !important;
+}
+html:root body ul.timeline > li[class*="msg_private"] > span.fas {
+    background: #272111 !important;
+    color: #e9bd7c !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private_notif > span.fas {
+    background: #1d2024 !important;
+    color: #afb6bf !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private > span.fas {
+    background: #18140b !important;
+    color: #f4c671 !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private > .timeline-item.timeline-item {
+    background: #312a13 !important;
+    border: 1px solid #5e5538 !important;
+    border-left: 4px solid #dcaa2e !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private > .timeline-item.timeline-item .timeline-header {
+    background: #231e0f !important;
+    border-bottom: 1px solid #5e5538 !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private > .timeline-item.timeline-item .timeline-footer {
+    background: #2e2611 !important;
+    border-color: #5e5538 !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_sentbymail > .timeline-item.timeline-item {
+    border: 1px solid #2e3d4f !important;
+    border-left: 4px solid #1f5fb4 !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_sentbymail > .timeline-item.timeline-item .timeline-header {
+    background: #16222f !important;
+    border-bottom: 1px solid #2e3d4f !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_sentbymail > .timeline-item.timeline-item .timeline-footer {
+    background: #182636 !important;
+    border-top: 1px solid #2e3d4f !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item .timeline-header .messaging-title::before {
+    background: #191a1e;
+    color: #b6bdc9;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private > .timeline-item .timeline-header .messaging-title::before {
+    background: #f5dd8e;
+    color: #f4c571;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_sentbymail > .timeline-item .timeline-header .messaging-title::before {
+    background: #1f5fb4;
+    color: #ffffff;
+}
+html:root body ul.timeline > li:has(> span.fa-user-cog) > .timeline-item .timeline-header .messaging-title::before {
+    background: #1b1d23;
+    color: #b6aaca;
+    border: 1px dashed #b9a7d3;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private_notif:has(> span.fa-user-cog) > .timeline-item .timeline-header .messaging-title::before {
+    background: #191a1e;
+    color: #b6bdc9;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg > span.fas {
+    background: #1f1a29 !important;
+    color: #b49ad3 !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg > .timeline-item.timeline-item {
+    border: 1px solid #3f374c !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg > .timeline-item.timeline-item .timeline-header {
+    background: #1f1927 !important;
+    border-bottom: 1px solid #3f374c !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg > .timeline-item.timeline-item .timeline-footer {
+    background: #261f2f !important;
+    border-top: 1px solid #3f374c !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg > .timeline-item .timeline-header .messaging-title::before {
+    color: #ffffff;
+}
+html:root body ul.timeline > li:has(> span.fa-user-cog):not([class*="msg_private"]) > .timeline-item.timeline-item {
+    border: 1px dashed #3f384a !important;
+    border-left: 3px solid #b9a7d3 !important;
+}
+html:root body ul.timeline > li:has(> span.fa-user-cog):not([class*="msg_private"]) > .timeline-item .timeline-header .messaging-title,
+html:root body ul.timeline > li:has(> span.fa-user-cog):not([class*="msg_private"]) > .timeline-item .timeline-header .messaging-title *:not([class*="fa"]) {
+    color: #b0b4bf !important;
+}
+html:root body ul.timeline > li.time-label > span.timeline-badge-date {
+    color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item.timeline-item {
+    border: 1px dotted #3f4348 !important;
+    border-left: 3px solid #474b50 !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item .timeline-header .messaging-title,
+html:root body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item .timeline-header .messaging-title *:not([class*="fa"]) {
+    color: #a9adb7 !important;
+}
+html:root body table.table-fiche-title:has(+ div.filters-container ul.timeline) div.titre::after {
+    background: no-repeat left center url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='604' height='21' viewBox='0 0 604 21'%3E%3Ctext x='0' y='15' font-family='Arial,sans-serif' font-size='11.5' fill='%239aa0ab'%3EL%C3%A9gende :%3C/text%3E%3Crect x='64.5' y='1.5' width='128' height='18' rx='9' fill='%236a4c86'/%3E%3Ctext x='128.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%23ffffff'%3ERETOUR KAPITANO%3C/text%3E%3Crect x='200.5' y='1.5' width='98' height='18' rx='9' fill='%231f5fb4'/%3E%3Ctext x='249.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%23ffffff'%3EMAIL ENVOY%C3%89%3C/text%3E%3Crect x='306.5' y='1.5' width='106' height='18' rx='9' fill='%23f5dd8e'/%3E%3Ctext x='359.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%236b4500'%3ENOTE INTERNE%3C/text%3E%3Crect x='420.5' y='1.5' width='106' height='18' rx='9' fill='%233b4047'/%3E%3Ctext x='473.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%23c8cdd4'%3ENOTIFICATION%3C/text%3E%3Crect x='534.5' y='1.5' width='62' height='18' rx='9' fill='%231b1d23' stroke='%23b9a7d3' stroke-dasharray='3 2'/%3E%3Ctext x='565.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%23c9b8e3'%3EACTION%3C/text%3E%3C/svg%3E");
+}
+html:root body ul.timeline .messaging-author a[href$="user/card.php?id=869"] {
+    color: #b49ad3 !important;
+}
+html:root body ul.timeline .messaging-author a[href$="user/card.php?id=1"] .userimg::before {
+    background: #2b7a8c;
+    color: #ffffff;
+}
+html:root body ul.timeline .messaging-author a[href$="user/card.php?id=1"] {
+    color: #8accdb !important;
+}
+html:root body ul.timeline .messaging-author a[href$="user/card.php?id=1"]::after {
+    background: #172123;
+    border: 1px solid #3f5358;
+    color: #88cedd;
+}
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#subject) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#message) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_socid) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:first-child {
+    background: #221b2c !important;
+    box-shadow: inset 4px 0 0 #6a4c86 !important;
+    color: #b497ce !important;
+}
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#subject) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#message) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_socid) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:last-child {
+    background: #271e33 !important;
+}
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selecttype_code) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code option:is([value="M-PU"], [value="M-PC"], [value="M-PS"]):checked) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code option[value="P1"]:checked) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid option:checked:not([value="-1"])) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create:checked) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign option:checked:not([value="-1"])) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue:has(#options_queue option[value="15"]:checked) > td:first-child {
+    background: #1b261e !important;
+    box-shadow: inset 4px 0 0 #22a06b !important;
+    color: #84e1b6 !important;
+}
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selecttype_code) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code option:is([value="M-PU"], [value="M-PC"], [value="M-PS"]):checked) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code option[value="P1"]:checked) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid option:checked:not([value="-1"])) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create:checked) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign option:checked:not([value="-1"])) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue:has(#options_queue option[value="15"]:checked) > td:last-child {
+    background: #1f2f23 !important;
+}
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > input[name="ref"]) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selecttype_code) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#subject) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#message) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#addedfile) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_socid) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_link_external_order > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_source > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_perimeters > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_responsibility > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_cause > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_customer_priority > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:last-child::after {
+    color: #b39dc8;
+}
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selecttype_code) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code option:is([value="M-PU"], [value="M-PC"], [value="M-PS"]):checked) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code option[value="P1"]:checked) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid option:checked:not([value="-1"])) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create:checked) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign option:checked:not([value="-1"])) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue:has(#options_queue option[value="15"]:checked) > td:last-child::after {
+    color: #84e1b6;
+}
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > input[name="ref"]) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#addedfile) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_link_external_order > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_source > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_perimeters > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_responsibility > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_cause > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_customer_priority > td:last-child::after {
+    color: #a9adb7;
+}
+html:root body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid #3c3249 !important;
+}
+html:root body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) .ui-dialog-titlebar {
+    border-bottom: 2px solid #6a4c86 !important;
+}
+html:root body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) .ui-dialog-title {
+    color: #b39dc8 !important;
+}
+html:root body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close::before {
+    color: #a9adb7;
+}
+html:root body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close:hover {
+    background: #1f1929 !important;
+}
+html:root body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close:hover::before {
+    color: #b39dc8;
+}
+html:root body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) .ui-dialog-buttonpane {
+    border-top: 1px solid #372e46 !important;
+}
+
+/* ---- Base sombre : éléments de Dolibarr non couverts par le thème ---- */
+html:root { color-scheme: dark; }
+html:root body, html:root #id-container, html:root #id-right, html:root .fiche, html:root div.fiche {
+    color: #dadada !important;
+}
+html:root ::placeholder { color: #7d828c !important; opacity: 1 !important; }
+html:root input, html:root select, html:root textarea {
+    color: #dadada !important;
+    border-color: #3a3d45 !important;
+}
+html:root input[type="checkbox"], html:root input[type="radio"] { accent-color: #8a6cb0; }
+html:root .opacitymedium, html:root .opacityhigh { color: #9aa0ab !important; opacity: 0.9 !important; }
+
+/* Badges de statut : contour sur fond sombre, gris lisibles */
+html:root span.badge.badge-status0:not(.badge-dot) { background: transparent !important; color: #b4b9c2 !important; border-color: #5a5f69 !important; }
+html:root span.badge.badge-status3:not(.badge-dot) { background: transparent !important; color: #e0c23e !important; border-color: #bca52b !important; }
+html:root span.badge.badge-status7:not(.badge-dot) { background: transparent !important; color: #6fd062 !important; border-color: #3f9d33 !important; }
+html:root span.badge.badge-status503:not(.badge-dot) { background: transparent !important; color: #e4e4e4 !important; border-color: #8a8470 !important; }
+html:root span.badge.badge-status5:not(.badge-dot),
+html:root span.badge.badge-status6:not(.badge-dot),
+html:root span.badge.badge-status9:not(.badge-dot) { background: #3b4047 !important; color: #c8cdd4 !important; }
+
+/* Listes déroulantes select2 */
+html:root .select2-container .select2-selection,
+html:root .select2-container--default .select2-selection--single,
+html:root .select2-container--default .select2-selection--multiple {
+    background: #1b1d23 !important;
+    border-color: #3a3d45 !important;
+}
+html:root .select2-container .select2-selection__rendered { color: #dadada !important; }
+html:root .select2-dropdown, html:root .select2-results, html:root .select2-search--dropdown {
+    background: #1b1d23 !important;
+    border-color: #3a3d45 !important;
+    color: #dadada !important;
+}
+html:root .select2-results__option { color: #dadada !important; background: transparent !important; }
+html:root .select2-results__option--highlighted,
+html:root .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background: #4a3a63 !important; color: #ffffff !important;
+}
+html:root .select2-container--default .select2-selection--multiple .select2-selection__choice,
+html:root li.select2-search-choice-dolibarr {
+    background: #2c2f37 !important; color: #dadada !important; border-color: #3a3d45 !important;
+}
+
+/* Infobulles, fenêtres, calendrier */
+html:root .ui-tooltip, html:root #tiptip_content, html:root .classfortooltip + .ui-tooltip {
+    background: #23252c !important; color: #dadada !important; border-color: #3a3d45 !important;
+}
+html:root .ui-widget-content, html:root .ui-dialog, html:root .ui-dialog-content,
+html:root .ui-datepicker, html:root .ui-autocomplete, html:root .ui-menu {
+    background: #1b1d23 !important; color: #dadada !important; border-color: #3a3d45 !important;
+}
+html:root .ui-dialog .ui-dialog-buttonpane { background: #1b1d23 !important; }
+html:root .ui-widget-header { background: #23252c !important; color: #dadada !important; border-color: #3a3d45 !important; }
+html:root .ui-state-default:not(button), html:root .ui-widget-content .ui-state-default:not(button) { background: #23252c !important; color: #dadada !important; border-color: #3a3d45 !important; }
+html:root .ui-state-hover:not(button), html:root .ui-state-active:not(button), html:root .ui-state-highlight:not(button) { background: #4a3a63 !important; color: #fff !important; }
+html:root .ui-widget-overlay { background: #000 !important; opacity: 0.6 !important; }
+}
