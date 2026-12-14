@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.14
+@version      3.15
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -1980,6 +1980,12 @@ html body ul.timeline > li.timeline-code-ticket_msg_private_notif > span.fas {
     top: 2px !important;
 }
 
+/* Titres de section (Événements sur le ticket, Fichiers joints…) : Dolibarr les passe
+   en gris (filtre « grayscale ») — ça grisait aussi la légende colorée */
+html body div.fiche .table-fiche-title tr.toptitle td.col-title,
+html body div.fiche .table-fiche-title tr.toptitle td.col-picto {
+    filter: none !important;
+}
 /* Légende à côté du titre « Événements sur le ticket » */
 html body table.table-fiche-title:has(+ div.filters-container ul.timeline) div.titre::after {
     content: "";
