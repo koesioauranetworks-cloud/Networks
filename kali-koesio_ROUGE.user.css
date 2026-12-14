@@ -967,11 +967,18 @@ a.butAction.butStatus:hover {
 }
 .cke_chrome { border: 1px solid var(--border) !important; }
 
-/* Zone plus haute, mais redimensionnable */
-.cke_contents,
-.cke_wysiwyg_frame,
-.cke_wysiwyg_div {
+/* Zone plus haute, et redimensionnable avec la poignée en bas à droite
+   (Dolibarr n'affiche pas la poignée de l'éditeur : on la met sur la zone) */
+.cke_contents {
     min-height: 450px !important;
+    resize: vertical !important;
+    overflow: hidden !important;
+}
+.cke_contents > iframe.cke_wysiwyg_frame,
+.cke_contents > .cke_wysiwyg_div {
+    height: 100% !important;
+    min-height: 0 !important;
+    display: block !important;
 }
 .cke_resizer { display: block !important; }
 
@@ -1527,6 +1534,20 @@ html body .arearef[data-module-part="ticket"] .pagination.paginationref li.litex
     border-radius: 999px;
     background: #f1ecf9;
     color: #6a4c86 !important;
+}
+
+/* Boutons de changement de statut (« En cours », « Résolu »…) toujours tout en bas
+   de la colonne de droite. Chez certains, Kali les insère juste sous la
+   Classification : on les renvoie en bas sans toucher au reste. */
+html body div.tabBar .fichehalfright:has(.navBarForStatus) {
+    display: flex !important;
+    flex-direction: column !important;
+}
+html body div.tabBar .fichehalfright:has(.navBarForStatus) > form {
+    display: contents !important;
+}
+html body div.tabBar .fichehalfright .navBarForStatus {
+    order: 99 !important;
 }
 
 /* Criticité client (P1, P2…) : bien visible dans la fiche.
