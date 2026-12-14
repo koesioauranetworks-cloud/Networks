@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.7
+@version      1.8
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -44,6 +44,7 @@ html:root .tagtable,
 html:root .tagtr,
 html:root .tagtd,
 html:root .div-table-responsive {
+    background-color: transparent !important;
     color: var(--text) !important;
     border-color: var(--border) !important;
 }
@@ -57,6 +58,7 @@ html:root textarea {
 html:root #id-top,
 html:root #id-top * {
     color: #ffffff !important;
+    background-color: transparent !important;
 }
 html:root #id-top {
     background-color: var(--violet) !important;
@@ -149,7 +151,12 @@ html:root body #id-top .login_block_other > span:not([class*="fa"]):not([class*=
     color: #ab97ce !important;
 }
 html:root body #id-top .login_block_other span span {
+    background: none !important;
     color: #ab97ce !important;
+}
+html:root #id-left *,
+html:root .side-nav-vert * {
+    background-color: transparent !important;
 }
 html:root #id-left a,
 html:root #id-left a:visited {
@@ -181,6 +188,10 @@ html:root body #id-left .menu_titre,
 html:root body #id-left .menu_titre a,
 html:root body #id-left .menu_titre span.vmenu {
     color: #b49ad3 !important;
+}
+html:root body #id-left .menu_titre a,
+html:root body #id-left .menu_titre span:not(:empty) {
+    background: transparent !important;
 }
 html:root body #id-left .menu_titre img,
 html:root body #id-left .menu_titre :is(span, i)[class*="fa-"]:empty {
@@ -463,6 +474,9 @@ html:root div.longmessagecut.small {
     border-left: 6px solid #6a4c86 !important;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.288) !important;
 }
+html:root body div.tabBar {
+    background: transparent !important;
+}
 html:root body div.tabBar > div.arearef {
     background: #1b1d23 !important;
     border: 1px solid #363941 !important;
@@ -485,7 +499,11 @@ html:root body div.tabs {
     border: 1px solid #363941 !important;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.096) !important;
 }
+html:root body div.tabs .tabsElem div.tab {
+    background: transparent !important;
+}
 html:root body div.tabs .tabsElem a.tab {
+    background: transparent !important;
     color: #c1c5d0 !important;
 }
 html:root body div.tabs .tabsElem:not(.tabsElemActive) div.tab:hover {
@@ -525,6 +543,7 @@ html:root body div.tabBar table.tableforfield > tbody > tr.trextrafieldseparator
 html:root body div.tabBar tr.liste_titre,
 html:root body div.tabBar tr.liste_titre td,
 html:root body div.tabBar tr.liste_titre th {
+    background: transparent !important;
     color: #b49ad3 !important;
 }
 html:root body div.tabBar table > tbody > tr.liste_titre.liste_titre > td,
@@ -550,6 +569,9 @@ html:root body div.tabBar table > tbody > tr.liste_titre.liste_titre > td {
 html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) {
     background: #25202f !important;
     border: 1px solid #393244 !important;
+}
+html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td {
+    background: transparent !important;
 }
 html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child,
 html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr:not(.liste_titre) > td:first-child td {
@@ -635,9 +657,11 @@ html:root body .arearef[data-module-part="ticket"] .pagination.paginationref li.
     color: #b39dc8 !important;
 }
 html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.trextrafieldseparator {
+    background: transparent !important;
     border-bottom: 2px solid #6a4c86 !important;
 }
 html:root body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr.trextrafieldseparator > td {
+    background: transparent !important;
     color: #b39dc8 !important;
 }
 html:root body div.tabBar td.valuefield.ticket_extras_customer_priority {
@@ -697,6 +721,7 @@ html:root body .timeline-item.timeline-item:has([class*="fa-lock"]) .timeline-bo
 html:root body .timeline-item.timeline-item:has([class*="fa-user-lock"]) .timeline-body,
 html:root body .timeline-item.timeline-item:has([class*="fa-lock"]) .timeline-footer,
 html:root body .timeline-item.timeline-item:has([class*="fa-user-lock"]) .timeline-footer {
+    background: transparent !important;
     border-color: #524933 !important;
 }
 html:root body ul.timeline > li > span.fas,
@@ -791,8 +816,12 @@ html:root body ul.timeline > li.timeline-code-ticket_msg > .timeline-item .timel
     color: #ffffff;
 }
 html:root body ul.timeline > li:has(> span.fa-user-cog):not([class*="msg_private"]) > .timeline-item.timeline-item {
+    background: transparent !important;
     border: 1px dashed #3f384a !important;
     border-left: 3px solid #b9a7d3 !important;
+}
+html:root body ul.timeline > li:has(> span.fa-user-cog):not([class*="msg_private"]) > .timeline-item.timeline-item .timeline-header {
+    background: transparent !important;
 }
 html:root body ul.timeline > li:has(> span.fa-user-cog):not([class*="msg_private"]) > .timeline-item .timeline-header .messaging-title,
 html:root body ul.timeline > li:has(> span.fa-user-cog):not([class*="msg_private"]) > .timeline-item .timeline-header .messaging-title *:not([class*="fa"]) {
@@ -804,8 +833,12 @@ html:root body ul.timeline > li.time-label > span.timeline-badge-date {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
 }
 html:root body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item.timeline-item {
+    background: transparent !important;
     border: 1px dotted #3f4348 !important;
     border-left: 3px solid #474b50 !important;
+}
+html:root body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item.timeline-item .timeline-header {
+    background: transparent !important;
 }
 html:root body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item .timeline-header .messaging-title,
 html:root body ul.timeline > li.timeline-code-ticket_msg_private_notif > .timeline-item .timeline-header .messaging-title *:not([class*="fa"]) {
@@ -926,10 +959,14 @@ html:root body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) {
     border: 1px solid #3c3249 !important;
 }
 html:root body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) .ui-dialog-titlebar {
+    background: transparent !important;
     border-bottom: 2px solid #6a4c86 !important;
 }
 html:root body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) .ui-dialog-title {
     color: #b39dc8 !important;
+}
+html:root body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close {
+    background: transparent !important;
 }
 html:root body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close::before {
     color: #a9adb7;
