@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.13
+@version      3.14
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -954,6 +954,51 @@ a.butAction.butStatus:hover {
     border-color: #6a4c86 !important;
     color: #3b2a5c !important;
 }
+
+/* Boutons « Clôturer » + « Résolu » regroupés dans une même section
+   (espace + petit trait vertical avant Clôturer et après Résolu).
+   Clôturer : version contour du bouton violet, vert au survol. */
+html body div.tabsAction a.butAction[href*="action=close"] {
+    position: relative !important;
+    margin-left: 28px !important;
+    overflow: visible !important;
+    padding: calc(0.6em - 1.25px) calc(0.7em - 2px) !important;   /* même hauteur que les autres malgré le bord */
+    background: #f1ecf9 !important;
+    color: #4a2f63 !important;
+    border: 2px solid #8a6cb0 !important;
+    box-shadow: none !important;
+}
+html body div.tabsAction a.butAction[href*="action=close"] .textbutton {
+    color: #4a2f63 !important;
+}
+html body div.tabsAction a.butAction[href*="action=close"]:hover {
+    background: #3cc489 !important;
+    border-color: #3cc489 !important;
+    color: #ffffff !important;
+}
+html body div.tabsAction a.butAction[href*="action=close"]:hover .textbutton {
+    color: #ffffff !important;
+}
+html body div.tabsAction a.butAction[href*="action=resolved"] {
+    position: relative !important;
+    margin-right: 28px !important;
+    overflow: visible !important;
+}
+/* Les deux traits : identiques, centrés sur le bouton, 16 px du bord */
+html body div.tabsAction a.butAction[href*="action=close"]::before,
+html body div.tabsAction a.butAction[href*="action=resolved"]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 2px;
+    height: 24px;
+    margin-top: -12px;
+    border-radius: 2px;
+    background: #c9bedb;
+    pointer-events: none;
+}
+html body div.tabsAction a.butAction[href*="action=close"]::before { left: -18px; }
+html body div.tabsAction a.butAction[href*="action=resolved"]::after { right: -16px; }
 
 /* ===== Éditeur de message ===== */
 .cke, .cke_inner, .cke_contents, .cke_wysiwyg_div, .cke_wysiwyg_frame,
