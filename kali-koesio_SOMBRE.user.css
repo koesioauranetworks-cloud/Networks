@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.5
+@version      1.6
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -921,4 +921,19 @@ html:root body #id-top .dropdown-menu a.bookmark-item:hover,
 html:root body #id-top .dropdown-menu a.bookmark-item:hover * {
     color: #ffffff !important;
 }
+
+/* Survol des lignes : gris un peu plus clair que la ligne (jamais blanc) */
+:root:root { --bg-3: #262830; }
+html:root table.noborder tr:not(.liste_titre):not(.oddeven):hover,
+html:root table.liste tr:not(.liste_titre):not(.oddeven):hover {
+    background-color: #262830 !important;
+}
+
+/* Pastilles rondes en haut à gauche (imprimer, aide) : anneau clair discret au lieu d'un anneau noir */
+html:root body #id-top .login_block_other a {
+    box-shadow: 0 0 0 2px rgba(180, 154, 211, 0.35) !important;
+}
+
+/* Menu de gauche : bordure claire de Dolibarr (barre blanche verticale) */
+html:root .side-nav { border-right: none !important; }
 }
