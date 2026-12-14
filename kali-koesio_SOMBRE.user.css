@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.4
+@version      1.5
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -907,4 +907,18 @@ html:root #id-left { border-right: none !important; }
 /* Tableaux (Objets liés, Fichiers joints vides…) : Dolibarr peint les lignes
    en blanc avec un dégradé → retiré */
 html:root table tr:not(.liste_titre) { background-image: none !important; }
+
+/* Marque-pages (étoile en haut) : tous de la même couleur, lus ou non, et petite flèche visible */
+html:root body #id-top .dropdown-menu a.bookmark-item,
+html:root body #id-top .dropdown-menu a.bookmark-item:visited,
+html:root body #id-top .dropdown-menu a.bookmark-item * {
+    color: #dbdbdb !important;
+}
+html:root body #id-top .dropdown-menu a.bookmark-item::before {
+    color: #8f7bb0 !important;
+}
+html:root body #id-top .dropdown-menu a.bookmark-item:hover,
+html:root body #id-top .dropdown-menu a.bookmark-item:hover * {
+    color: #ffffff !important;
+}
 }
