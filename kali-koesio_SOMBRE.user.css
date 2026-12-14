@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.0
+@version      1.1
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -875,4 +875,7 @@ html:root .ui-widget-header { background: #23252c !important; color: #dadada !im
 html:root .ui-state-default:not(button), html:root .ui-widget-content .ui-state-default:not(button) { background: #23252c !important; color: #dadada !important; border-color: #3a3d45 !important; }
 html:root .ui-state-hover:not(button), html:root .ui-state-active:not(button), html:root .ui-state-highlight:not(button) { background: #4a3a63 !important; color: #fff !important; }
 html:root .ui-widget-overlay { background: #000 !important; opacity: 0.6 !important; }
+
+/* Menu de gauche : Dolibarr y met une ombre claire (barres verticale et horizontale) */
+html:root .side-nav, html:root #id-left, html:root div.vmenu { box-shadow: none !important; }
 }
