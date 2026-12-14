@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.6
+@version      3.7
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -1983,6 +1983,143 @@ html body ul.timeline .messaging-author:has(a[href$="user/card.php?id=1"]) {
     width: auto !important;
     max-width: none !important;
     overflow: visible !important;
+}
+/* =====================================================================
+   CRÉATION DE TICKET MAINTENEUR – aide au remplissage
+   Se déclenche dès que « Type de demande = Maintenance » est choisi.
+   Violet = à remplir · Vert = bon · Grisé = laisser vide.
+   (Les champs texte, Tiers, Revendeur et Site restent violets : le CSS ne
+   peut pas voir ce qui est tapé dedans.)
+   ===================================================================== */
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#subject) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#message) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_socid) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:first-child {
+    background: #f1ecf9 !important;
+    box-shadow: inset 4px 0 0 #6a4c86 !important;
+    color: #4a2f63 !important;
+    font-weight: 700 !important;
+}
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#subject) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#message) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_socid) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:last-child {
+    background: #faf8fd !important;
+}
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#addedfile),
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_link_external_order,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_source,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_perimeters,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_responsibility,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_cause,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_customer_priority {
+    opacity: 0.45 !important;
+}
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selecttype_code) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code option:is([value="M-PU"], [value="M-PC"], [value="M-PS"]):checked) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code option[value="P1"]:checked) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid option:checked:not([value="-1"])) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create:checked) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign option:checked:not([value="-1"])) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue:has(#options_queue option[value="15"]:checked) > td:first-child {
+    background: #e6f4ea !important;
+    box-shadow: inset 4px 0 0 #22a06b !important;
+    color: #1e7a4f !important;
+    font-weight: 700 !important;
+}
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selecttype_code) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code option:is([value="M-PU"], [value="M-PC"], [value="M-PS"]):checked) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code option[value="P1"]:checked) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid option:checked:not([value="-1"])) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create:checked) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign option:checked:not([value="-1"])) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue:has(#options_queue option[value="15"]:checked) > td:last-child {
+    background: #f4fbf6 !important;
+}
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > input[name="ref"]) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selecttype_code) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#subject) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#message) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#addedfile) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_socid) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_link_external_order > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_source > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_perimeters > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_responsibility > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_cause > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_customer_priority > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:last-child::after {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.35;
+    color: #6a4c86;
+}
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > input[name="ref"]) > td:last-child::after { content: "Ne pas toucher"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selecttype_code) > td:last-child::after { content: "✓ Mode mainteneur : remplis les champs en violet, ils passent au vert une fois bons"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code) > td:last-child::after { content: "→ Panne unitaire = 1 seul site tombé · Panne collective = plusieurs sites · Panne site = équipement Backbone (NRO)"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code) > td:last-child::after { content: "→ Critique"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#subject) > td:last-child::after { content: "→ Sujet + département + n° du ticket SAV Kali"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#message) > td:last-child::after { content: "→ Message pour le mainteneur : infos SMITH (si DC) + nom et adresse du site, contact sur site, horaires d'ouverture"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#addedfile) > td:last-child::after { content: "Pas de fichier"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_socid) > td:last-child::after { content: "→ Mainteneur selon la zone (agents SMITH) : Axione = AXIONE AUTOLIQUIDATION TVA · Ensio = ENSIO SAS (ENSIO) · Autres = Koesio Networks"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid) > td:last-child::after { content: "→ Maintenance Fibre"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create) > td:last-child::after { content: "→ Cocher la case"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign) > td:last-child::after { content: "→ Utilisateur Kali"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_link_external_order > td:last-child::after { content: "Laisser vide"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_source > td:last-child::after { content: "Laisser vide"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:last-child::after { content: "→ Maintenance Fibre"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_perimeters > td:last-child::after { content: "Laisser vide"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_responsibility > td:last-child::after { content: "Laisser vide"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_cause > td:last-child::after { content: "Laisser vide"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:last-child::after { content: "→ Nom + numéro client (mêmes infos que le ticket SAV Kali)"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_customer_priority > td:last-child::after { content: "Laisser vide"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:last-child::after { content: "→ Le revendeur ou Koesio Networks"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:last-child::after { content: "→ Site client"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selecttype_code) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code option:is([value="M-PU"], [value="M-PC"], [value="M-PS"]):checked) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code option[value="P1"]:checked) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#contactid option:checked:not([value="-1"])) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#notify_tiers_at_create:checked) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user_assign option:checked:not([value="-1"])) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue:has(#options_queue option[value="15"]:checked) > td:last-child::after {
+    color: #1e7a4f;
+}
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > input[name="ref"]) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#addedfile) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_link_external_order > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_source > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_perimeters > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_responsibility > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_cliNetworksTicketing_cause > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_customer_priority > td:last-child::after {
+    color: #6b7280;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
