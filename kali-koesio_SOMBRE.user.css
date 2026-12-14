@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.6
+@version      1.7
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -20,21 +20,53 @@
     --bg: #121318;
     --bg-2: #1d1e22;
     --bg-3: #17181b;
+    --menu-bg: var(--bg);
     --text: #dadada;
     --border: #3f4146;
     --link: #80a7e5;
+}
+html:root,
+html:root body,
+html:root #id-container,
+html:root #id-right {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+html:root a,
+html:root a:visited {
+    color: var(--link) !important;
+}
+html:root table,
+html:root td,
+html:root th,
+html:root div.fiche,
+html:root .tagtable,
+html:root .tagtr,
+html:root .tagtd,
+html:root .div-table-responsive {
+    color: var(--text) !important;
+    border-color: var(--border) !important;
 }
 html:root input,
 html:root select,
 html:root textarea {
     background: #1b1d23 !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
 }
 html:root #id-top,
 html:root #id-top * {
     color: #ffffff !important;
 }
+html:root #id-top {
+    background-color: var(--violet) !important;
+}
 html:root #id-top input {
     background: #2d281b !important;
+    color: var(--text) !important;
+}
+html:root body #id-top li.tmenusel::before {
+    background: var(--bg);
 }
 html:root body #id-top li.tmenusel,
 html:root body #id-top li.tmenusel *,
@@ -46,6 +78,7 @@ html:root body #id-top .dropdown-menu,
 html:root body #id-top .dropdown-content,
 html:root body #id-top [class*="dropdown-menu"] {
     background: #1b1d23 !important;
+    border: 1px solid var(--border) !important;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.288) !important;
 }
 html:root body #id-top .dropdown-menu *,
@@ -53,9 +86,15 @@ html:root body #id-top .dropdown-content *,
 html:root body #id-top [class*="dropdown-menu"] * {
     color: #dbdbdb !important;
 }
+html:root body #id-top .dropdown-menu a,
+html:root body #id-top .dropdown-menu a:visited,
+html:root body #id-top .dropdown-content a {
+    color: var(--link) !important;
+}
 html:root body #id-top .dropdown-menu a[class*="button"],
 html:root body #id-top .dropdown-menu .btn,
 html:root body #id-top .dropdown-content a[class*="button"] {
+    background: var(--violet) !important;
     border: 1px solid #55386f !important;
 }
 html:root body #id-top .dropdown-menu a[class*="button"],
@@ -88,6 +127,8 @@ html:root body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenus
     background: rgba(43, 43, 43, 0.13);
 }
 html:root body #id-top .login_block_other a {
+    background-color: var(--violet) !important;
+    border: 1.5px solid var(--violet) !important;
     box-shadow: 0 0 0 2px #1b1d23 !important;
 }
 html:root body #id-top .login_block_other a:hover {
@@ -109,6 +150,20 @@ html:root body #id-top .login_block_other > span:not([class*="fa"]):not([class*=
 }
 html:root body #id-top .login_block_other span span {
     color: #ab97ce !important;
+}
+html:root #id-left a,
+html:root #id-left a:visited {
+    color: var(--link) !important;
+}
+html:root body #id-left,
+html:root body .side-nav,
+html:root body .side-nav-vert,
+html:root body #id-left .vmenu,
+html:root body #id-left div.vmenu,
+html:root body #id-left .menu_top,
+html:root body #id-left > div {
+    background: var(--menu-bg) !important;
+    background-color: var(--menu-bg) !important;
 }
 html:root body #id-left {
     border-right: 1px solid #30333c !important;
@@ -146,6 +201,17 @@ html:root body #id-left .menu_contenu:hover {
 html:root body #id-left .menu_contenu:hover a {
     color: #b49ad3 !important;
 }
+html:root body #id-left .menu_contenu:hover a::before {
+    background: var(--violet);
+}
+html:root tr.oddeven,
+html:root .oddeven {
+    background: var(--bg-2) !important;
+}
+html:root tr.oddeven:hover,
+html:root .oddeven:hover {
+    background: var(--bg-3) !important;
+}
 html:root table.liste tr.oddeven:nth-of-type(odd) {
     background: #1e2126 !important;
 }
@@ -165,6 +231,7 @@ html:root tr.liste_titre td,
 html:root tr.liste_titre th,
 html:root tr.liste_titre_filter td,
 html:root tr.liste_titre_filter th {
+    background: var(--head) !important;
     color: #f2cdc9 !important;
 }
 html:root tr.liste_titre a,
@@ -185,6 +252,7 @@ html:root body table.liste tr.oddeven:has(> td > span[title="Support - Assistanc
 }
 html:root body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
     --gtr-bg: #1a2518;
+    background: var(--gtr-bg) !important;
 }
 html:root body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] .badge-green) {
     --gtr-bg: #1a2518;
@@ -194,6 +262,18 @@ html:root body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_stat
 }
 html:root body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-red, .badge-danger)) {
     --gtr-bg: #2b1513;
+}
+html:root body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
+    background: var(--gtr-bg) !important;
+}
+html:root body table.liste tr.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])):hover {
+    background: color-mix(in srgb, var(--gtr-bg) 80%, var(--gtr)) !important;
+}
+html:root body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) > td:first-child {
+    box-shadow: inset var(--gtr-bar) 0 0 var(--gtr) !important;
+}
+html:root body table.liste td[data-key$="gtr_status"][title]:not([title=""]) {
+    color: var(--gtr) !important;
 }
 html:root body table.liste td[data-key$="gti_status"]:has(:is(.badge-yellow, .badge-orange, .badge-warning)) {
     color: #f4bf71 !important;
@@ -206,6 +286,11 @@ html:root body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):
     background: color-mix(in srgb, var(--c) 7%, #1b1d23);
     border: 1px solid color-mix(in srgb, var(--c) 25%, #333333);
     box-shadow: inset 0 4px 0 var(--c), 0 2px 6px rgba(0, 0, 0, 0.128);
+    color: var(--c);
+}
+html:root body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(-n/**/+12)::after,
+html:root body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13)::after {
+    color: var(--c);
 }
 html:root body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"])::before {
     color: #999ea9;
@@ -286,6 +371,7 @@ html:root body input.button,
 html:root body input[type="submit"],
 html:root body input[type="button"],
 html:root body button {
+    background: var(--violet-btn) !important;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32) !important;
     color: #ffffff !important;
 }
@@ -296,6 +382,7 @@ html:root body input.button:hover,
 html:root body input[type="submit"]:hover,
 html:root body input[type="button"]:hover,
 html:root body button:hover {
+    background: var(--violet-btn-hover) !important;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.448) !important;
 }
 html:root .button-cancel {
@@ -359,6 +446,14 @@ html:root .cke_editable,
 html:root body.cke_editable,
 html:root:has(body.cke_editable) {
     background: #1b1d23 !important;
+    color: var(--text) !important;
+}
+html:root .cke_top {
+    background: var(--bg-2) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+html:root .cke_chrome {
+    border: 1px solid var(--border) !important;
 }
 html:root div.longmessagecut,
 html:root div.longmessagecut.small {
@@ -400,6 +495,7 @@ html:root body div.tabs .tabsElem:not(.tabsElemActive) div.tab:hover a.tab {
     color: #b49ad3 !important;
 }
 html:root body div.tabs .tabsElemActive div.tab.tabactive {
+    background: var(--violet) !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
 }
 html:root body div.tabs .tabsElemActive div.tab.tabactive a.tab,
@@ -419,6 +515,7 @@ html:root body .navBarForStatus a.butStatus {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.096) !important;
 }
 html:root body div.tabBar table.tableforfield > tbody > tr.trextrafieldseparator > td {
+    border-bottom: 2px solid var(--violet) !important;
     color: #b49ad3 !important;
 }
 html:root body div.tabBar table.tableforfield > tbody > tr.trextrafieldseparator > td strong,
@@ -434,6 +531,9 @@ html:root body div.tabBar table > tbody > tr.liste_titre.liste_titre > td,
 html:root body div.tabBar table > tbody > tr.liste_titre.liste_titre > th {
     background: #1f1929 !important;
     border-bottom: 1px solid #3f374c !important;
+}
+html:root body div.tabBar table > tbody > tr.liste_titre.liste_titre > td:first-child {
+    box-shadow: inset 4px 0 0 var(--violet) !important;
 }
 html:root body div.tabBar tr.liste_titre .fa-pencil-alt {
     color: #ad99cc !important;
@@ -549,6 +649,7 @@ html:root body div.tabBar td.valuefield.ticket_extras_customer_priority::before 
 html:root body .timeline-item.timeline-item {
     background: #1b1d23 !important;
     border: 1px solid #3f384a !important;
+    border-left: 4px solid var(--violet) !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16) !important;
 }
 html:root body .timeline-item.timeline-item .timeline-header {
@@ -572,6 +673,9 @@ html:root body .timeline-item .timeline-header .messaging-title [class*="fa-"] {
 html:root body .timeline-item.timeline-item .timeline-body.timeline-body,
 html:root body .timeline-item.timeline-item .timeline-body.timeline-body *:not(i):not(a):not([class*="fa"]):not([class*="icon"]) {
     color: #dddddd !important;
+}
+html:root body .timeline-item.timeline-item .timeline-body.timeline-body a {
+    color: var(--link) !important;
 }
 html:root body .timeline-item.timeline-item .timeline-footer {
     background: #262030 !important;
@@ -672,6 +776,7 @@ html:root body ul.timeline > li.timeline-code-ticket_msg > span.fas {
 }
 html:root body ul.timeline > li.timeline-code-ticket_msg > .timeline-item.timeline-item {
     border: 1px solid #3f374c !important;
+    border-left: 5px solid var(--violet) !important;
 }
 html:root body ul.timeline > li.timeline-code-ticket_msg > .timeline-item.timeline-item .timeline-header {
     background: #1f1927 !important;
@@ -682,6 +787,7 @@ html:root body ul.timeline > li.timeline-code-ticket_msg > .timeline-item.timeli
     border-top: 1px solid #3f374c !important;
 }
 html:root body ul.timeline > li.timeline-code-ticket_msg > .timeline-item .timeline-header .messaging-title::before {
+    background: var(--violet);
     color: #ffffff;
 }
 html:root body ul.timeline > li:has(> span.fa-user-cog):not([class*="msg_private"]) > .timeline-item.timeline-item {
@@ -693,6 +799,7 @@ html:root body ul.timeline > li:has(> span.fa-user-cog):not([class*="msg_private
     color: #b0b4bf !important;
 }
 html:root body ul.timeline > li.time-label > span.timeline-badge-date {
+    background: var(--violet) !important;
     color: #ffffff !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
 }
