@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.41
+@version      3.42
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -1064,11 +1064,7 @@ html body span.badge.badge-status3[title="Attente retour client" i] {
     color: #c8701a !important;
     border-color: #c8701a !important;
 }
-/* Attente retour TIERS : vert foncé (sinon identique à En cours) */
-html body span.badge.badge-status7 {
-    color: #1b6e55 !important;
-    border-color: #1b6e55 !important;
-}
+/* Attente retour TIERS : pastille au vert Kali d'origine (seul le compteur est vert foncé) */
 
 html body span.badge.badge-status:not(.badge-dot) {
     display: inline-flex !important;
