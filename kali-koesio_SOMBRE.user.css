@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.33
+@version      1.34
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -427,10 +427,6 @@ html:root span.badge.badge-status501 {
 html:root body span.badge.badge-status3[title="Attente retour client" i] {
     color: #edb278 !important;
     border-color: #c8701a !important;
-}
-html:root body span.badge.badge-status7 {
-    color: #84e1c5 !important;
-    border-color: #1b6e55 !important;
 }
 html:root body.mod-order span.badge.badge-status1 {
     background: #3b82f6 !important;
@@ -1111,7 +1107,7 @@ html:root .opacitymedium, html:root .opacityhigh { color: #9aa0ab !important; op
 html:root span.badge.badge-status0:not(.badge-dot) { background: transparent !important; color: #b4b9c2 !important; border-color: #5a5f69 !important; }
 html:root span.badge.badge-status3:not(.badge-dot) { background: transparent !important; color: #e0c23e !important; border-color: #bca52b !important; }
 html:root span.badge.badge-status3[title="Attente retour client" i]:not(.badge-dot) { color: #e39a52 !important; border-color: #c8701a !important; }
-html:root span.badge.badge-status7:not(.badge-dot) { background: transparent !important; color: #4fbf95 !important; border-color: #2f8a6c !important; }
+html:root span.badge.badge-status7:not(.badge-dot) { background: transparent !important; color: #6fd062 !important; border-color: #3f9d33 !important; }
 html:root span.badge.badge-status503:not(.badge-dot) { background: transparent !important; color: #e4e4e4 !important; border-color: #8a8470 !important; }
 html:root span.badge.badge-status5:not(.badge-dot),
 html:root span.badge.badge-status6:not(.badge-dot),
