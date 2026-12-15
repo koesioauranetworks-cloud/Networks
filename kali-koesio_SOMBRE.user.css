@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.40
+@version      1.56
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -302,6 +302,15 @@ html:root body table.liste tr.oddeven:has(> td > span[title="Support - Assistanc
 html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) a[href*="ticket/card.php"] > span.fa-ticket-alt {
     background: #6a4c86 !important;
     color: #ffffff !important;
+}
+html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) {
+    background: #241b2f !important;
+}
+html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]):hover {
+    background: #1f1828 !important;
+}
+html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) > td:first-child {
+    box-shadow: inset 5px 0 0 #6a4c86 !important;
 }
 html:root body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
     --gtr-bg: #1a2518;
@@ -1109,6 +1118,49 @@ html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="
 html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .divphotoref .photoref::after {
     color: #ffffff;
 }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] {
+    background: linear-gradient(100deg, #1f1829 0%, #261c31 45%, #1b1d23 80%) !important;
+    border-color: #443952 !important;
+    box-shadow: inset 6px 0 0 #6a4c86, 0 2px 8px rgba(106, 76, 134, 0.18) !important;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .statusref::before {
+    background: #6a4c86;
+    color: #ffffff;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno:has(> a.refurl)::before {
+    border-left: 3px solid #493f5a;
+    color: #b09bca;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"] {
+    background: none !important;
+    border-left: 3px solid #493f5a !important;
+    color: #b29acb !important;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"]::before {
+    color: #ad99cc;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child) {
+    background: none !important;
+    border: 1px solid #3d344b !important;
+    color: #b39dc8 !important;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno:has(> a.refurl[href*="/societe/card.php"])::before {
+    border-left: 3px solid #493f5a;
+    color: #b09bca;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"] {
+    background: none !important;
+    border-left: 3px solid #493f5a !important;
+    color: #b29acb !important;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"]::before {
+    color: #ad99cc !important;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child) {
+    background: none !important;
+    border: 1px solid #3d344b !important;
+    color: #b39dc8 !important;
+}
 
 /* ---- Base sombre : éléments de Dolibarr non couverts par le thème ---- */
 html:root { color-scheme: dark; }
@@ -1253,4 +1305,18 @@ html:root:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item) body::after
 /* Maintenance violet (liste + fiche) */
 html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) a[href*="ticket/card.php"] > span.fa-ticket-alt { background: #7b5a9c !important; color: #ffffff !important; }
 html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .divphotoref .photoref { background: #6a4c86 !important; border-color: #7b5a9c !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] { background: linear-gradient(100deg, #2e2342 0%, #24212d 45%, #1b1d23 80%) !important; border-color: #4a3f5e !important; box-shadow: inset 6px 0 0 #7b5a9c, 0 2px 8px rgba(0, 0, 0, 0.4) !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .statusref::before { background: #7b5a9c !important; color: #ffffff !important; }
+html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) { background: #2a2338 !important; }
+html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]):hover { background: #332a44 !important; }
+html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) > td:first-child { box-shadow: inset 5px 0 0 #7b5a9c !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno:has(> a.refurl)::before { color: #a58cc8 !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"] { color: #c9b3ea !important; background: none !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child) { background: none !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"] { border-left-color: #5b4680 !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno:has(> a.refurl)::before { border-left-color: #5b4680 !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child) { border-color: #4a3f5e !important; color: #c9b3ea !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"] { color: #c9b3ea !important; border-left-color: #5b4680 !important; background: none !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno:has(> a.refurl[href*="/societe/card.php"])::before { color: #a58cc8 !important; border-left-color: #5b4680 !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child) { border-color: #4a3f5e !important; color: #c9b3ea !important; background: none !important; }
 }
