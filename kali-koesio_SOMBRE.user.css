@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.56
+@version      1.60
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -1160,6 +1160,17 @@ html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[hr
     background: none !important;
     border: 1px solid #3d344b !important;
     color: #b39dc8 !important;
+}
+html:root body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_value:not(:empty)) .arearef[data-module-part="ticket"]::after {
+    background: var(--gtr-c, #2e9e4f);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--gtr-c, #2e9e4f) 35%, transparent);
+    color: #ffffff;
+}
+html:root body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:is(.badge-yellow, .badge-orange, .badge-warning)) .arearef[data-module-part="ticket"] {
+    --gtr-c: #e08a00;
+}
+html:root body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:is(.badge-red, .badge-danger)) .arearef[data-module-part="ticket"] {
+    --gtr-c: #d32f2f;
 }
 
 /* ---- Base sombre : éléments de Dolibarr non couverts par le thème ---- */
