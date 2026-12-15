@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.11
+@version      1.14
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -127,6 +127,38 @@ html:root body #id-top .dropdown-menu .user-footer a[href*="logout"]:hover {
 }
 html:root body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):hover::before {
     background: rgba(43, 43, 43, 0.13);
+}
+@media (min-width: 1000px) {
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu {
+        background: #1b1d23 !important;
+        border: 1px solid #363941 !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.096) !important;
+    }
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu::before {
+        background: #211b2b;
+        color: #b49ad3;
+    }
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header {
+        border-bottom: 1px solid #36333e !important;
+        background: transparent !important;
+    }
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header::before {
+        color: #b49ad3;
+    }
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item {
+        color: #c1c5d0 !important;
+        background: transparent !important;
+    }
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item::before {
+        background: #121016;
+    }
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover {
+        background: #211b2b !important;
+        color: #b49ad3 !important;
+    }
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover::before {
+        background: var(--violet);
+    }
 }
 html:root body #id-top .login_block_other a {
     background-color: var(--violet) !important;
@@ -1080,4 +1112,11 @@ html:root body #id-top .login_block_other a {
 
 /* Menu de gauche : bordure claire de Dolibarr (barre blanche verticale) */
 html:root .side-nav { border-right: none !important; }
+
+/* Favoris dans le menu de gauche : points visibles */
+@media (min-width: 1000px) {
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item::before { background: #6e5a8f; }
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover::before { background: #b49ad3; }
+    html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu::before { background: #2a2433; color: #b49ad3; }
+}
 }
