@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.20
+@version      1.21
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -1015,6 +1015,13 @@ html:root body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close:hover::b
 html:root body .ui-dialog:has(> .ui-dialog-content[id^="dialog-confirm"]) .ui-dialog-buttonpane {
     border-top: 1px solid #372e46 !important;
 }
+html:root body table.liste tr.oddeven:has(> td[data-key="ticket.source"][title*="proacti" i]) > td:first-child {
+    box-shadow: inset 3px 0 0 #14b8a6 !important;
+}
+html:root body table.liste tr.oddeven:has(> td[data-key="ticket.source"][title*="proacti" i]) > td.nowraponall:not(.center) > a[href*="/ticket/card.php"]::after {
+    background: #172725;
+    color: #77eee5;
+}
 
 /* ---- Base sombre : éléments de Dolibarr non couverts par le thème ---- */
 html:root { color-scheme: dark; }
@@ -1143,4 +1150,9 @@ html:root .cke_top a.cke_button:focus,
 html:root .cke_top .cke_combo_button:hover { background: #2c2f37 !important; border-color: #3a3d45 !important; }
 html:root .cke_top a.cke_button_on { background: #4a3a63 !important; border-color: #6a4c86 !important; }
 html:root .cke_top a.cke_button_disabled .cke_button_icon { opacity: 0.35 !important; }
+
+/* Badge PROACTIF */
+html:root body table.liste tr.oddeven:has(> td[data-key="ticket.source"][title*="proacti" i]) > td.nowraponall:not(.center) > a[href*="/ticket/card.php"]::after {
+  background: #12302d !important; color: #5eead4 !important;
+}
 }
