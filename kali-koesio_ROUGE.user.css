@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.33
+@version      3.35
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -262,9 +262,22 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
 }
 @media (min-width: 1000px) {
     html body .side-nav {
-        bottom: calc(var(--fav-h) + 26px) !important;
+        bottom: calc(var(--fav-h) + 32px) !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu {
+    /* Trait de séparation entre le menu (qui défile) et le bloc FAVORIS */
+    html:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item) body::after {
+        content: "";
+        position: fixed;
+        left: 24px;
+        width: 214px;
+        bottom: calc(var(--fav-h) + 22px);
+        height: 2px;
+        border-radius: 2px;
+        background: #cdbfe3;
+        z-index: 100;
+        pointer-events: none;
+    }
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu {
         display: block !important;
         position: fixed !important;
         top: auto !important;
@@ -287,7 +300,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         box-shadow: 0 2px 6px rgba(40, 30, 70, 0.06) !important;
     }
     /* Titre comme les autres blocs : icône dans une pastille lavande + texte */
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu::before {
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu::before {
         content: "\f005";
         float: left;
         width: 26px;
@@ -302,7 +315,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         font-size: 13px;
         text-align: center;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header {
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu .bookmark-header {
         display: flex !important;
         align-items: center !important;
         height: 26px !important;
@@ -313,10 +326,10 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         border-bottom: 1px solid #f0eef5 !important;
         background: transparent !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header > * {
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu .bookmark-header > * {
         display: none !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header::before {
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu .bookmark-header::before {
         content: "FAVORIS";
         color: var(--violet);
         font-size: 12px;
@@ -324,11 +337,11 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         letter-spacing: 0.04em;
         line-height: 26px;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-footer,
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-body .hidden-search-result {
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu .bookmark-footer,
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu .bookmark-body .hidden-search-result {
         display: none !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-body {
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu .bookmark-body {
         clear: both;
         border: none !important;          /* Dolibarr y met un trait : doublon avec celui du titre */
         max-height: none !important;
@@ -337,7 +350,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
     /* Liens : comme ceux du menu (point, survol lavande, le point devient une barre).
        Hauteur fixe sur une ligne (texte trop long coupé par « … ») pour que le calcul
        de hauteur du bloc reste exact. */
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item {
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item {
         display: block !important;
         position: relative !important;
         box-sizing: border-box !important;
@@ -355,7 +368,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         background: transparent !important;
         transition: background 0.18s ease, color 0.18s ease !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item::before {
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item::before {
         content: "" !important;
         position: absolute;
         left: 10px;
@@ -366,11 +379,11 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         background: #d3c9e6;
         transition: all 0.18s ease;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover {
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item:hover {
         background: #efeaf8 !important;
         color: var(--violet) !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover::before {
+    html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item:hover::before {
         left: 11px;
         top: 9px;
         width: 4px;
