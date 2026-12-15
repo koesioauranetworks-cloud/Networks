@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.42
+@version      3.47
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -678,11 +678,16 @@ html body table.liste td[class*="subject"] {
    On lit le libellé du type (« Support - Incident ») : le code caché de la
    cellule (INC) est effacé par l'infobulle Dolibarr dès qu'on passe la souris. */
 html body table.liste tr.oddeven a[href*="ticket/card.php"] > span.fa-ticket-alt {
-    display: inline-block !important;
+    display: inline-flex !important;          /* texte centré en hauteur dans le rectangle */
+    align-items: center !important;
+    justify-content: center !important;
     box-sizing: border-box !important;
     width: 44px !important;
+    height: 18px !important;
     margin-right: 6px !important;
-    padding: 2px 0 !important;
+    padding: 0 !important;
+    font-size: 10.5px !important;
+    line-height: 1 !important;
     border-radius: 6px !important;
     background: #eceef1 !important;
     color: #5b6070 !important;
@@ -695,7 +700,7 @@ html body table.liste tr.oddeven a[href*="ticket/card.php"] > span.fa-ticket-alt
     font-size: 10.5px !important;
     font-weight: 700 !important;
     letter-spacing: 0.03em !important;
-    line-height: 1.3 !important;
+    line-height: 1 !important;
 }
 /* Support - Incident */
 html body table.liste tr.oddeven:has(> td > span[title="Support - Incident"], > td[title="INC"]) a[href*="ticket/card.php"] > span.fa-ticket-alt {
@@ -712,6 +717,15 @@ html body table.liste tr.oddeven:has(> td > span[title="Support - Assistance"], 
 }
 html body table.liste tr.oddeven:has(> td > span[title="Support - Assistance"], > td[title="ASS"]) a[href*="ticket/card.php"] > span.fa-ticket-alt::before {
     content: "ASS" !important;
+}
+
+/* Maintenance : violet plein, bien visible */
+html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) a[href*="ticket/card.php"] > span.fa-ticket-alt {
+    background: #6a4c86 !important;
+    color: #ffffff !important;
+}
+html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) a[href*="ticket/card.php"] > span.fa-ticket-alt::before {
+    content: "MAINT" !important;
 }
 
 /* ===== Tickets sous GTR : la ligne entière est colorée =====
@@ -2294,6 +2308,7 @@ html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:first-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:first-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > .multiselectarraycategories #categories) > td:first-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:first-child {
     background: #f1ecf9 !important;
     box-shadow: inset 4px 0 0 #6a4c86 !important;
@@ -2311,6 +2326,7 @@ html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk_user
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:last-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:last-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > .multiselectarraycategories #categories) > td:last-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:last-child {
     background: #faf8fd !important;
 }
@@ -2364,6 +2380,7 @@ html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_option
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:last-child::after,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_customer_priority > td:last-child::after,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > .multiselectarraycategories #categories) > td:last-child::after,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:last-child::after {
     display: block;
     margin-top: 4px;
@@ -2394,6 +2411,7 @@ html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_option
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_customer_priority > td:last-child::after { content: "Laisser vide"; }
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:last-child::after { content: "→ Le revendeur ou Koesio Networks"; }
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:last-child::after { content: "→ Site client"; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > .multiselectarraycategories #categories) > td:last-child::after { content: "→ Étiquette MAINTENEUR FIBRE"; }
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selecttype_code) > td:last-child::after,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code option:is([value="M-PU"], [value="M-PC"], [value="M-PS"]):checked) > td:last-child::after,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code option[value="P1"]:checked) > td:last-child::after,
@@ -2423,6 +2441,7 @@ html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_
 html body form:has(#selecttype_code option[value="MAI"]:checked):has(#contactid option:not([value="-1"])) tr:has(#search_socid) > td:first-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer:has(#options_ref_customer:user-valid) > td:first-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller:has(#search_options_reseller:user-valid) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#categories option[value="54"]:checked) > td:first-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site:has(#search_options_site:user-valid) > td:first-child {
     background: #e6f4ea !important;
     box-shadow: inset 4px 0 0 #22a06b !important;
@@ -2434,6 +2453,7 @@ html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_
 html body form:has(#selecttype_code option[value="MAI"]:checked):has(#contactid option:not([value="-1"])) tr:has(#search_socid) > td:last-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer:has(#options_ref_customer:user-valid) > td:last-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller:has(#search_options_reseller:user-valid) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#categories option[value="54"]:checked) > td:last-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site:has(#search_options_site:user-valid) > td:last-child {
     background: #f4fbf6 !important;
 }
@@ -2442,6 +2462,7 @@ html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_
 html body form:has(#selecttype_code option[value="MAI"]:checked):has(#contactid option:not([value="-1"])) tr:has(#search_socid) > td:last-child::after,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer:has(#options_ref_customer:user-valid) > td:last-child::after,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller:has(#search_options_reseller:user-valid) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#categories option[value="54"]:checked) > td:last-child::after,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site:has(#search_options_site:user-valid) > td:last-child::after {
     color: #1e7a4f;
 }
@@ -2593,6 +2614,37 @@ html body .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societ
     opacity: 0.75;
     -webkit-user-select: none;
     user-select: none;
+}
+
+/* ===== Fiche ticket : ticket mainteneur =====
+   Uniquement si le ticket porte l'étiquette (Tags/catégories) « MAINTENEUR FIBRE »
+   (id 54). Sans étiquette, le ticket reste un ticket classique.
+   (Le type et la file d'attente sont en texte simple sur la fiche : illisibles en CSS.) */
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .divphotoref .photoref {
+    position: relative !important;
+    background: #6a4c86 !important;
+    border-color: #6a4c86 !important;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .divphotoref .photoref > span.fa-ticket-alt {
+    color: #ffffff !important;
+    transform: translateY(-7px);
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .divphotoref .photoref > span.fa-ticket-alt::before {
+    content: "\f0ad";
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .divphotoref .photoref::after {
+    content: "MAINTENANCE";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9px;
+    text-align: center;
+    color: #ffffff;
+    font-family: var(--font);
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
