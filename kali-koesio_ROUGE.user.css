@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.63
+@version      3.67
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2866,6 +2866,38 @@ html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="
 html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child)::after {
     content: "Changer de tiers";
     font-family: var(--font);
+}
+
+/* ===== Fiche ticket : ticket sous GTR =====
+   Repéré par la case « GTR Valeur » remplie (vide = pas de GTR).
+   Pastille « GTR » en bas à droite du bandeau. Sa couleur suit l'état GTR
+   calculé par Kali (même pastille que la colonne « État - GTR » de la liste) :
+   vert = OK, orange = attention, rouge = dépassé / critique. */
+html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_value:not(:empty)) .arearef[data-module-part="ticket"] {
+    position: relative !important;
+}
+html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_value:not(:empty)) .arearef[data-module-part="ticket"]::after {
+    content: "\f017  GTR";
+    position: absolute;
+    right: 22px;
+    bottom: 16px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--gtr-c, #2e9e4f);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--gtr-c, #2e9e4f) 35%, transparent);
+    color: #ffffff;
+    font-family: var(--font), "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    pointer-events: none;
+}
+html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:is(.badge-yellow, .badge-orange, .badge-warning)) .arearef[data-module-part="ticket"] {
+    --gtr-c: #e08a00;
+}
+html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:is(.badge-red, .badge-danger)) .arearef[data-module-part="ticket"] {
+    --gtr-c: #d32f2f;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
