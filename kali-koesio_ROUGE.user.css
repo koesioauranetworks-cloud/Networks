@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.72
+@version      3.73
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -258,7 +258,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(38)) { --nfav: 3
 html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(39)) { --nfav: 39; }
 html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 40; }
 :root {
-    --fav-h: min(calc(63px + var(--nfav, 0) * 36px), 45vh);
+    --fav-h: min(calc(63px + var(--nfav, 0) * 31px), 55vh);
 }
 @media (min-width: 1000px) {
     html body .side-nav {
@@ -288,7 +288,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         height: auto !important;          /* taille = contenu (plus de barre de défilement si peu de favoris) */
         min-width: 0 !important;
         max-width: 234px !important;
-        max-height: 45vh !important;
+        max-height: 55vh !important;
         box-sizing: border-box !important;
         overflow-y: auto !important;
         z-index: 5 !important;
@@ -356,9 +356,9 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         display: block !important;
         position: relative !important;
         box-sizing: border-box !important;
-        height: 34px !important;
-        line-height: 34px !important;
-        margin: 0 4px 2px !important;
+        height: 30px !important;
+        line-height: 30px !important;
+        margin: 0 4px 1px !important;
         padding: 0 8px 0 27px !important;
         border-radius: 8px !important;
         font-size: 14px !important;
@@ -374,7 +374,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         content: "" !important;
         position: absolute;
         left: 10px;
-        top: 14px;
+        top: 12px;
         width: 6px;
         height: 6px;
         border-radius: 50%;
@@ -387,7 +387,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
     }
     html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item:hover::before {
         left: 11px;
-        top: 9px;
+        top: 7px;
         width: 4px;
         height: 16px;
         border-radius: 2px;
@@ -2935,7 +2935,7 @@ html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/cate
     font-family: "Font Awesome 5 Free" !important;
     font-weight: 900 !important;
     font-size: 12px !important;
-    line-height: 34px !important;
+    line-height: 30px !important;
 }
 html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"]:hover {
     background: #5a3d78 !important;
