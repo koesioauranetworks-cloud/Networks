@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.68
+@version      3.69
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -719,24 +719,26 @@ html body table.liste tr.oddeven:has(> td > span[title="Support - Assistance"], 
     content: "ASS" !important;
 }
 
-/* Maintenance : violet plein, bien visible */
-html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) a[href*="ticket/card.php"] > span.fa-ticket-alt {
+/* Maintenance : violet plein, bien visible.
+   Ticket de type Maintenance OU dont la file d'attente contient « Mainten… »
+   (Maintenance Fibre, Mainteneur…). La colonne « File d'attente » doit être affichée. */
+html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"], > td[data-key^="ticket."][title*="mainten" i]) a[href*="ticket/card.php"] > span.fa-ticket-alt {
     background: #6a4c86 !important;
     color: #ffffff !important;
 }
-html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) a[href*="ticket/card.php"] > span.fa-ticket-alt::before {
+html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"], > td[data-key^="ticket."][title*="mainten" i]) a[href*="ticket/card.php"] > span.fa-ticket-alt::before {
     content: "MAINT" !important;
 }
 
 /* Ligne Maintenance : fond violet clair + barre violette à gauche
    (si le ticket est aussi sous GTR, les couleurs GTR passent devant) */
-html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) {
+html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"], > td[data-key^="ticket."][title*="mainten" i]) {
     background: #f4eefb !important;
 }
-html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]):hover {
+html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"], > td[data-key^="ticket."][title*="mainten" i]):hover {
     background: #ebe2f7 !important;
 }
-html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) > td:first-child {
+html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"], > td[data-key^="ticket."][title*="mainten" i]) > td:first-child {
     box-shadow: inset 5px 0 0 #6a4c86 !important;
 }
 
