@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.17
+@version      3.18
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -213,9 +213,10 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
 /* ===== Favoris (marque-pages) : bloc « FAVORIS » en bas de la colonne de gauche =====
    C'est la liste de l'étoile en haut, toujours ouverte, placée en bas à gauche et
    habillée comme les autres blocs du menu. Chacun y voit ses propres favoris.
-   Écrans larges seulement (sur petit écran, l'étoile garde son menu normal). */
+   Seulement dans le module Tickets (menu court) et sur écran large : ailleurs, le menu
+   de gauche est long (Produits, Tiers…) et le bloc le recouvrirait → l'étoile garde son menu normal. */
 @media (min-width: 1000px) {
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu {
         display: block !important;
         position: fixed !important;
         top: auto !important;
@@ -237,7 +238,7 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
         box-shadow: 0 2px 6px rgba(40, 30, 70, 0.06) !important;
     }
     /* Titre comme les autres blocs : icône dans une pastille lavande + texte */
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu::before {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu::before {
         content: "\f005";
         float: left;
         width: 26px;
@@ -252,12 +253,12 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
         font-size: 13px;
         text-align: center;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu::after {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu::after {
         content: "";
         display: block;
         clear: both;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header {
         display: flex !important;
         align-items: center !important;
         min-height: 26px !important;
@@ -266,10 +267,10 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
         border-bottom: 1px solid #f0eef5 !important;
         background: transparent !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header > * {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header > * {
         display: none !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header::before {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header::before {
         content: "FAVORIS";
         color: var(--violet);
         font-size: 12px;
@@ -277,17 +278,17 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
         letter-spacing: 0.04em;
         line-height: 26px;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-footer {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-footer {
         display: none !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-body {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-body {
         clear: both;
         border: none !important;          /* Dolibarr y met un trait : doublon avec celui du titre */
         max-height: none !important;
         overflow: visible !important;
     }
     /* Liens : comme ceux du menu (point, survol lavande, le point devient une barre) */
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item {
         display: flex !important;
         align-items: center !important;
         box-sizing: border-box !important;
@@ -302,7 +303,7 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
         background: transparent !important;
         transition: background 0.18s ease, color 0.18s ease !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item::before {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item::before {
         content: "" !important;
         flex: none;
         width: 6px;
@@ -312,11 +313,11 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
         background: #d3c9e6;
         transition: all 0.18s ease;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover {
         background: #efeaf8 !important;
         color: var(--violet) !important;
     }
-    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover::before {
+    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover::before {
         width: 4px;
         height: 16px;
         border-radius: 2px;
