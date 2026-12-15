@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.73
+@version      3.74
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -258,7 +258,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(38)) { --nfav: 3
 html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(39)) { --nfav: 39; }
 html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 40; }
 :root {
-    --fav-h: min(calc(63px + var(--nfav, 0) * 31px), 55vh);
+    --fav-h: min(calc(63px + var(--nfav, 0) * 31px), 45vh);
 }
 @media (min-width: 1000px) {
     html body .side-nav {
@@ -288,7 +288,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         height: auto !important;          /* taille = contenu (plus de barre de défilement si peu de favoris) */
         min-width: 0 !important;
         max-width: 234px !important;
-        max-height: 55vh !important;
+        max-height: 45vh !important;
         box-sizing: border-box !important;
         overflow-y: auto !important;
         z-index: 5 !important;
