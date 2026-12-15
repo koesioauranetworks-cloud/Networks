@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.34
+@version      1.40
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -298,6 +298,10 @@ html:root body table.liste tr.oddeven:has(> td > span[title="Support - Incident"
 html:root body table.liste tr.oddeven:has(> td > span[title="Support - Assistance"], > td[title="ASS"]) a[href*="ticket/card.php"] > span.fa-ticket-alt {
     background: #172029 !important;
     color: #82ade3 !important;
+}
+html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) a[href*="ticket/card.php"] > span.fa-ticket-alt {
+    background: #6a4c86 !important;
+    color: #ffffff !important;
 }
 html:root body table.liste tr.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
     --gtr-bg: #1a2518;
@@ -946,6 +950,7 @@ html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:first-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:first-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > .multiselectarraycategories #categories) > td:first-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:first-child {
     background: #221b2c !important;
     box-shadow: inset 4px 0 0 #6a4c86 !important;
@@ -962,6 +967,7 @@ html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#fk
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_queue > td:last-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:last-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > .multiselectarraycategories #categories) > td:last-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:last-child {
     background: #271e33 !important;
 }
@@ -1005,6 +1011,7 @@ html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_o
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer > td:last-child::after,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_customer_priority > td:last-child::after,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(> td > .multiselectarraycategories #categories) > td:last-child::after,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site > td:last-child::after {
     color: #b39dc8;
 }
@@ -1032,6 +1039,7 @@ html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#se
 html:root body form:has(#selecttype_code option[value="MAI"]:checked):has(#contactid option:not([value="-1"])) tr:has(#search_socid) > td:first-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer:has(#options_ref_customer:user-valid) > td:first-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller:has(#search_options_reseller:user-valid) > td:first-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#categories option[value="54"]:checked) > td:first-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site:has(#search_options_site:user-valid) > td:first-child {
     background: #1b261e !important;
     box-shadow: inset 4px 0 0 #22a06b !important;
@@ -1042,6 +1050,7 @@ html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#se
 html:root body form:has(#selecttype_code option[value="MAI"]:checked):has(#contactid option:not([value="-1"])) tr:has(#search_socid) > td:last-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer:has(#options_ref_customer:user-valid) > td:last-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller:has(#search_options_reseller:user-valid) > td:last-child,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#categories option[value="54"]:checked) > td:last-child,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site:has(#search_options_site:user-valid) > td:last-child {
     background: #1f2f23 !important;
 }
@@ -1050,6 +1059,7 @@ html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#se
 html:root body form:has(#selecttype_code option[value="MAI"]:checked):has(#contactid option:not([value="-1"])) tr:has(#search_socid) > td:last-child::after,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer:has(#options_ref_customer:user-valid) > td:last-child::after,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller:has(#search_options_reseller:user-valid) > td:last-child::after,
+html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#categories option[value="54"]:checked) > td:last-child::after,
 html:root body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site:has(#search_options_site:user-valid) > td:last-child::after {
     color: #84e1b6;
 }
@@ -1088,6 +1098,16 @@ html:root body table.liste td[data-key="ticket.source"][title*="kapitano" i]::be
     background: #212327;
     border-color: #3e4045;
     color: #b6bec8;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .divphotoref .photoref {
+    background: #6a4c86 !important;
+    border-color: #6a4c86 !important;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .divphotoref .photoref > span.fa-ticket-alt {
+    color: #ffffff !important;
+}
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .divphotoref .photoref::after {
+    color: #ffffff;
 }
 
 /* ---- Base sombre : éléments de Dolibarr non couverts par le thème ---- */
@@ -1229,4 +1249,8 @@ html:root body table.liste td[data-key="ticket.source"][title*="kapitano" i]::be
 
 /* Trait de séparation menu / FAVORIS */
 html:root:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item) body::after { background: #4a3f5e !important; }
+
+/* Maintenance violet (liste + fiche) */
+html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) a[href*="ticket/card.php"] > span.fa-ticket-alt { background: #7b5a9c !important; color: #ffffff !important; }
+html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .divphotoref .photoref { background: #6a4c86 !important; border-color: #7b5a9c !important; }
 }
