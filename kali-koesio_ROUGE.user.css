@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.47
+@version      3.63
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -726,6 +726,18 @@ html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[titl
 }
 html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) a[href*="ticket/card.php"] > span.fa-ticket-alt::before {
     content: "MAINT" !important;
+}
+
+/* Ligne Maintenance : fond violet clair + barre violette à gauche
+   (si le ticket est aussi sous GTR, les couleurs GTR passent devant) */
+html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) {
+    background: #f4eefb !important;
+}
+html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]):hover {
+    background: #ebe2f7 !important;
+}
+html body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"]) > td:first-child {
+    box-shadow: inset 5px 0 0 #6a4c86 !important;
 }
 
 /* ===== Tickets sous GTR : la ligne entière est colorée =====
@@ -1644,7 +1656,7 @@ html body .arearef[data-module-part="ticket"] .refid {
 }
 /* N° de ticket en gros, ID de suivi en petite pastille grise */
 html body .arearef[data-module-part="ticket"] .refid > span.valignmiddle:first-child {
-    font-size: 24px !important;
+    font-size: 20px !important;
     font-weight: 800 !important;
     color: #6a4c86 !important;
     letter-spacing: 0.01em;
@@ -1672,12 +1684,12 @@ html body .arearef[data-module-part="ticket"] .refidno > br {
     display: none !important;
 }
 html body .arearef[data-module-part="ticket"] .refidno > * {
-    font-size: 14px !important;
+    font-size: 13px !important;
 }
 /* Titre du ticket */
 html body .arearef[data-module-part="ticket"] .refidno > span.smallonsmartphone {
     order: 1;
-    font-size: 18px !important;
+    font-size: 17px !important;
     font-weight: 600 !important;
     color: #1f2330 !important;
 }
@@ -1703,7 +1715,7 @@ html body .arearef[data-module-part="ticket"] .refidno > a[href*="/user/card.php
     align-items: center;
     gap: 4px;
     margin-right: 10px;
-    padding: 4px 12px 4px 5px;
+    padding: 3px 10px 3px 4px;
     border-radius: 999px;
     background: #f3f4f7;
     border: 1px solid #e3e5ea;
@@ -1716,14 +1728,14 @@ html body .arearef[data-module-part="ticket"] .refidno > a[href*="/user/card.php
     order: -1;
     margin: 0 2px 0 7px;
     color: #8a8f9c;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
 }
 html body .arearef[data-module-part="ticket"] .refidno > a[href*="/user/card.php"] img {
-    width: 20px !important;
-    height: 20px !important;
+    width: 18px !important;
+    height: 18px !important;
 }
 /* Pastille client : icône + crayon + nom, collés */
 html body .arearef[data-module-part="ticket"] .refidno > span.fa-building,
@@ -1776,11 +1788,11 @@ html body .arearef[data-module-part="ticket"] .refidno > a[href*="/ticket/list.p
     display: inline-flex !important;
     align-items: center;
     margin-left: 10px;
-    padding: 4px 12px;
+    padding: 3px 10px;
     border-radius: 999px;
     border: 1px solid #ddd2ee;
     color: #6a4c86 !important;
-    font-size: 13px !important;
+    font-size: 12px !important;
     font-weight: 600;
     text-decoration: none !important;
 }
@@ -1792,8 +1804,17 @@ html body .arearef[data-module-part="ticket"] .refidno > a[href*="/ticket/list.p
 }
 /* ID technique : discret */
 html body .arearef[data-module-part="ticket"] .banner-object-technical-id {
-    margin-top: 8px !important;
+    margin-top: 6px !important;
+    padding-top: 0 !important;
+    row-gap: 0 !important;
     font-size: 11.5px !important;
+}
+html body .arearef[data-module-part="ticket"] .banner-object-technical-id::after {
+    display: none !important;              /* pas de ligne vide en plus sous l'ID */
+}
+html body .arearef[data-module-part="ticket"] .refid {
+    margin-bottom: 0 !important;
+    min-width: min(900px, 55vw) !important;   /* place pour le nom du client en gros */
 }
 /* À droite : statut plus visible, navigation en petits boutons */
 html body .arearef[data-module-part="ticket"] .statusref .badge {
@@ -2593,7 +2614,8 @@ html body table.liste td[data-key="ticket.source"][title*="kapitano" i]::before 
 }
 
 /* ===== Fiche ticket : nom du client copiable =====
-   Un clic sur le nom le sélectionne en entier (Ctrl+C pour copier).
+   3 clics rapides sur le nom le sélectionnent en entier (puis Ctrl+C).
+   (1 clic ne suffit pas : le nom n'est plus cliquable, pour ne pas ouvrir la fiche.)
    La petite flèche après le nom ouvre la fiche client. */
 html body .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"] {
     pointer-events: none !important;
@@ -2645,6 +2667,205 @@ html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/cate
     font-weight: 800;
     letter-spacing: 0.06em;
     line-height: 1;
+}
+/* Bandeau teinté violet + barre à gauche */
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] {
+    background: linear-gradient(100deg, #ece3f8 0%, #f7f3fc 45%, #ffffff 80%) !important;
+    border-color: #cdbbe6 !important;
+    box-shadow: inset 6px 0 0 #6a4c86, 0 2px 8px rgba(106, 76, 134, 0.18) !important;
+}
+/* Pastille « TICKET MAINTENEUR » à gauche du statut */
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .statusref::before {
+    content: "\f0ad  TICKET MAINTENEUR";
+    display: inline-block;
+    margin-right: 10px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #6a4c86;
+    color: #ffffff;
+    font-family: var(--font), "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    vertical-align: middle;
+}
+/* Bloc « MAINTENEUR » en haut, au-dessus de l'objet du ticket :
+   petit titre + nom du client en gros, avec un trait violet à gauche.
+   C'est le vrai lien client : la flèche ↗ ouvre sa fiche ; 3 clics rapides sur le nom
+   le sélectionnent (Ctrl+C). Le nom reste dans le flux normal (sinon le triple-clic
+   sélectionne un autre texte) ; « contain: inline-size » : nom long → « … » sans
+   élargir le bandeau. Le crayon devient un bouton « Changer de tiers » à droite. */
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > span.fa-building {
+    display: none !important;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno:has(> a.refurl)::before {
+    content: "MAINTENEUR";
+    order: -2;
+    flex: 0 0 100%;
+    contain: inline-size;
+    box-sizing: border-box;
+    white-space: nowrap;
+    margin: 4px 0 -10px;
+    padding: 2px 0 2px 14px;
+    border-left: 3px solid #b9a3dc;
+    font-family: var(--font);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 14px;
+    color: #8a6cb0;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"] {
+    order: -1 !important;                 /* client d'abord, puis l'objet du ticket */
+    contain: inline-size;
+    flex: 0 0 100% !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    display: block !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    margin: 0 0 10px !important;   /* espace sous le nom */
+    padding: 0 0 2px 14px !important;
+    background: none !important;
+    border: none !important;
+    border-left: 3px solid #b9a3dc !important;
+    border-radius: 0 !important;
+    color: #5a3d78 !important;
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"]::after {
+    content: none !important;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"]::before {
+    content: "\f35d";
+    pointer-events: auto;
+    cursor: pointer;
+    display: inline-block;
+    margin-right: 10px;
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 12px;
+    vertical-align: 3px;
+    color: #9d86c2;
+    -webkit-user-select: none;
+    user-select: none;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a[href*="/user/card.php"] {
+    order: 6;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a[href*="/ticket/list.php?socid"] {
+    order: 7;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child) {
+    order: 8;
+    align-self: center !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    margin-left: 10px !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    background: none !important;
+    border: 1px solid #ddd2ee !important;
+    color: #6a4c86 !important;
+    font-size: 12px !important;
+    font-weight: 600;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child)::after {
+    content: "Changer de tiers";
+    font-family: var(--font);
+}
+
+/* ===== Fiche ticket classique : bloc « CLIENT » =====
+   Même principe et même violet que le bloc MAINTENEUR :
+   petit titre + nom du client en gros, trait violet à gauche.
+   3 clics rapides sur le nom pour le copier ; la flèche ↗ ouvre sa fiche. */
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > span.fa-building {
+    display: none !important;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno:has(> a.refurl[href*="/societe/card.php"])::before {
+    content: "CLIENT";
+    order: -2;
+    flex: 0 0 100%;
+    contain: inline-size;
+    box-sizing: border-box;
+    white-space: nowrap;
+    margin: 4px 0 -10px;
+    padding: 2px 0 2px 14px;
+    border-left: 3px solid #b9a3dc;
+    font-family: var(--font);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 14px;
+    color: #8a6cb0;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"] {
+    order: -1 !important;                 /* client d'abord, puis l'objet du ticket */
+    contain: inline-size;
+    flex: 0 0 100% !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    display: block !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    margin: 0 0 10px !important;
+    padding: 0 0 2px 14px !important;
+    background: none !important;
+    border: none !important;
+    border-left: 3px solid #b9a3dc !important;
+    border-radius: 0 !important;
+    color: #5a3d78 !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"]::after {
+    content: none !important;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"]::before {
+    content: "\f35d" !important;
+    pointer-events: auto;
+    cursor: pointer;
+    display: inline-block;
+    margin-right: 10px !important;
+    font-family: "Font Awesome 5 Free" !important;
+    font-weight: 900 !important;
+    font-size: 12px !important;
+    vertical-align: 3px;
+    color: #9d86c2 !important;
+    -webkit-user-select: none;
+    user-select: none;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a[href*="/user/card.php"] {
+    order: 6;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a[href*="/ticket/list.php?socid"] {
+    order: 7;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child) {
+    order: 8;
+    align-self: center !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    margin-left: 10px !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    background: none !important;
+    border: 1px solid #ddd2ee !important;
+    color: #6a4c86 !important;
+    font-size: 12px !important;
+    font-weight: 600;
+}
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child)::after {
+    content: "Changer de tiers";
+    font-family: var(--font);
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
