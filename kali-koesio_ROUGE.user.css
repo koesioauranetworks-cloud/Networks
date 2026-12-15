@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.35
+@version      3.41
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -285,10 +285,10 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         right: auto !important;
         bottom: 14px !important;
         width: 234px !important;
-        height: var(--fav-h) !important;
+        height: auto !important;          /* taille = contenu (plus de barre de défilement si peu de favoris) */
         min-width: 0 !important;
         max-width: 234px !important;
-        max-height: none !important;
+        max-height: 45vh !important;
         box-sizing: border-box !important;
         overflow-y: auto !important;
         z-index: 5 !important;
@@ -344,6 +344,8 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
     html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu .bookmark-body {
         clear: both;
         border: none !important;          /* Dolibarr y met un trait : doublon avec celui du titre */
+        padding: 0 !important;            /* certaines interfaces Kali y mettent 20px : ça débordait */
+        margin: 0 !important;
         max-height: none !important;
         overflow: visible !important;
     }
@@ -761,7 +763,7 @@ html body table.liste td[data-key$="gti_status"]:has(:is(.badge-red, .badge-dang
 }
 
 /* ==========================================================
-   5. TABLEAU DE BORD : 12 COMPTEURS PAR STATUT (+ « Autre » si besoin)
+   5. TABLEAU DE BORD : 12 COMPTEURS PAR STATUT (+ « Annulé » et « Autre » si besoin)
    - Uniquement sur la liste des tickets
    - Fonctionne même avec une ligne de total en bas
    - S'adapte à la largeur réelle du tableau (zoom, menu)
@@ -798,8 +800,8 @@ html body table.liste td[data-key$="gti_status"]:has(:is(.badge-red, .badge-dang
         remplacer  .badge-status6  par  .badge-status505
      Le nom interne du compteur (« cloture ») peut rester tel quel.
 
-   MÉTHODE B – Ajouter une 13e carte (garder les 12 actuelles)
-     Plus long : il faut décaler la carte « Autre » en 14e, ajouter le
+   MÉTHODE B – Ajouter une carte en plus (garder les actuelles)
+     Plus long (« Annulé » occupe déjà la 13e, « Autre » la 14e) : il faut décaler « Autre », ajouter le
      compteur, la carte, la grille sur 13/14 colonnes et les positions
      pour les petits écrans. Le plus simple : demander à Claude en lui
      donnant la classe et le titre trouvés à l'étape 0.
@@ -813,7 +815,7 @@ html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) {
 
 /* 1. Compteurs + disposition par défaut (12 cartes sur 1 ligne) */
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) table.liste {
-    counter-reset: non-lu lu pris-charge en-cours attente-client attente-tiers reponse-client reponse-tiers escalade retour-escalade resolu cloture autre;
+    counter-reset: non-lu lu pris-charge en-cours attente-client attente-tiers reponse-client reponse-tiers escalade retour-escalade resolu cloture annule autre;
     --cols: 12;
     --card-h: 70px;
     --gap: 8px;
@@ -834,15 +836,17 @@ html body table.liste tr.oddeven:has(.badge-status503) { counter-increment: esca
 html body table.liste tr.oddeven:has(.badge-status504) { counter-increment: retour-escalade; }
 html body table.liste tr.oddeven:has(.badge-status3[title="Résolu"]) { counter-increment: resolu; }
 html body table.liste tr.oddeven:has(.badge-status6) { counter-increment: cloture; }
+html body table.liste tr.oddeven:has(.badge-status9) { counter-increment: annule; }
 /* Statut inconnu (nouveau statut, Annulé…) : carte « Autre » */
-html body table.liste tr.oddeven:has(.badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) { counter-increment: autre; }
+html body table.liste tr.oddeven:has(.badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) { counter-increment: autre; }
 
 /* 3. Cartes dessinées sur la DERNIÈRE ligne du tableau */
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) table.liste > tbody:last-of-type > tr:last-child > td { position: static !important; }
 
 /* Carte (le chiffre) */
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(-n+12)::before,
-html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13)::before {
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status9) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13)::before,
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(14)::before {
     position: absolute;
     top: calc(var(--note-h) + var(--gap) + var(--row, 0) * (var(--card-h) + var(--gap)));
     left: calc(var(--col) * 100% / var(--cols) + var(--gap) / 2);
@@ -869,7 +873,8 @@ html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(t
 
 /* Libellé sous le chiffre */
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(-n+12)::after,
-html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13)::after {
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status9) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13)::after,
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(14)::after {
     position: absolute;
     top: calc(var(--note-h) + var(--gap) + var(--row, 0) * (var(--card-h) + var(--gap)) + var(--card-h) - 25px);
     left: calc(var(--col) * 100% / var(--cols) + var(--gap) / 2);
@@ -913,25 +918,30 @@ html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"])::befo
 }
 
 /* 4. Chaque carte : place, couleur, compteur et libellé */
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(1) { --col: 0; --row: 0; --c: #6b7280; --n: counter(non-lu); --label: "Non lu"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(2) { --col: 1; --row: 0; --c: #b08900; --n: counter(lu); --label: "Lu"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(3) { --col: 2; --row: 0; --c: #7a7a14; --n: counter(pris-charge); --label: "Prise en charge"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(4) { --col: 3; --row: 0; --c: #18845d; --n: counter(en-cours); --label: "En cours"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(5) { --col: 4; --row: 0; --c: #c26d00; --n: counter(attente-client); --label: "Attente client"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(6) { --col: 5; --row: 0; --c: #a2541f; --n: counter(attente-tiers); --label: "Attente tiers"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(7) { --col: 6; --row: 0; --c: #d32f2f; --n: counter(reponse-client); --label: "Réponse client"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(8) { --col: 7; --row: 0; --c: #287c98; --n: counter(reponse-tiers); --label: "Réponse tiers"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(9) { --col: 8; --row: 0; --c: #c2185b; --n: counter(escalade); --label: "Escaladé"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(10) { --col: 9; --row: 0; --c: #8052b5; --n: counter(retour-escalade); --label: "Retour escalade"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(11) { --col: 10; --row: 0; --c: #2e7d32; --n: counter(resolu); --label: "Résolu"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(1) { --col: 0; --row: 0; --c: #52607a; --n: counter(non-lu); --label: "Non lu"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(2) { --col: 1; --row: 0; --c: #bc9526; --n: counter(lu); --label: "Lu"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(3) { --col: 2; --row: 0; --c: #9a9a24; --n: counter(pris-charge); --label: "Prise en charge"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(4) { --col: 3; --row: 0; --c: #25a580; --n: counter(en-cours); --label: "En cours"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(5) { --col: 4; --row: 0; --c: #c8701a; --n: counter(attente-client); --label: "Attente client"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(6) { --col: 5; --row: 0; --c: #1b6e55; --n: counter(attente-tiers); --label: "Attente tiers"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(7) { --col: 6; --row: 0; --c: #d92d2d; --n: counter(reponse-client); --label: "Réponse client"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(8) { --col: 7; --row: 0; --c: #5f00ba; --n: counter(reponse-tiers); --label: "Réponse tiers"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(9) { --col: 8; --row: 0; --c: #322f20; --n: counter(escalade); --label: "Escaladé"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(10) { --col: 9; --row: 0; --c: #5f00ba; --n: counter(retour-escalade); --label: "Retour escalade"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(11) { --col: 10; --row: 0; --c: #bca52b; --n: counter(resolu); --label: "Résolu"; }
 html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(12) { --col: 11; --row: 0; --c: #356ac3; --n: counter(cloture); --label: "Clôturé"; }
-html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13) { --col: 12; --row: 0; --c: #475569; --n: counter(autre); --label: "Autre"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13) { --col: 12; --row: 0; --c: #9b4d4d; --n: counter(annule); --label: "Annulé"; }
+html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(14) { --col: 12; --row: 0; --c: #475569; --n: counter(autre); --label: "Autre"; }
+/* « Annulé » affiché : « Autre » passe juste après */
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status9) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(14) { --col: 13; }
 
 /* 5. Contenu des cartes (uniquement sur la liste des tickets) */
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(-n+12)::before { content: var(--n); }
-html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13)::before { content: var(--n); }
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(14)::before { content: var(--n); }
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status9) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13)::before { content: var(--n); }
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(-n+12)::after  { content: var(--label); }
-html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13)::after  { content: var(--label); }
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(14)::after  { content: var(--label); }
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status9) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13)::after  { content: var(--label); }
 
 /* Cartes à 0 : grisées (aucun ticket de ce statut sur la page) */
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):not(:has(tr.oddeven .badge-status0)) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(1)::before,
@@ -958,12 +968,15 @@ html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):not(:
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):not(:has(tr.oddeven .badge-status3[title="Résolu"])) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(11)::after,
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):not(:has(tr.oddeven .badge-status6)) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(12)::before,
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):not(:has(tr.oddeven .badge-status6)) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(12)::after {
+    --c: #9a9a9a;                 /* même gris pour toutes les cartes à 0 */
     filter: grayscale(1);
     opacity: 0.45;
 }
 
 /* Quand la carte « Autre » est affichée : 13 colonnes (écran large) */
-html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste { --cols: 13; }
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste { --cols: 13; }
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status9) table.liste { --cols: 13; }
+html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])):has(tr.oddeven .badge-status9) table.liste { --cols: 14; }
 
 /* 6. Adaptation à la largeur réelle du tableau */
 
@@ -986,8 +999,12 @@ html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(t
     html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(11) { --col: 4; --row: 1; }
     html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(12) { --col: 5; --row: 1; }
     html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13) { --col: 0; --row: 2; }
+    html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(14) { --col: 0; --row: 2; }
+    html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status9) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(14) { --col: 1; }
     /* carte « Autre » affichée : 3e ligne */
-    html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste { --cols: 6; margin-top: calc(3 * var(--card-h) + 4 * var(--gap) + var(--note-h)) !important; }
+    html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste { --cols: 6; margin-top: calc(3 * var(--card-h) + 4 * var(--gap) + var(--note-h)) !important; }
+    html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status9) table.liste { --cols: 6; margin-top: calc(3 * var(--card-h) + 4 * var(--gap) + var(--note-h)) !important; }
+    html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])):has(tr.oddeven .badge-status9) table.liste { --cols: 6; }
 }
 
 /* Tableau étroit : 3 cartes par ligne, 4 lignes */
@@ -1009,8 +1026,12 @@ html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(t
     html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(11) { --col: 1; --row: 3; }
     html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(12) { --col: 2; --row: 3; }
     html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(13) { --col: 0; --row: 4; }
+    html body table.liste > tbody:last-of-type > tr:last-child > td:nth-child(14) { --col: 0; --row: 4; }
+    html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status9) table.liste > tbody:last-of-type > tr:last-child > td:nth-child(14) { --col: 1; }
     /* carte « Autre » affichée : 5e ligne */
-    html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste { --cols: 3; margin-top: calc(5 * var(--card-h) + 6 * var(--gap) + var(--note-h)) !important; }
+    html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])) table.liste { --cols: 3; margin-top: calc(5 * var(--card-h) + 6 * var(--gap) + var(--note-h)) !important; }
+    html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status9) table.liste { --cols: 3; margin-top: calc(5 * var(--card-h) + 6 * var(--gap) + var(--note-h)) !important; }
+    html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]):has(tr.oddeven .badge-status:not(.badge-status0, .badge-status1, .badge-status2, .badge-status3, .badge-status4, .badge-status6, .badge-status7, .badge-status9, .badge-status501, .badge-status502, .badge-status503, .badge-status504, [title="Réponse tiers"])):has(tr.oddeven .badge-status9) table.liste { --cols: 3; }
 }
 
 /* =====================================================================
@@ -1035,6 +1056,18 @@ span.badge.badge-status501 {
     outline: none !important;
     color: #ffffff !important;
     font-weight: 700 !important;
+}
+
+/* ---- Couleurs alignées sur les compteurs : états qui avaient la même couleur dans Kali ---- */
+/* Attente retour CLIENT : orange (sinon identique à Résolu) */
+html body span.badge.badge-status3[title="Attente retour client" i] {
+    color: #c8701a !important;
+    border-color: #c8701a !important;
+}
+/* Attente retour TIERS : vert foncé (sinon identique à En cours) */
+html body span.badge.badge-status7 {
+    color: #1b6e55 !important;
+    border-color: #1b6e55 !important;
 }
 
 html body span.badge.badge-status:not(.badge-dot) {
@@ -2251,8 +2284,8 @@ html body ul.timeline .messaging-author:has(a[href$="user/card.php?id=1"]) {
    CRÉATION DE TICKET MAINTENEUR – aide au remplissage
    Se déclenche dès que « Type de demande = Maintenance » est choisi.
    Violet = à remplir · Vert = bon · Grisé = laisser vide.
-   (Les champs texte, Tiers, Revendeur et Site restent violets : le CSS ne
-   peut pas voir ce qui est tapé dedans.)
+   (Champs texte : verts dès qu'on a tapé dedans. Le Message reste violet :
+   le CSS ne voit pas ce qu'on écrit dans l'éditeur.)
    ===================================================================== */
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectcategory_code) > td:first-child,
 html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#selectseverity_code) > td:first-child,
@@ -2385,6 +2418,38 @@ html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_option
     color: #6b7280;
 }
 
+/* Mainteneur : champs texte (Sujet, Tiers, Réf. client, Revendeur, Site).
+   Ils passent au vert dès qu'on a tapé dedans (:user-valid). Le Tiers passe
+   aussi au vert dès que ses contacts sont chargés (= tiers choisi).
+   Le Message (éditeur) reste violet : le CSS ne voit pas ce qu'on y écrit. */
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#subject:user-valid) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_socid:user-valid) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked):has(#contactid option:not([value="-1"])) tr:has(#search_socid) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer:has(#options_ref_customer:user-valid) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller:has(#search_options_reseller:user-valid) > td:first-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site:has(#search_options_site:user-valid) > td:first-child {
+    background: #e6f4ea !important;
+    box-shadow: inset 4px 0 0 #22a06b !important;
+    color: #1e7a4f !important;
+    font-weight: 700 !important;
+}
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#subject:user-valid) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_socid:user-valid) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked):has(#contactid option:not([value="-1"])) tr:has(#search_socid) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer:has(#options_ref_customer:user-valid) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller:has(#search_options_reseller:user-valid) > td:last-child,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site:has(#search_options_site:user-valid) > td:last-child {
+    background: #f4fbf6 !important;
+}
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#subject:user-valid) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr:has(#search_socid:user-valid) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked):has(#contactid option:not([value="-1"])) tr:has(#search_socid) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_ref_customer:has(#options_ref_customer:user-valid) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_reseller:has(#search_options_reseller:user-valid) > td:last-child::after,
+html body form:has(#selecttype_code option[value="MAI"]:checked) tr.field_options_site:has(#search_options_site:user-valid) > td:last-child::after {
+    color: #1e7a4f;
+}
+
 /* ===== Fenêtres de confirmation (Résoudre, Clôturer, Supprimer…) =====
    Dolibarr leur donne une hauteur fixe : gros vide sous le texte.
    La fenêtre prend maintenant la hauteur de son contenu. */
@@ -2508,6 +2573,30 @@ html body table.liste td[data-key="ticket.source"][title*="kapitano" i]::before 
   background: #f1f2f5;
   border-color: #d6d9e0;
   color: #4b5563;
+}
+
+/* ===== Fiche ticket : nom du client copiable =====
+   Un clic sur le nom le sélectionne en entier (Ctrl+C pour copier).
+   La petite flèche après le nom ouvre la fiche client. */
+html body .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"] {
+    pointer-events: none !important;
+    -webkit-user-select: all !important;
+    user-select: all !important;
+    -webkit-user-drag: none !important;
+    cursor: text !important;
+}
+html body .arearef[data-module-part="ticket"] .refidno > a.refurl[href*="/societe/card.php"]::after {
+    content: "\f35d";
+    display: inline-block;
+    margin-left: 7px;
+    pointer-events: auto;
+    cursor: pointer;
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 11px;
+    opacity: 0.75;
+    -webkit-user-select: none;
+    user-select: none;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
