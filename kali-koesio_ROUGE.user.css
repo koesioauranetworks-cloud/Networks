@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.18
+@version      3.20
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -213,10 +213,58 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
 /* ===== Favoris (marque-pages) : bloc « FAVORIS » en bas de la colonne de gauche =====
    C'est la liste de l'étoile en haut, toujours ouverte, placée en bas à gauche et
    habillée comme les autres blocs du menu. Chacun y voit ses propres favoris.
-   Seulement dans le module Tickets (menu court) et sur écran large : ailleurs, le menu
-   de gauche est long (Produits, Tiers…) et le bloc le recouvrirait → l'étoile garde son menu normal. */
+   Pour ne jamais recouvrir le menu : le CSS compte les favoris (--nfav), donne au bloc
+   sa hauteur exacte, et raccourcit d'autant le panneau du menu de gauche (qui défile
+   alors tout seul si le menu est long : Produits, Tiers…).
+   Écrans larges seulement (sur petit écran, l'étoile garde son menu normal). */
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(1)) { --nfav: 1; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(2)) { --nfav: 2; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(3)) { --nfav: 3; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(4)) { --nfav: 4; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(5)) { --nfav: 5; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(6)) { --nfav: 6; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(7)) { --nfav: 7; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(8)) { --nfav: 8; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(9)) { --nfav: 9; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(10)) { --nfav: 10; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(11)) { --nfav: 11; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(12)) { --nfav: 12; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(13)) { --nfav: 13; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(14)) { --nfav: 14; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(15)) { --nfav: 15; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(16)) { --nfav: 16; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(17)) { --nfav: 17; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(18)) { --nfav: 18; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(19)) { --nfav: 19; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(20)) { --nfav: 20; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(21)) { --nfav: 21; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(22)) { --nfav: 22; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(23)) { --nfav: 23; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(24)) { --nfav: 24; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(25)) { --nfav: 25; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(26)) { --nfav: 26; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(27)) { --nfav: 27; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(28)) { --nfav: 28; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(29)) { --nfav: 29; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(30)) { --nfav: 30; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(31)) { --nfav: 31; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(32)) { --nfav: 32; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(33)) { --nfav: 33; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(34)) { --nfav: 34; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(35)) { --nfav: 35; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(36)) { --nfav: 36; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(37)) { --nfav: 37; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(38)) { --nfav: 38; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(39)) { --nfav: 39; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 40; }
+:root {
+    --fav-h: min(calc(63px + var(--nfav, 0) * 36px), 45vh);
+}
 @media (min-width: 1000px) {
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu {
+    html body .side-nav {
+        bottom: calc(var(--fav-h) + 26px) !important;
+    }
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu {
         display: block !important;
         position: fixed !important;
         top: auto !important;
@@ -224,9 +272,10 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
         right: auto !important;
         bottom: 14px !important;
         width: 234px !important;
+        height: var(--fav-h) !important;
         min-width: 0 !important;
         max-width: 234px !important;
-        max-height: 45vh !important;
+        max-height: none !important;
         box-sizing: border-box !important;
         overflow-y: auto !important;
         z-index: 5 !important;
@@ -238,7 +287,7 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
         box-shadow: 0 2px 6px rgba(40, 30, 70, 0.06) !important;
     }
     /* Titre comme les autres blocs : icône dans une pastille lavande + texte */
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu::before {
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu::before {
         content: "\f005";
         float: left;
         width: 26px;
@@ -253,24 +302,21 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
         font-size: 13px;
         text-align: center;
     }
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu::after {
-        content: "";
-        display: block;
-        clear: both;
-    }
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header {
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header {
         display: flex !important;
         align-items: center !important;
+        height: 26px !important;
         min-height: 26px !important;
+        box-sizing: content-box !important;
         margin: 0 0 4px !important;
         padding: 0 8px 10px !important;
         border-bottom: 1px solid #f0eef5 !important;
         background: transparent !important;
     }
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header > * {
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header > * {
         display: none !important;
     }
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header::before {
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-header::before {
         content: "FAVORIS";
         color: var(--violet);
         font-size: 12px;
@@ -278,46 +324,55 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
         letter-spacing: 0.04em;
         line-height: 26px;
     }
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-footer {
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-footer,
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-body .hidden-search-result {
         display: none !important;
     }
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-body {
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-body {
         clear: both;
         border: none !important;          /* Dolibarr y met un trait : doublon avec celui du titre */
         max-height: none !important;
         overflow: visible !important;
     }
-    /* Liens : comme ceux du menu (point, survol lavande, le point devient une barre) */
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item {
-        display: flex !important;
-        align-items: center !important;
+    /* Liens : comme ceux du menu (point, survol lavande, le point devient une barre).
+       Hauteur fixe sur une ligne (texte trop long coupé par « … ») pour que le calcul
+       de hauteur du bloc reste exact. */
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item {
+        display: block !important;
+        position: relative !important;
         box-sizing: border-box !important;
-        min-height: 34px !important;
-        margin: 1px 4px !important;
-        padding: 0 10px !important;
+        height: 34px !important;
+        line-height: 34px !important;
+        margin: 0 4px 2px !important;
+        padding: 0 8px 0 27px !important;
         border-radius: 8px !important;
-        font-size: 14.5px !important;
+        font-size: 14px !important;
         font-weight: 500 !important;
         color: #3a3f4d !important;
-        white-space: normal !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
         background: transparent !important;
         transition: background 0.18s ease, color 0.18s ease !important;
     }
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item::before {
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item::before {
         content: "" !important;
-        flex: none;
+        position: absolute;
+        left: 10px;
+        top: 14px;
         width: 6px;
         height: 6px;
-        margin-right: 11px;
         border-radius: 50%;
         background: #d3c9e6;
         transition: all 0.18s ease;
     }
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover {
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover {
         background: #efeaf8 !important;
         color: var(--violet) !important;
     }
-    html body.mod-ticket #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover::before {
+    html body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover::before {
+        left: 11px;
+        top: 9px;
         width: 4px;
         height: 16px;
         border-radius: 2px;
