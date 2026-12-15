@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.62
+@version      1.63
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -1331,18 +1331,19 @@ html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[hr
 html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno:has(> a.refurl[href*="/societe/card.php"])::before { color: #a58cc8 !important; border-left-color: #5b4680 !important; }
 html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) .arearef[data-module-part="ticket"] .refidno > a.editfielda:not(:first-child) { border-color: #4a3f5e !important; color: #c9b3ea !important; background: none !important; }
 
-/* GTR plus visible en sombre : fonds plus marqués + barre plus épaisse */
+/* GTR plus visible en sombre : fonds plus marqués + barre plus épaisse.
+   Orange / rouge : même poids de sélecteur que le vert + placés après → ils passent devant. */
 html:root body table.liste tr.oddeven.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""])) {
     --gtr-bg: #183a25 !important;
     --gtr: #3fbf6a !important;
     --gtr-bar: 6px !important;
 }
-html:root body table.liste tr.oddeven.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-yellow, .badge-orange, .badge-warning)) {
+html:root body table.liste tr.oddeven.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""]) :is(.badge-yellow, .badge-orange, .badge-warning)) {
     --gtr-bg: #43300d !important;
     --gtr: #f0a020 !important;
     --gtr-bar: 7px !important;
 }
-html:root body table.liste tr.oddeven.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"] :is(.badge-red, .badge-danger)) {
+html:root body table.liste tr.oddeven.oddeven.oddeven.oddeven:has(td[data-key$="gtr_status"][title]:not([title=""]) :is(.badge-red, .badge-danger)) {
     --gtr-bg: #4a1b1b !important;
     --gtr: #f05252 !important;
     --gtr-bar: 8px !important;
