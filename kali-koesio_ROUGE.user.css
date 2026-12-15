@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.16
+@version      3.17
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -282,6 +282,7 @@ html body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenusel):h
     }
     html body #id-top #topmenu-bookmark-dropdown .dropdown-menu .bookmark-body {
         clear: both;
+        border: none !important;          /* Dolibarr y met un trait : doublon avec celui du titre */
         max-height: none !important;
         overflow: visible !important;
     }
