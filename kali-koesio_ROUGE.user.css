@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.74
+@version      3.75
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -258,7 +258,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(38)) { --nfav: 3
 html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(39)) { --nfav: 39; }
 html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 40; }
 :root {
-    --fav-h: min(calc(63px + var(--nfav, 0) * 31px), 45vh);
+    --fav-h: min(calc(63px + (var(--nfav, 0) - var(--nfav-cache, 0)) * 31px), 45vh);
 }
 @media (min-width: 1000px) {
     html body .side-nav {
@@ -2910,12 +2910,21 @@ html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge
 /* ===== Ticket mainteneur : lien SMITH (superviseur Fibre) mis en avant =====
    Le CSS ne peut pas créer de lien : il faut un FAVORI vers le dossier SharePoint
    « NET_Prestataires-Fibre-Koesio » (idéalement un favori public, pour tout le monde).
-   Sur un ticket mainteneur, ce favori passe en tête du bloc FAVORIS, en bouton violet. */
+   Caché dans le bloc FAVORIS sur toutes les pages, SAUF sur un ticket mainteneur
+   où il apparaît en tête, en bouton violet. (Toujours visible via l'étoile en haut.) */
+html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"] {
+    display: none !important;
+}
+/* Favori caché : une ligne de moins à réserver sous le menu */
+html:has(#topmenu-bookmark-dropdown a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"]):not(:has(body.mod-ticket .arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) {
+    --nfav-cache: 1;
+}
 html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu #dropdown-bookmarks-list {
     display: flex !important;
     flex-direction: column !important;
 }
 html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"] {
+    display: block !important;
     order: -1 !important;
     margin-bottom: 6px !important;
     background: #6a4c86 !important;
