@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.20
+@version      3.29
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2466,6 +2466,32 @@ html body td.valuefield li.select2-search-choice-dolibarr {
     user-select: all !important;
     -webkit-user-select: all !important;
     cursor: copy !important;
+}
+
+/* ===== Tickets proactifs (colonne « Origine » = proactivité) =====
+   Nécessite d'afficher la colonne Origine dans la liste : le CSS la lit
+   puis la masque, et marque la ligne d'un badge PROACTIF. */
+html body table.liste th[data-titlekey="source"],
+html body table.liste tr.liste_titre_filter > td:has([name="search_options_source"]),
+html body table.liste td[data-key="ticket.source"] {
+  display: none !important;
+}
+html body table.liste tr.oddeven:has(> td[data-key="ticket.source"][title*="proacti" i]) > td:first-child {
+  box-shadow: inset 3px 0 0 #14b8a6 !important;
+}
+html body table.liste tr.oddeven:has(> td[data-key="ticket.source"][title*="proacti" i]) > td.nowraponall:not(.center) > a[href*="/ticket/card.php"]::after {
+  content: "PROACTIF";
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #dff6f3;
+  color: #0f766e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  vertical-align: 1px;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
