@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.15
+@version      1.16
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -1119,4 +1119,25 @@ html:root .side-nav { border-right: none !important; }
     html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu a.bookmark-item:hover::before { background: #b49ad3; }
     html:root body #id-top #topmenu-bookmark-dropdown .dropdown-menu::before { background: #2a2433; color: #b49ad3; }
 }
+
+/* Éditeur de message (CKEditor) : icônes de la barre d'outils visibles sur fond sombre */
+html:root .cke_top .cke_button_icon,
+html:root .cke_top .cke_combo_button .cke_combo_open {
+    filter: invert(1) brightness(0.9) !important;
+}
+html:root .cke_top .cke_button_label,
+html:root .cke_top .cke_combo_text,
+html:root .cke_top .cke_combo_label {
+    color: #dadada !important;
+}
+html:root .cke_top .cke_button_arrow,
+html:root .cke_top .cke_combo_arrow {
+    border-top-color: #dadada !important;
+}
+html:root .cke_top .cke_toolbar_separator { background: #3a3d45 !important; }
+html:root .cke_top a.cke_button:hover,
+html:root .cke_top a.cke_button:focus,
+html:root .cke_top .cke_combo_button:hover { background: #2c2f37 !important; border-color: #3a3d45 !important; }
+html:root .cke_top a.cke_button_on { background: #4a3a63 !important; border-color: #6a4c86 !important; }
+html:root .cke_top a.cke_button_disabled .cke_button_icon { opacity: 0.35 !important; }
 }
