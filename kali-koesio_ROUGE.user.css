@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.80
+@version      3.81
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2987,6 +2987,15 @@ html body a.butStatus > span.badge-dot.badge-status7::before {
 html body .timeline-body div[style*="width:"] {
     width: auto !important;
     max-width: 100% !important;
+}
+/* Signatures importées (tableaux Outlook) : Kali coupe les mots « n'importe où »
+   dans les messages → les colonnes des tableaux se rétrécissent au minimum et le texte
+   passe à la ligne lettre par lettre (signature de plusieurs milliers de px de haut).
+   Dans les tableaux, on coupe seulement entre les mots. */
+html body .timeline-body table,
+html body .timeline-body table * {
+    overflow-wrap: normal !important;
+    word-break: normal !important;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
