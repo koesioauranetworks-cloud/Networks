@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.79
+@version      3.80
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2978,6 +2978,15 @@ html body a.butStatus > span.badge-dot.badge-status3[title*="attente" i]::before
 html body a.butStatus > span.badge-dot.badge-status7::before {
     content: "\f252";
     color: #25a580;
+}
+
+/* ===== Messages du ticket : largeur fixe des mails Outlook/Word ignorée =====
+   Certains mails (modèles copiés depuis Outlook/Word) enferment le texte dans un bloc
+   de largeur fixe (ex. « width:4.9in » ≈ 470 px) → retour à la ligne au milieu des phrases.
+   On laisse le texte prendre toute la largeur du message. */
+html body .timeline-body div[style*="width:"] {
+    width: auto !important;
+    max-width: 100% !important;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
