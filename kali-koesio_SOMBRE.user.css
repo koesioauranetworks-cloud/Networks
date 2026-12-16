@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.70
+@version      1.73
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -1185,6 +1185,15 @@ html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="
     background: #5a3d78 !important;
     color: #ffffff !important;
 }
+html:root body a.butStatus > span.badge-dot:is(.badge-status7, .badge-status3[title*="attente" i]) {
+    background: none !important;
+}
+html:root body a.butStatus > span.badge-dot.badge-status3[title*="attente" i]::before {
+    color: #edb278;
+}
+html:root body a.butStatus > span.badge-dot.badge-status7::before {
+    color: #82e3c7;
+}
 
 /* ---- Base sombre : éléments de Dolibarr non couverts par le thème ---- */
 html:root { color-scheme: dark; }
@@ -1362,4 +1371,7 @@ html:root body table.liste tr.oddeven.oddeven.oddeven.oddeven:has(td[data-key$="
     --gtr-bar: 8px !important;
 }
 html:root body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"] { background: #7b5a9c !important; color: #ffffff !important; }
+html:root body a.butStatus > span.badge-dot.badge-status3[title*="attente" i]::before { color: #e39a52 !important; }
+html:root body a.butStatus > span.badge-dot.badge-status7::before { color: #6fd062 !important; }
+html:root body a.butStatus > span.badge-dot:is(.badge-status7, .badge-status3[title*="attente" i]) { background: none !important; border: 0 !important; }
 }
