@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.76
+@version      3.79
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2949,6 +2949,35 @@ html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/cate
 html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"]:hover {
     background: #5a3d78 !important;
     color: #ffffff !important;
+}
+
+/* ===== Boutons de statut : icônes « attente » plus visibles =====
+   Attente retour CLIENT : personne + horloge (orange)
+   Attente retour TIERS  : sablier (vert) */
+html body a.butStatus > span.badge-dot:is(.badge-status7, .badge-status3[title*="attente" i]) {
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    margin-right: 6px !important;
+    vertical-align: -1px;
+}
+html body a.butStatus > span.badge-dot:is(.badge-status7, .badge-status3[title*="attente" i])::before {
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 15px;
+    line-height: 1;
+}
+html body a.butStatus > span.badge-dot.badge-status3[title*="attente" i]::before {
+    content: "\f4fd";
+    color: #c8701a;
+}
+html body a.butStatus > span.badge-dot.badge-status7::before {
+    content: "\f252";
+    color: #25a580;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
