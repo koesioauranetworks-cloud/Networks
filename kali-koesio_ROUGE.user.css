@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.83
+@version      3.86
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2115,6 +2115,13 @@ html body ul.timeline > li.timeline-code-ticket_msg_private > .timeline-item .ti
     background: #f5dd8e;
     color: #6b4500;
 }
+/* Note interne aussi envoyée par mail (Kali : « ticket_msg_private_sentbymail ») */
+html body ul.timeline > li.timeline-code-ticket_msg_private_sentbymail > .timeline-item .timeline-header .messaging-title::before {
+    content: "Mail privé";
+    background: #ffffff;
+    border: 1.5px solid #dcaa2e;
+    color: #8a5a00;
+}
 html body ul.timeline > li.timeline-code-ticket_msg_sentbymail > .timeline-item .timeline-header .messaging-title::before {
     content: "Mail envoyé";
     background: #1f5fb4;
@@ -2245,11 +2252,11 @@ html body div.fiche .table-fiche-title tr.toptitle td.col-picto {
 html body table.table-fiche-title:has(+ div.filters-container ul.timeline) div.titre::after {
     content: "";
     display: inline-block;
-    width: 604px;
+    width: 716px;
     height: 21px;
     margin-left: 24px;
     vertical-align: middle;
-    background: no-repeat left center url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='604' height='21' viewBox='0 0 604 21'%3E%3Ctext x='0' y='15' font-family='Arial,sans-serif' font-size='11.5' fill='%236b7280'%3EL%C3%A9gende :%3C/text%3E%3Crect x='64.5' y='1.5' width='128' height='18' rx='9' fill='%236a4c86'/%3E%3Ctext x='128.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%23ffffff'%3ERETOUR KAPITANO%3C/text%3E%3Crect x='200.5' y='1.5' width='98' height='18' rx='9' fill='%231f5fb4'/%3E%3Ctext x='249.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%23ffffff'%3EMAIL ENVOY%C3%89%3C/text%3E%3Crect x='306.5' y='1.5' width='106' height='18' rx='9' fill='%23f5dd8e'/%3E%3Ctext x='359.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%236b4500'%3ENOTE INTERNE%3C/text%3E%3Crect x='420.5' y='1.5' width='106' height='18' rx='9' fill='%23dfe3ea'/%3E%3Ctext x='473.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%234a5363'%3ENOTIFICATION%3C/text%3E%3Crect x='534.5' y='1.5' width='62' height='18' rx='9' fill='%23ffffff' stroke='%23b9a7d3' stroke-dasharray='3 2'/%3E%3Ctext x='565.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%235b4a78'%3EACTION%3C/text%3E%3C/svg%3E");
+    background: no-repeat left center url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='716' height='21' viewBox='0 0 716 21'%3E%3Ctext x='0' y='15' font-family='Arial,sans-serif' font-size='11.5' fill='%236b7280'%3EL%C3%A9gende :%3C/text%3E%3Crect x='64.5' y='1.5' width='128' height='18' rx='9' fill='%236a4c86'/%3E%3Ctext x='128.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%23ffffff'%3ERETOUR KAPITANO%3C/text%3E%3Crect x='200.5' y='1.5' width='98' height='18' rx='9' fill='%231f5fb4'/%3E%3Ctext x='249.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%23ffffff'%3EMAIL ENVOY%C3%89%3C/text%3E%3Crect x='306.5' y='1.5' width='106' height='18' rx='9' fill='%23f5dd8e'/%3E%3Ctext x='359.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%236b4500'%3ENOTE INTERNE%3C/text%3E%3Crect x='420.5' y='1.5' width='106' height='18' rx='9' fill='%23dfe3ea'/%3E%3Ctext x='473.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%234a5363'%3ENOTIFICATION%3C/text%3E%3Crect x='534.5' y='1.5' width='62' height='18' rx='9' fill='%23ffffff' stroke='%23b9a7d3' stroke-dasharray='3 2'/%3E%3Ctext x='565.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%235b4a78'%3EACTION%3C/text%3E%3Crect x='604.5' y='1.5' width='104' height='18' rx='9' fill='%23ffffff' stroke='%23dcaa2e' stroke-width='1.5'/%3E%3Ctext x='656.5' y='14.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='10.5' font-weight='700' letter-spacing='0.5' fill='%238a5a00'%3EMAIL PRIV%C3%89%3C/text%3E%3C/svg%3E");
 }
 
 /* Auteurs à repérer d'un coup d'œil : la photo grise est remplacée par un logo
