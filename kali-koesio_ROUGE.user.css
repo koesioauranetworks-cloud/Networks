@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.87
+@version      3.88
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -3011,6 +3011,19 @@ html body .timeline-body table * {
 html body table.liste tr.liste_titre_filter input[name="search_ref"] {
     max-width: none !important;
     width: 150px !important;
+}
+
+/* ===== Liste des tickets : photo « Assigné à » plus grande (32 px au lieu de 23)
+   Marges négatives : la ligne ne grandit pas en hauteur. */
+html body table.liste tr.oddeven td a[href*="/user/card.php"] .userimg img.photouserphoto {
+    width: 32px !important;
+    height: 32px !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: -4px 0 !important;
+    border-radius: 50% !important;
+    object-fit: cover;
+    vertical-align: middle !important;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
