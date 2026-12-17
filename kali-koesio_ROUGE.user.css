@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.90
+@version      3.92
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -3027,26 +3027,58 @@ html body table.liste tr.oddeven td a[href*="/user/card.php"] .userimg img.photo
 }
 
 /* ===== Vue « impression » (icône imprimante, ?optioncss=print) =====
-   Ligne des filtres repliée en une fine bande rouge « Filtres » :
-   elle se déplie au survol, et reste ouverte tant qu'on tape dans un champ
-   ou qu'une liste déroulante est ouverte. */
-html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:hover):not(:focus-within):not(:has(.select2-container--open, .select2-container-active)) > td {
-    height: 18px !important;
+   Ligne des filtres repliée en une fine bande rouge « Filtres ».
+   Elle s'ouvre si la souris RESTE 0,6 s dessus (un passage rapide ne l'ouvre pas),
+   et reste ouverte tant qu'on tape dans un champ ou qu'une liste déroulante est ouverte.
+   (Les champs passent en « absolute + invisible » quand c'est replié : ces propriétés,
+   contrairement à display, respectent le délai.) */
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))) > td {
+    height: 18px;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     line-height: 18px !important;
+    transition: none;
 }
-html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:hover):not(:focus-within):not(:has(.select2-container--open, .select2-container-active)) > td > * {
-    display: none !important;
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))):hover > td {
+    height: auto;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    line-height: normal !important;
+    transition: height 0s 0.6s allow-discrete, padding 0s 0.6s, line-height 0s 0.6s allow-discrete;
 }
-html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:hover):not(:focus-within):not(:has(.select2-container--open, .select2-container-active)) > td:first-child::before {
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))) > td > * {
+    position: absolute !important;
+    visibility: hidden !important;
+    transition: none;
+}
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))):hover > td > * {
+    position: static !important;
+    visibility: visible !important;
+    transition: position 0s 0.6s allow-discrete, visibility 0s 0.6s;
+}
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter > td:first-child {
+    position: relative;
+}
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))) > td:first-child::before {
     content: "\f002  Filtres  \f107";
+    position: absolute;
+    left: 8px;
+    top: 0;
+    line-height: 18px;
     color: rgba(255, 255, 255, 0.9);
     font-family: var(--font), "Font Awesome 5 Free";
     font-weight: 900;
     font-size: 11px;
     letter-spacing: 0.05em;
     white-space: nowrap;
+}
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))):hover > td:first-child::before {
+    visibility: hidden;
+    transition: visibility 0s 0.6s;
+}
+/* Barre du haut « TICKETS (n) … 200 / vues / + » masquée dans la vue imprimante */
+html body.page-list:has(input[name="optioncss"][value="print"]) table.table-fiche-title {
+    display: none !important;
 }
 /* Ligne des titres de colonnes plus compacte */
 html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre:not(.liste_titre_filter) > :is(th, td) {
