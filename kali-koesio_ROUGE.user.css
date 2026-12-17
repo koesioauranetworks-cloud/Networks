@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.86
+@version      3.87
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2884,14 +2884,15 @@ html body.mod-ticket:has(.arearef[data-module-part="ticket"]):not(:has(a[href*="
 }
 
 /* ===== Fiche ticket : ticket sous GTR =====
-   Repéré par la case « GTR Valeur » remplie (vide = pas de GTR).
+   Repéré par la pastille « État - GTR » colorée (grise = pas de GTR ; la case
+   « GTR Valeur » peut contenir 0 quand la GTR a été retirée).
    Pastille « GTR » en bas à droite du bandeau. Sa couleur suit l'état GTR
    calculé par Kali (même pastille que la colonne « État - GTR » de la liste) :
    vert = OK, orange = attention, rouge = dépassé / critique. */
-html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_value:not(:empty)) .arearef[data-module-part="ticket"] {
+html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:not(.badge-secondary)) .arearef[data-module-part="ticket"] {
     position: relative !important;
 }
-html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_value:not(:empty)) .arearef[data-module-part="ticket"]::after {
+html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:not(.badge-secondary)) .arearef[data-module-part="ticket"]::after {
     content: "\f017  GTR";
     position: absolute;
     right: 22px;
