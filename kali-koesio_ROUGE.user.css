@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.93
+@version      3.94
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -3024,6 +3024,53 @@ html body table.liste tr.oddeven td a[href*="/user/card.php"] .userimg img.photo
     border-radius: 50% !important;
     object-fit: cover;
     vertical-align: middle !important;
+}
+
+/* ===== Filtres à choix multiples (Type, État…) =====
+   Beaucoup de choix cochés = la ligne des filtres grossissait énormément.
+   On limite la case à 2 lignes (défilement à l'intérieur) et une pastille
+   blanche en haut à droite donne le nombre de choix sélectionnés. */
+table.liste tr.liste_titre_filter .select2-container .select2-selection--multiple {
+    max-height: 45px;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+}
+table.liste tr.liste_titre_filter .select2-selection--multiple .select2-selection__choice {
+    max-width: calc(100% - 6px);
+    margin-top: 3px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 17px !important;
+    font-size: 11px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    counter-increment: kchoix;
+}
+table.liste tr.liste_titre_filter .select2-container:has(.select2-selection--multiple) {
+    position: relative;
+    counter-reset: kchoix;
+}
+table.liste tr.liste_titre_filter .select2-container:has(.select2-selection__choice + .select2-selection__choice)::after {
+    content: counter(kchoix);
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: #fff;
+    color: #c0392b;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    z-index: 2;
 }
 
 /* ===== Vue « impression » (icône imprimante, ?optioncss=print) =====
