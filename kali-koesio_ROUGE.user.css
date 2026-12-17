@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      4.0
+@version      4.1
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -1119,6 +1119,20 @@ html body div.tabsAction {
     }
 }
 .cke_resizer { display: block !important; }
+
+/* ===== Modèles d'e-mail (tickets) : on CACHE ceux que le support n'utilise pas =====
+   Un nouveau modèle apparaît donc tout seul dans la liste.
+   Le CSS ne lit pas le nom du modèle : on cache par NUMÉRO.
+   CACHER UN AUTRE MODÈLE : trouver son numéro (F12 > clic droit sur la liste > Inspecter :
+   <option value="198">) et l'ajouter dans les DEUX listes ci-dessous, au même format.
+   Cachés : 197 0 Mail Support · 189 AR_Openingticket · 202 CLOTURE_IG
+   · 190 ConfirmAffectationTicket · 196 CRONRelanceTicket · 191 EscaladeTicketContact
+   · 192 EscaladeTicketUser · 193 Resolvedticket · 194 TicketClose · 195 TicketEvent
+   · 199/200/201 RELAUNCHTICKETWAITING2/4/6 · 204 (SendingAdminEmailMessage) */
+html body.mod-ticket li.select2-results__option[id^="select2-modelmailselected-result-"]:is([id$="-197"], [id$="-189"], [id$="-202"], [id$="-190"], [id$="-196"], [id$="-191"], [id$="-192"], [id$="-193"], [id$="-194"], [id$="-195"], [id$="-199"], [id$="-200"], [id$="-201"], [id$="-204"]),
+html body.mod-ticket select#modelmailselected option:is([value="197"], [value="189"], [value="202"], [value="190"], [value="196"], [value="191"], [value="192"], [value="193"], [value="194"], [value="195"], [value="199"], [value="200"], [value="201"], [value="204"]) {
+    display: none !important;
+}
 
 /* ===== Message initial du ticket : zone encadrée =====
    Grandit jusqu'à la hauteur de l'écran ; au-delà, poignée en bas à droite */
