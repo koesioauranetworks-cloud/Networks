@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.82
+@version      1.84
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -130,7 +130,7 @@ html:root body #id-top li.tmenu:not(.tmenucompanylogo):not(.nohover):not(.tmenus
     --fav-h: min(calc(63px + (var(--nfav, 0) - var(--nfav-cache, 0)) * 31px), 45vh);
 }
 @media (min-width: 1000px) {
-    html:root:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item) body::after {
+    html:root:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item):not(:has(input[name="optioncss"][value="print"])) body::after {
         background: #cdbfe3;
     }
     html:root body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu {
@@ -1197,6 +1197,9 @@ html:root body a.butStatus > span.badge-dot.badge-status3[title*="attente" i]::b
 html:root body a.butStatus > span.badge-dot.badge-status7::before {
     color: #82e3c7;
 }
+html:root body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:hover):not(:focus-within):not(:has(.select2-container--open, .select2-container-active)) > td:first-child::before {
+    color: rgba(255, 255, 255, 0.9);
+}
 
 /* ---- Base sombre : éléments de Dolibarr non couverts par le thème ---- */
 html:root { color-scheme: dark; }
@@ -1336,7 +1339,7 @@ html:root body table.liste td[data-key="ticket.source"][title*="kapitano" i]::be
 }
 
 /* Trait de séparation menu / FAVORIS */
-html:root:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item) body::after { background: #4a3f5e !important; }
+html:root:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item):not(:has(input[name="optioncss"][value="print"])) body::after { background: #4a3f5e !important; }
 
 /* Maintenance violet (liste + fiche) */
 html:root body table.liste tr.oddeven:has(> td > span[title="Maintenance"], > td[title="MAI"], > td[data-key="ticket.queue"][title*="mainten" i]) a[href*="ticket/card.php"] > span.fa-ticket-alt { background: #7b5a9c !important; color: #ffffff !important; }
