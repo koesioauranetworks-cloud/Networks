@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      1.84
+@version      1.86
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -1197,7 +1197,7 @@ html:root body a.butStatus > span.badge-dot.badge-status3[title*="attente" i]::b
 html:root body a.butStatus > span.badge-dot.badge-status7::before {
     color: #82e3c7;
 }
-html:root body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:hover):not(:focus-within):not(:has(.select2-container--open, .select2-container-active)) > td:first-child::before {
+html:root body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))) > td:first-child::before {
     color: rgba(255, 255, 255, 0.9);
 }
 
