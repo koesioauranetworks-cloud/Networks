@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      2.1
+@version      2.2
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -387,7 +387,7 @@ html:root {
         &.timeline-code-ticket_msg_private_notif > .timeline-item .timeline-header .messaging-title::before { background: #191a1e; color: #b6bdc9; }
         &.timeline-code-ticket_msg_private_sentbymail > .timeline-item .timeline-header .messaging-title::before { background: #1b1d23; color: #f4c671; }
         &:has(> span.fa-user-cog) > .timeline-item .timeline-header .messaging-title::before { background: #1b1d23; color: #b6aaca; }
-        &.timeline-code-ticket_msg_private_notif:has(> span.fa-user-cog) > .timeline-item .timeline-header .messaging-title::before { background: #191a1e; color: #b6bdc9; }
+        &.timeline-code-ticket_msg_private_notif:has(> span.fa-user-cog) > .timeline-item .timeline-header .messaging-title::before { background: #191a1e; color: #b6bdc9; border: 1px dashed #b9a7d3; }
         /* Retour Kapitano */
         &.timeline-code-ticket_msg {
             & > span.fas { background: #1f1a29 !important; color: #b49ad3 !important; }
