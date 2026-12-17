@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.88
+@version      3.90
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -266,7 +266,7 @@ html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 4
         bottom: calc(var(--fav-h) + 32px) !important;
     }
     /* Trait de séparation entre le menu (qui défile) et le bloc FAVORIS */
-    html:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item) body::after {
+    html:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item):not(:has(input[name="optioncss"][value="print"])) body::after {   /* pas dans la vue imprimante (pas de favoris affichés) */
         content: "";
         position: fixed;
         left: 24px;
@@ -3024,6 +3024,34 @@ html body table.liste tr.oddeven td a[href*="/user/card.php"] .userimg img.photo
     border-radius: 50% !important;
     object-fit: cover;
     vertical-align: middle !important;
+}
+
+/* ===== Vue « impression » (icône imprimante, ?optioncss=print) =====
+   Ligne des filtres repliée en une fine bande rouge « Filtres » :
+   elle se déplie au survol, et reste ouverte tant qu'on tape dans un champ
+   ou qu'une liste déroulante est ouverte. */
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:hover):not(:focus-within):not(:has(.select2-container--open, .select2-container-active)) > td {
+    height: 18px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 18px !important;
+}
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:hover):not(:focus-within):not(:has(.select2-container--open, .select2-container-active)) > td > * {
+    display: none !important;
+}
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:hover):not(:focus-within):not(:has(.select2-container--open, .select2-container-active)) > td:first-child::before {
+    content: "\f002  Filtres  \f107";
+    color: rgba(255, 255, 255, 0.9);
+    font-family: var(--font), "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+/* Ligne des titres de colonnes plus compacte */
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre:not(.liste_titre_filter) > :is(th, td) {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
 }
 /* ---- FINNNNNNNNNNNNNNNN ---- */
 }
