@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      3.92
+@version      3.93
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -3033,6 +3033,7 @@ html body table.liste tr.oddeven td a[href*="/user/card.php"] .userimg img.photo
    (Les champs passent en « absolute + invisible » quand c'est replié : ces propriétés,
    contrairement à display, respectent le délai.) */
 html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))) > td {
+    position: relative;
     height: 18px;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
@@ -3044,17 +3045,36 @@ html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre
     padding-top: 6px !important;
     padding-bottom: 6px !important;
     line-height: normal !important;
-    transition: height 0s 0.6s allow-discrete, padding 0s 0.6s, line-height 0s 0.6s allow-discrete;
+    transition: height 0s 0.6s allow-discrete, padding 0s 0.6s, line-height 0s 0.6s allow-discrete, position 0s 0.6s allow-discrete;
 }
-html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))) > td > * {
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))) > td > :not(.select2-hidden-accessible) {
     position: absolute !important;
     visibility: hidden !important;
+    /* repliés dans un coin de 0 px : sinon le menu caché « État » (multiselect)
+       part à droite et crée une barre de défilement horizontale */
+    left: 0 !important;
+    top: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
     transition: none;
 }
-html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))):hover > td > * {
+html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))):hover > td > :not(.select2-hidden-accessible) {
     position: static !important;
     visibility: visible !important;
-    transition: position 0s 0.6s allow-discrete, visibility 0s 0.6s;
+    left: auto !important;
+    top: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    transition: position 0s 0.6s allow-discrete, visibility 0s 0.6s, left 0s 0.6s, top 0s 0.6s, max-width 0s 0.6s, max-height 0s 0.6s, overflow 0s 0.6s allow-discrete;
+}
+/* Les <select> cachés par select2 restent tels quels (sinon ils partent loin à droite,
+   colonne en direction rtl, et créent une barre de défilement horizontale) */
+table.liste tr.liste_titre_filter select.select2-hidden-accessible {
+    left: 0 !important;
+    right: auto !important;
+    top: 0 !important;
 }
 html body:has(input[name="optioncss"][value="print"]) table.liste tr.liste_titre_filter > td:first-child {
     position: relative;
