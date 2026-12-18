@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      2.2
+@version      2.3
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -20,6 +20,7 @@
 
 /* ===== 1. Variables ===== */
 :root:root {
+    --fieldrequiredcolor: var(--text);   /* libellés des champs obligatoires (Dolibarr les met en noir) */
     --bg: #121318;
     --bg-2: #1d1e22;
     --bg-3: #262830;
