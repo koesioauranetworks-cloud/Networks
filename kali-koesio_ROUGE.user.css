@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      4.1
+@version      4.4
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -1481,6 +1481,31 @@ html body td.valuefield li.select2-search-choice-dolibarr {
     cursor: copy !important;
 }
 
+/* Tuile « Assigné à » : grande photo ronde à gauche de la tuile (libellé + nom à droite),
+   nom plus grand. La photo est posée par-dessus : la tuile garde sa hauteur. */
+html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr {
+    &:has(> td a[href*="/user/card.php"] img.photouserphoto) {
+        position: relative !important;
+        padding-left: 58px !important;
+    }
+    & > td a[href*="/user/card.php"] {
+        font-size: 16px !important;
+        & .userimg img.photouserphoto {
+            position: absolute !important;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px !important;
+            height: 34px !important;
+            max-width: none !important;
+            max-height: none !important;
+            margin: 0 !important;
+            border-radius: 50% !important;
+            object-fit: cover;
+        }
+    }
+}
+
 /* ===== Bandeau du ticket : n°, bloc CLIENT, titre, auteur ===== */
 html body .arearef[data-module-part="ticket"] {
     /* Icône ticket : carte arrondie lavande (centrée sur le contenu) */
@@ -2195,6 +2220,32 @@ html body ul.timeline .messaging-author {
         max-width: none !important;
         overflow: visible !important;
     }
+}
+
+/* Échanges : auteur plus visible (nom plus grand, photo 28 px ronde).
+   Marges négatives sur la photo : l'en-tête des messages garde sa hauteur. */
+html body ul.timeline .timeline-header .messaging-author {
+    width: auto !important;
+    max-width: 240px !important;
+    & a[href*="/user/card.php"] { font-size: 15.5px !important; }
+    & a[href*="/user/card.php"]:not([href$="card.php?id=869"], [href$="card.php?id=1"]) { font-weight: 600 !important; }
+    & .userimg img.photouserphoto {
+        width: 28px !important;
+        height: 28px !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: -5px 4px -5px 0 !important;
+        border-radius: 50% !important;
+        object-fit: cover;
+        vertical-align: middle !important;
+    }
+    /* Logos Kapitano et Robot à la même taille */
+    & a:is([href$="user/card.php?id=869"], [href$="user/card.php?id=1"]) .userimg::before {
+        width: 28px;
+        height: 28px;
+        margin: -5px 4px -5px 0;
+    }
+    & a[href$="user/card.php?id=1"] .userimg::before { font-size: 16px; }
 }
 
 /* =====================================================================
