@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      5.5
+@version      5.8
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -1550,21 +1550,21 @@ html body td.valuefield li.select2-search-choice-dolibarr {
 }
 
 /* Tuile « Assigné à » : grande photo ronde à gauche de la tuile (libellé + nom à droite),
-   nom plus grand. La photo est posée par-dessus : la tuile garde sa hauteur. */
+   nom plus grand. Photo 52 px posée par-dessus : la tuile garde sa hauteur. */
 html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr {
     &:has(> td a[href*="/user/card.php"] img.photouserphoto) {
         position: relative !important;
-        padding-left: 58px !important;
+        padding-left: 76px !important;
     }
     & > td a[href*="/user/card.php"] {
         font-size: 16px !important;
         & .userimg img.photouserphoto {
             position: absolute !important;
-            left: 14px;
+            left: 12px;
             top: 50%;
             transform: translateY(-50%);
-            width: 34px !important;
-            height: 34px !important;
+            width: 52px !important;
+            height: 52px !important;
             max-width: none !important;
             max-height: none !important;
             margin: 0 !important;
@@ -1572,6 +1572,29 @@ html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright ta
             object-fit: cover;
         }
     }
+}
+
+/* Classification + Tags/Assigné dans une même grille (ce sont 2 tableaux dans Kali) :
+   Type | Symptôme, puis Tags | Sévérité, puis Assigné à sur toute la largeur. */
+html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright:has(> table.tableforfield) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-content: start;
+    & > * { grid-column: 1 / -1; order: 20; }
+    & > form { display: contents !important; }
+    & > form > .div-table-responsive-no-min:not(:has(.longmessagecut)),
+    & > form > .div-table-responsive-no-min > table.tableforfield:not(:has(.longmessagecut)),
+    & > form > .div-table-responsive-no-min > table.tableforfield:not(:has(.longmessagecut)) > tbody,
+    & > table.tableforfield:not(:has(.longmessagecut)),
+    & > table.tableforfield:not(:has(.longmessagecut)) > tbody { display: contents !important; }
+    & > form > .div-table-responsive-no-min > table.tableforfield > tbody > tr { grid-column: auto !important; order: 2; }
+    & > form > .div-table-responsive-no-min > table.tableforfield > tbody > tr.liste_titre { grid-column: 1 / -1 !important; order: 1; margin-top: 16px; }
+    /* Sévérité (4e ligne) à droite de Tags */
+    & > form > .div-table-responsive-no-min > table.tableforfield > tbody > tr:nth-child(4):last-child { grid-column: auto !important; order: 5; }
+    & > table.tableforfield > tbody > tr:first-child { grid-column: auto !important; order: 4; }
+    & > table.tableforfield > tbody > tr:last-child:not(:first-child) { grid-column: 1 / -1 !important; order: 6; }
+    & > .div-table-responsive-no-min:has(.longmessagecut) { order: 10; }
 }
 
 /* ===== Bandeau du ticket : n°, bloc CLIENT, titre, auteur ===== */
