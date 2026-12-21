@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.2
+@version      7.5
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -18,7 +18,6 @@
      4. Listes, GTR, GTI           9. Échanges du ticket (timeline)
      5. Tableau de bord           10. Création ticket mainteneur, divers
    Le code utilise l'imbrication CSS (« & ») : navigateur récent requis.
-   Chrome / Edge 125 ou plus.
    ===================================================================== */
 
 /* ===== 1. Palette ===== */
@@ -41,21 +40,6 @@
     --card: #ffffff;     /* fond des cartes, champs, menus (le mode sombre le change) */
     --fa: "Font Awesome 5 Free";
 }
-
-/* ===== Repères de page (performances) =====
-   Chaque question « qu'y a-t-il sur la page ? » est posée UNE fois, ici, sur <html>.
-   Les règles la relisent avec « @container style(--k-… : 1) ».
-   NE PAS réécrire « body:has(…) .truc » plus bas : Chrome et Edge recalculeraient toute
-   la page à chaque menu ouvert ou infobulle affichée.
-   Les « :root:root » répétés gardent seulement la priorité qu'avaient ces règles. */
-html:has(input[name="optioncss"][value="print"]) { --k-print: 1; }                       /* vue impression */
-html:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item) { --k-fav: 1; }                 /* bloc FAVORIS affiché */
-html:has(.arearef[data-module-part="ticket"]) { --k-ticket: 1; --k-tuiles: 1; }               /* fiche ticket */
-html:has(.arearef[data-module-part="societe"]) { --k-tuiles: 1; }                         /* fiche client */
-html:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) { --k-mainteneur: 1; }   /* étiquette 54 */
-html:has(body.mod-ticket td.ticket_extras_cliNetworksTicketing_gtr_status .badge:not(.badge-secondary)) { --k-gtr: 1; }   /* ticket sous GTR */
-/* Ligne des filtres : une liste déroulante est ouverte (utilisé par la vue impression) */
-tr.liste_titre_filter:has(.select2-container--open, .select2-container-active) { --k-liste-ouverte: 1; }
 
 /* ===== Base ===== */
 html, body, #id-container, #id-right {
@@ -253,43 +237,67 @@ html body #id-top {
 
 /* ===== Favoris : bloc « FAVORIS » en bas de la colonne de gauche =====
    La liste de l'étoile, toujours ouverte, en bas à gauche. Le CSS compte les favoris
-   (--nfav-d + --nfav-u) pour donner au bloc sa hauteur exacte et raccourcir d'autant le menu de
+   (--nfav) pour donner au bloc sa hauteur exacte et raccourcir d'autant le menu de
    gauche (qui défile alors tout seul). Écrans larges seulement. */
-/* Unités (1 à 9) + dizaines (10 à 40) : 13 règles au lieu de 40 */
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:first-of-type:nth-last-of-type(10n + 1)) { --nfav-u: 1; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:first-of-type:nth-last-of-type(10n + 2)) { --nfav-u: 2; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:first-of-type:nth-last-of-type(10n + 3)) { --nfav-u: 3; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:first-of-type:nth-last-of-type(10n + 4)) { --nfav-u: 4; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:first-of-type:nth-last-of-type(10n + 5)) { --nfav-u: 5; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:first-of-type:nth-last-of-type(10n + 6)) { --nfav-u: 6; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:first-of-type:nth-last-of-type(10n + 7)) { --nfav-u: 7; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:first-of-type:nth-last-of-type(10n + 8)) { --nfav-u: 8; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:first-of-type:nth-last-of-type(10n + 9)) { --nfav-u: 9; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(10)) { --nfav-d: 10; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(20)) { --nfav-d: 20; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(30)) { --nfav-d: 30; }
-html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav-d: 40; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(1)) { --nfav: 1; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(2)) { --nfav: 2; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(3)) { --nfav: 3; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(4)) { --nfav: 4; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(5)) { --nfav: 5; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(6)) { --nfav: 6; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(7)) { --nfav: 7; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(8)) { --nfav: 8; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(9)) { --nfav: 9; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(10)) { --nfav: 10; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(11)) { --nfav: 11; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(12)) { --nfav: 12; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(13)) { --nfav: 13; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(14)) { --nfav: 14; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(15)) { --nfav: 15; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(16)) { --nfav: 16; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(17)) { --nfav: 17; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(18)) { --nfav: 18; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(19)) { --nfav: 19; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(20)) { --nfav: 20; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(21)) { --nfav: 21; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(22)) { --nfav: 22; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(23)) { --nfav: 23; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(24)) { --nfav: 24; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(25)) { --nfav: 25; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(26)) { --nfav: 26; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(27)) { --nfav: 27; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(28)) { --nfav: 28; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(29)) { --nfav: 29; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(30)) { --nfav: 30; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(31)) { --nfav: 31; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(32)) { --nfav: 32; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(33)) { --nfav: 33; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(34)) { --nfav: 34; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(35)) { --nfav: 35; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(36)) { --nfav: 36; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(37)) { --nfav: 37; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(38)) { --nfav: 38; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(39)) { --nfav: 39; }
+html:has(#topmenu-bookmark-dropdown a.bookmark-item:nth-of-type(40)) { --nfav: 40; }
 :root {
-    --fav-h: min(calc(63px + (var(--nfav-d, 0) + var(--nfav-u, 0) - var(--nfav-cache, 0)) * 31px), 45vh);
+    --fav-h: min(calc(63px + (var(--nfav, 0) - var(--nfav-cache, 0)) * 31px), 45vh);
 }
 @media (min-width: 1000px) {
     html body .side-nav {
         bottom: calc(var(--fav-h) + 32px) !important;
     }
     /* Trait entre le menu (qui défile) et le bloc FAVORIS (pas dans la vue imprimante) */
-    @container style(--k-fav: 1) and (not style(--k-print: 1)) {
-        html:root:root:root body::after {
-            content: "";
-            position: fixed;
-            left: 24px;
-            width: 214px;
-            bottom: calc(var(--fav-h) + 22px);
-            height: 2px;
-            border-radius: 2px;
-            background: #cdbfe3;
-            z-index: 100;
-            pointer-events: none;
-        }
+    html:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item):not(:has(input[name="optioncss"][value="print"])) body::after {
+        content: "";
+        position: fixed;
+        left: 24px;
+        width: 214px;
+        bottom: calc(var(--fav-h) + 22px);
+        height: 2px;
+        border-radius: 2px;
+        background: #cdbfe3;
+        z-index: 100;
+        pointer-events: none;
     }
     html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu {
         display: block !important;
@@ -860,7 +868,6 @@ html body table.liste tr.oddeven {
 html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) {
     container-type: inline-size;
     position: relative !important;
-    --k-tickets: 1;
 
     /* Statuts présents sur la page (sinon la carte est grisée / cachée) */
     &:has(tr.oddeven .badge-status0) { --s1: 1; }
@@ -894,10 +901,7 @@ html body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"]) {
         pointer-events: none;
         z-index: 20;
     }
-}
 
-@container style(--k-tickets: 1) {
-html:root:root:root body .div-table-responsive {
     /* Place réservée au-dessus du tableau : autant de rangées de cartes que nécessaire */
     & table.liste {
         counter-reset: non-lu lu pris-charge en-cours attente-client attente-tiers reponse-client reponse-tiers escalade retour-escalade resolu cloture annule autre;
@@ -984,7 +988,6 @@ html:root:root:root body .div-table-responsive {
             z-index: 21;
         }
     }
-}
 }
 
 /* =====================================================================
@@ -1163,7 +1166,7 @@ html body div.tabsAction {
 
 /* ===== Éditeur de message ===== */
 .cke, .cke_inner, .cke_contents, .cke_wysiwyg_div, .cke_wysiwyg_frame,
-.cke_editable, body.cke_editable, html:has(> body.cke_editable) {
+.cke_editable, body.cke_editable, html:has(body.cke_editable) {
     background: var(--card) !important;
     color: var(--text) !important;
 }
@@ -1375,152 +1378,146 @@ html body div.tabs {
 
 /* ===== Colonne de droite (ticket, client) : bandeaux arrondis + champs en TUILES ===== */
 /* Espace avant le bandeau « Message initial » */
-@container style(--k-ticket: 1) {
-    html:root:root body div.tabBar .fichehalfright table.tableforfield:not(.bordertopimp):has(> tbody > tr.liste_titre:first-child) {
-        margin-top: 16px !important;
-    }
+html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright table.tableforfield:not(.bordertopimp):has(> tbody > tr.liste_titre:first-child) {
+    margin-top: 16px !important;
 }
 
-@container style(--k-tuiles: 1) {
-    html:root:root body div.tabBar .fichehalfright table.tableforfield {
-        /* Bandeaux : même largeur que les tuiles, coins arrondis, barre violette, crayon à droite */
-        &:has(> tbody > tr.liste_titre:first-child) { border-top: none !important; }
-        & > tbody > tr.liste_titre {
-            & > td {
-                background: var(--lav-2) !important;
-                box-shadow: none !important;
-                border: none !important;
-                padding: 10px 14px !important;
-                height: auto !important;
-                vertical-align: middle !important;
-            }
-            & > td:first-child {
-                box-shadow: inset 4px 0 0 var(--violet) !important;
-                border-radius: 10px 0 0 10px !important;
-            }
-            & > td:last-child { border-radius: 0 10px 10px 0 !important; }
-            & > td:only-child, &:has(> td:not(:first-child):empty) > td:first-child { border-radius: 10px !important; }
-            &:has(> td:not(:first-child):empty) > td:first-child { width: 100% !important; }
-            & > td:not(:first-child):empty { display: none !important; }
-            & > td table { width: 100% !important; }
-        }
-
-        /* Type, Symptôme, Sévérité, Tags, Assigné à… en tuiles sur 2 colonnes
-           (libellé en petites majuscules, valeur en gros). Pas le message initial. */
-        &:not(:has(.longmessagecut)) {
-            display: block !important;
+html body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield {
+    /* Bandeaux : même largeur que les tuiles, coins arrondis, barre violette, crayon à droite */
+    &:has(> tbody > tr.liste_titre:first-child) { border-top: none !important; }
+    & > tbody > tr.liste_titre {
+        & > td {
+            background: var(--lav-2) !important;
+            box-shadow: none !important;
             border: none !important;
-            padding: 0 !important;
+            padding: 10px 14px !important;
+            height: auto !important;
+            vertical-align: middle !important;
+        }
+        & > td:first-child {
+            box-shadow: inset 4px 0 0 var(--violet) !important;
+            border-radius: 10px 0 0 10px !important;
+        }
+        & > td:last-child { border-radius: 0 10px 10px 0 !important; }
+        & > td:only-child, &:has(> td:not(:first-child):empty) > td:first-child { border-radius: 10px !important; }
+        &:has(> td:not(:first-child):empty) > td:first-child { width: 100% !important; }
+        & > td:not(:first-child):empty { display: none !important; }
+        & > td table { width: 100% !important; }
+    }
 
-            & > tbody {
-                display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 10px !important;
-                padding: 0 0 12px !important;
-            }
-            /* Le bandeau prend toute la largeur et sa vraie hauteur */
-            & > tbody > tr.liste_titre {
-                grid-column: 1 / -1 !important;
-                display: flex !important;
-                height: auto !important;
-                min-height: 0 !important;
-                & > td {
-                    display: block !important;
-                    flex: 1 1 auto !important;
-                    height: auto !important;
-                    min-height: 0 !important;
-                }
-                & > td:empty { display: none !important; }
-            }
-            /* Chaque ligne devient une tuile (hauteur du contenu) */
-            & > tbody > tr:not(.liste_titre) {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 4px !important;
-                min-width: 0 !important;
-                height: auto !important;
-                min-height: 0 !important;
-                padding: 10px 12px !important;
-                background: #f7f5fb !important;
-                border: 1px solid #e9e3f3 !important;
-                border-radius: 10px !important;
-                & > td {
-                    display: block !important;
-                    flex: none !important;
-                    width: auto !important;
-                    max-width: none !important;
-                    height: auto !important;
-                    padding: 0 !important;
-                    border: none !important;
-                    background: transparent !important;
-                    overflow: visible !important;
-                    text-overflow: clip !important;
-                }
-                /* Libellé : petites majuscules grises */
-                & > td:first-child, & > td:first-child td {
-                    color: #7b6f8f !important;
-                    font-size: 11px !important;
-                    font-weight: 700 !important;
-                    letter-spacing: 0.06em !important;
-                    text-transform: uppercase !important;
-                }
-                & > td:first-child table { width: 100% !important; }
-                & > td:first-child :is(table, tr, td) { height: auto !important; min-height: 0 !important; }
-                /* Valeur : en gros */
-                & > td:not(:first-child) {
-                    color: #1f2330 !important;
-                    font-size: 14.5px !important;
-                    font-weight: 700 !important;
-                    white-space: normal !important;
-                    overflow-wrap: anywhere !important;
-                }
-            }
-            /* Une tuile seule sur sa ligne prend toute la largeur */
-            & > tbody > tr:nth-child(odd of :not(.liste_titre, [style*="display: none"])):last-child {
-                grid-column: 1 / -1 !important;
-            }
-            /* Fiche client : lignes repliées vraiment cachées */
-            & > tbody > tr[style*="display: none"],
-            & > tbody > tr[style*="display:none"],
-            & > tbody > tr:has(> td:only-child > script):not(:has(> td > :not(script, style))) {
-                display: none !important;
-            }
-            /* Titres de section (« Informations spécifiques… ») sur toute la largeur */
-            & > tbody > tr.trextrafieldseparator {
-                grid-column: 1 / -1 !important;
+    /* Type, Symptôme, Sévérité, Tags, Assigné à… en tuiles sur 2 colonnes
+       (libellé en petites majuscules, valeur en gros). Pas le message initial. */
+    &:not(:has(.longmessagecut)) {
+        display: block !important;
+        border: none !important;
+        padding: 0 !important;
+
+        & > tbody {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+            padding: 0 0 12px !important;
+        }
+        /* Le bandeau prend toute la largeur et sa vraie hauteur */
+        & > tbody > tr.liste_titre {
+            grid-column: 1 / -1 !important;
+            display: flex !important;
+            height: auto !important;
+            min-height: 0 !important;
+            & > td {
                 display: block !important;
-                margin-top: 8px !important;
-                padding: 6px 2px !important;
-                background: transparent !important;
+                flex: 1 1 auto !important;
+                height: auto !important;
+                min-height: 0 !important;
+            }
+            & > td:empty { display: none !important; }
+        }
+        /* Chaque ligne devient une tuile (hauteur du contenu) */
+        & > tbody > tr:not(.liste_titre) {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 4px !important;
+            min-width: 0 !important;
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 10px 12px !important;
+            background: #f7f5fb !important;
+            border: 1px solid #e9e3f3 !important;
+            border-radius: 10px !important;
+            & > td {
+                display: block !important;
+                flex: none !important;
+                width: auto !important;
+                max-width: none !important;
+                height: auto !important;
+                padding: 0 !important;
                 border: none !important;
-                border-bottom: 2px solid var(--violet) !important;
-                border-radius: 0 !important;
-                & > td {
-                    display: block !important;
-                    padding: 0 !important;
-                    background: transparent !important;
-                    box-shadow: none !important;
-                    color: var(--violet) !important;
-                    font-size: 12.5px !important;
-                    font-weight: 800 !important;
-                    letter-spacing: 0.06em !important;
-                    text-transform: uppercase !important;
-                }
+                background: transparent !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+            }
+            /* Libellé : petites majuscules grises */
+            & > td:first-child, & > td:first-child td {
+                color: #7b6f8f !important;
+                font-size: 11px !important;
+                font-weight: 700 !important;
+                letter-spacing: 0.06em !important;
+                text-transform: uppercase !important;
+            }
+            & > td:first-child table { width: 100% !important; }
+            & > td:first-child :is(table, tr, td) { height: auto !important; min-height: 0 !important; }
+            /* Valeur : en gros */
+            & > td:not(:first-child) {
+                color: #1f2330 !important;
+                font-size: 14.5px !important;
+                font-weight: 700 !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere !important;
+            }
+        }
+        /* Une tuile seule sur sa ligne prend toute la largeur */
+        & > tbody > tr:nth-child(odd of :not(.liste_titre, [style*="display: none"])):last-child {
+            grid-column: 1 / -1 !important;
+        }
+        /* Fiche client : lignes repliées vraiment cachées */
+        & > tbody > tr[style*="display: none"],
+        & > tbody > tr[style*="display:none"],
+        & > tbody > tr:has(> td:only-child > script):not(:has(> td > :not(script, style))) {
+            display: none !important;
+        }
+        /* Titres de section (« Informations spécifiques… ») sur toute la largeur */
+        & > tbody > tr.trextrafieldseparator {
+            grid-column: 1 / -1 !important;
+            display: block !important;
+            margin-top: 8px !important;
+            padding: 6px 2px !important;
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 2px solid var(--violet) !important;
+            border-radius: 0 !important;
+            & > td {
+                display: block !important;
+                padding: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                color: var(--violet) !important;
+                font-size: 12.5px !important;
+                font-weight: 800 !important;
+                letter-spacing: 0.06em !important;
+                text-transform: uppercase !important;
             }
         }
     }
 }
 
 /* Boutons de changement de statut toujours tout en bas de la colonne de droite */
-@container style(--k-ticket: 1) {
-    html:root:root body div.tabBar .fichehalfright {
-        &:has(.navBarForStatus) {
-            display: flex !important;
-            flex-direction: column !important;
-            & > form { display: contents !important; }
-        }
-        & .navBarForStatus { order: 99 !important; }
+html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright {
+    &:has(.navBarForStatus) {
+        display: flex !important;
+        flex-direction: column !important;
+        & > form { display: contents !important; }
     }
+    & .navBarForStatus { order: 99 !important; }
 }
 
 /* Sélection en 1 clic (puis Ctrl+C) : n° de ticket, titre, référence client.
@@ -1554,55 +1551,51 @@ html body td.valuefield li.select2-search-choice-dolibarr {
 
 /* Tuile « Assigné à » : grande photo ronde à gauche de la tuile (libellé + nom à droite),
    nom plus grand. Photo 52 px posée par-dessus : la tuile garde sa hauteur. */
-@container style(--k-ticket: 1) {
-    html:root:root body div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr {
-        &:has(> td a[href*="/user/card.php"] img.photouserphoto) {
-            position: relative !important;
-            padding-left: 76px !important;
-        }
-        & > td a[href*="/user/card.php"] {
-            font-size: 16px !important;
-            & .userimg img.photouserphoto {
-                position: absolute !important;
-                left: 12px;
-                top: 50%;
-                transform: translateY(-50%);
-                width: 52px !important;
-                height: 52px !important;
-                max-width: none !important;
-                max-height: none !important;
-                margin: 0 !important;
-                border-radius: 50% !important;
-                object-fit: cover;
-            }
+html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr {
+    &:has(> td a[href*="/user/card.php"] img.photouserphoto) {
+        position: relative !important;
+        padding-left: 76px !important;
+    }
+    & > td a[href*="/user/card.php"] {
+        font-size: 16px !important;
+        & .userimg img.photouserphoto {
+            position: absolute !important;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 52px !important;
+            height: 52px !important;
+            max-width: none !important;
+            max-height: none !important;
+            margin: 0 !important;
+            border-radius: 50% !important;
+            object-fit: cover;
         }
     }
 }
 
 /* Classification + Tags/Assigné dans une même grille (ce sont 2 tableaux dans Kali) :
    Type | Symptôme, puis Tags | Sévérité, puis Assigné à sur toute la largeur. */
-@container style(--k-ticket: 1) {
-    html:root:root body div.tabBar .fichehalfright:has(> table.tableforfield) {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        align-content: start;
-        & > * { grid-column: 1 / -1; order: 20; }
-        & > form { display: contents !important; }
-        & > br, & > form > br { display: none !important; }   /* sinon une ligne vide en haut */
-        & > form > .div-table-responsive-no-min:not(:has(.longmessagecut)),
-        & > form > .div-table-responsive-no-min > table.tableforfield:not(:has(.longmessagecut)),
-        & > form > .div-table-responsive-no-min > table.tableforfield:not(:has(.longmessagecut)) > tbody,
-        & > table.tableforfield:not(:has(.longmessagecut)),
-        & > table.tableforfield:not(:has(.longmessagecut)) > tbody { display: contents !important; }
-        & > form > .div-table-responsive-no-min > table.tableforfield > tbody > tr { grid-column: auto !important; order: 2; }
-        & > form > .div-table-responsive-no-min > table.tableforfield > tbody > tr.liste_titre { grid-column: 1 / -1 !important; order: 1; margin-top: 0 !important; }
-        /* Sévérité (4e ligne) à droite de Tags */
-        & > form > .div-table-responsive-no-min > table.tableforfield > tbody > tr:nth-child(4):last-child { grid-column: auto !important; order: 5; }
-        & > table.tableforfield > tbody > tr:first-child { grid-column: auto !important; order: 4; }
-        & > table.tableforfield > tbody > tr:last-child:not(:first-child) { grid-column: 1 / -1 !important; order: 6; }
-        & > .div-table-responsive-no-min:has(.longmessagecut) { order: 10; }
-    }
+html body:has(.arearef[data-module-part="ticket"]) div.tabBar .fichehalfright:has(> table.tableforfield) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-content: start;
+    & > * { grid-column: 1 / -1; order: 20; }
+    & > form { display: contents !important; }
+    & > br, & > form > br { display: none !important; }   /* sinon une ligne vide en haut */
+    & > form > .div-table-responsive-no-min:not(:has(.longmessagecut)),
+    & > form > .div-table-responsive-no-min > table.tableforfield:not(:has(.longmessagecut)),
+    & > form > .div-table-responsive-no-min > table.tableforfield:not(:has(.longmessagecut)) > tbody,
+    & > table.tableforfield:not(:has(.longmessagecut)),
+    & > table.tableforfield:not(:has(.longmessagecut)) > tbody { display: contents !important; }
+    & > form > .div-table-responsive-no-min > table.tableforfield > tbody > tr { grid-column: auto !important; order: 2; }
+    & > form > .div-table-responsive-no-min > table.tableforfield > tbody > tr.liste_titre { grid-column: 1 / -1 !important; order: 1; margin-top: 0 !important; }
+    /* Sévérité (4e ligne) à droite de Tags */
+    & > form > .div-table-responsive-no-min > table.tableforfield > tbody > tr:nth-child(4):last-child { grid-column: auto !important; order: 5; }
+    & > table.tableforfield > tbody > tr:first-child { grid-column: auto !important; order: 4; }
+    & > table.tableforfield > tbody > tr:last-child:not(:first-child) { grid-column: 1 / -1 !important; order: 6; }
+    & > .div-table-responsive-no-min:has(.longmessagecut) { order: 10; }
 }
 
 /* ===== Bandeau du ticket : n°, bloc CLIENT, titre, auteur ===== */
@@ -1950,53 +1943,51 @@ html body.mod-koesiosite .arearef {
 
 /* ===== Ticket MAINTENEUR =====
    Uniquement si le ticket porte l'étiquette « MAINTENEUR FIBRE » (id 54). */
-@container style(--k-mainteneur: 1) {
-    html:root:root:root body .arearef[data-module-part="ticket"] {
-        --client-label: "MAINTENEUR";
-        --client-fs: 21px;
-        /* Bandeau teinté violet + barre à gauche */
-        background: linear-gradient(100deg, #ece3f8 0%, #f7f3fc 45%, #ffffff 80%) !important;
-        border-color: #cdbbe6 !important;
-        box-shadow: inset 6px 0 0 var(--violet), 0 2px 8px rgba(106, 76, 134, 0.18) !important;
+html body:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] {
+    --client-label: "MAINTENEUR";
+    --client-fs: 21px;
+    /* Bandeau teinté violet + barre à gauche */
+    background: linear-gradient(100deg, #ece3f8 0%, #f7f3fc 45%, #ffffff 80%) !important;
+    border-color: #cdbbe6 !important;
+    box-shadow: inset 6px 0 0 var(--violet), 0 2px 8px rgba(106, 76, 134, 0.18) !important;
 
-        /* Icône : clé violette + « MAINTENANCE » */
-        & .divphotoref .photoref {
-            position: relative !important;
-            background: var(--violet) !important;
-            border-color: var(--violet) !important;
-            & > span.fa-ticket-alt {
-                color: #ffffff !important;
-                transform: translateY(-7px);
-                &::before { content: "\f0ad"; }
-            }
-            &::after {
-                content: "MAINTENANCE";
-                position: absolute;
-                left: 0;
-                right: 0;
-                bottom: 9px;
-                text-align: center;
-                color: #ffffff;
-                font: 800 8.5px/1 var(--font);
-                letter-spacing: 0.06em;
-            }
+    /* Icône : clé violette + « MAINTENANCE » */
+    & .divphotoref .photoref {
+        position: relative !important;
+        background: var(--violet) !important;
+        border-color: var(--violet) !important;
+        & > span.fa-ticket-alt {
+            color: #ffffff !important;
+            transform: translateY(-7px);
+            &::before { content: "\f0ad"; }
         }
-        /* Pastille « TICKET MAINTENEUR » à gauche du statut */
-        & .statusref::before {
-            content: "\f0ad  TICKET MAINTENEUR";
-            display: inline-block;
-            margin-right: 10px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: var(--violet);
+        &::after {
+            content: "MAINTENANCE";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 9px;
+            text-align: center;
             color: #ffffff;
-            font-family: var(--font), var(--fa);
-            font-weight: 900;
-            font-size: 12px;
-            letter-spacing: 0.05em;
-            line-height: 1.2;
-            vertical-align: middle;
+            font: 800 8.5px/1 var(--font);
+            letter-spacing: 0.06em;
         }
+    }
+    /* Pastille « TICKET MAINTENEUR » à gauche du statut */
+    & .statusref::before {
+        content: "\f0ad  TICKET MAINTENEUR";
+        display: inline-block;
+        margin-right: 10px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--violet);
+        color: #ffffff;
+        font-family: var(--font), var(--fa);
+        font-weight: 900;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        line-height: 1.2;
+        vertical-align: middle;
     }
 }
 
@@ -2009,63 +2000,59 @@ html body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmar
 html:has(#topmenu-bookmark-dropdown a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"]):not(:has(body.mod-ticket .arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"]))) {
     --nfav-cache: 1;
 }
-@container style(--k-ticket: 1) and style(--k-mainteneur: 1) {
-    html:root:root:root:root body.mod-ticket #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu {
-        & #dropdown-bookmarks-list {
-            display: flex !important;
-            flex-direction: column !important;
-        }
-        & a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"] {
-            display: block !important;
-            order: -1 !important;
-            margin-bottom: 6px !important;
-            background: var(--violet) !important;
+html body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu {
+    & #dropdown-bookmarks-list {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    & a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"] {
+        display: block !important;
+        order: -1 !important;
+        margin-bottom: 6px !important;
+        background: var(--violet) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        box-shadow: 0 2px 6px rgba(106, 76, 134, 0.35) !important;
+        &::before {
+            content: "\f07c" !important;
+            left: 8px !important;
+            top: 0 !important;
+            width: auto !important;
+            height: auto !important;
+            border-radius: 0 !important;
+            background: none !important;
             color: #ffffff !important;
-            font-weight: 700 !important;
-            box-shadow: 0 2px 6px rgba(106, 76, 134, 0.35) !important;
-            &::before {
-                content: "\f07c" !important;
-                left: 8px !important;
-                top: 0 !important;
-                width: auto !important;
-                height: auto !important;
-                border-radius: 0 !important;
-                background: none !important;
-                color: #ffffff !important;
-                font: 900 12px/30px var(--fa) !important;
-            }
-            &:hover { background: #5a3d78 !important; color: #ffffff !important; }
+            font: 900 12px/30px var(--fa) !important;
         }
+        &:hover { background: #5a3d78 !important; color: #ffffff !important; }
     }
 }
 
 /* ===== Ticket sous GTR : pastille « GTR » en bas à droite du bandeau =====
    Repéré par la pastille « État - GTR » colorée (grise = pas de GTR).
    Vert = OK, orange = attention, rouge = dépassé. */
-@container style(--k-gtr: 1) {
-    html:root:root:root body.mod-ticket .arearef[data-module-part="ticket"] {
-        position: relative !important;
-        &::after {
-            content: "\f017  GTR";
-            position: absolute;
-            right: 22px;
-            bottom: 16px;
-            padding: 7px 16px;
-            border-radius: 999px;
-            background: var(--gtr-c, #2e9e4f);
-            box-shadow: 0 2px 6px color-mix(in srgb, var(--gtr-c, #2e9e4f) 35%, transparent);
-            color: #ffffff;
-            font-family: var(--font), var(--fa);
-            font-weight: 900;
-            font-size: 15px;
-            letter-spacing: 0.06em;
-            line-height: 1.2;
-            pointer-events: none;
-        }
+html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:not(.badge-secondary)) .arearef[data-module-part="ticket"] {
+    position: relative !important;
+    &::after {
+        content: "\f017  GTR";
+        position: absolute;
+        right: 22px;
+        bottom: 16px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: var(--gtr-c, #2e9e4f);
+        box-shadow: 0 2px 6px color-mix(in srgb, var(--gtr-c, #2e9e4f) 35%, transparent);
+        color: #ffffff;
+        font-family: var(--font), var(--fa);
+        font-weight: 900;
+        font-size: 15px;
+        letter-spacing: 0.06em;
+        line-height: 1.2;
+        pointer-events: none;
     }
 }
-html:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:is(.badge-yellow, .badge-orange, .badge-warning)) { --gtr-c: #e08a00; }
-html:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:is(.badge-red, .badge-danger)) { --gtr-c: #d32f2f; }
+html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:is(.badge-yellow, .badge-orange, .badge-warning)) .arearef[data-module-part="ticket"] { --gtr-c: #e08a00; }
+html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:is(.badge-red, .badge-danger)) .arearef[data-module-part="ticket"] { --gtr-c: #d32f2f; }
 
 /* =====================================================================
    9. ÉCHANGES DU TICKET (timeline)
@@ -2501,89 +2488,85 @@ html body ul.timeline .timeline-header .messaging-author {
    (Champs texte : verts dès qu'on a tapé dedans. Le Message reste violet :
    le CSS ne voit pas ce qu'on écrit dans l'éditeur.)
    ===================================================================== */
-/* Repère posé sur le formulaire (« :not(#_) » garde seulement la priorité d'origine) */
-form:has(#selecttype_code option[value="MAI"]:checked) { --k-creation-maint: 1; }
-@container style(--k-creation-maint: 1) {
-    html:root:root body form:not(#_) {
-        /* À remplir : violet */
-        & tr:where(:has(#selectcategory_code), :has(#selectseverity_code), :has(#subject), :has(#message),
-                   :has(#search_socid), :has(#contactid), :has(#notify_tiers_at_create), :has(#fk_user_assign),
-                   .field_options_queue, .field_options_ref_customer, .field_options_reseller, .field_options_site,
-                   :has(> td > .multiselectarraycategories #categories)) {
-            & > td:first-child {
-                background: var(--lav-2) !important;
-                box-shadow: inset 4px 0 0 var(--violet) !important;
-                color: #4a2f63 !important;
-                font-weight: 700 !important;
-            }
-            & > td:last-child { background: #faf8fd !important; }
+html body form:has(#selecttype_code option[value="MAI"]:checked) {
+    /* À remplir : violet */
+    & tr:where(:has(#selectcategory_code), :has(#selectseverity_code), :has(#subject), :has(#message),
+               :has(#search_socid), :has(#contactid), :has(#notify_tiers_at_create), :has(#fk_user_assign),
+               .field_options_queue, .field_options_ref_customer, .field_options_reseller, .field_options_site,
+               :has(> td > .multiselectarraycategories #categories)) {
+        & > td:first-child {
+            background: var(--lav-2) !important;
+            box-shadow: inset 4px 0 0 var(--violet) !important;
+            color: #4a2f63 !important;
+            font-weight: 700 !important;
         }
-        /* Laisser vide : grisé */
-        & tr:where(:has(#addedfile), .field_options_link_external_order, .field_options_source, .field_options_perimeters,
-                   .field_options_cliNetworksTicketing_responsibility, .field_options_cliNetworksTicketing_cause,
-                   .field_options_customer_priority) {
-            opacity: 0.45 !important;
-        }
-        /* Bon : vert */
-        & tr:is(:has(#selecttype_code),
-                :has(#selectcategory_code option:is([value="M-PU"], [value="M-PC"], [value="M-PS"]):checked),
-                :has(#selectseverity_code option[value="P1"]:checked),
-                :has(#contactid option:checked:not([value="-1"])),
-                :has(#notify_tiers_at_create:checked),
-                :has(#fk_user_assign option:checked:not([value="-1"])),
-                .field_options_queue:has(#options_queue option[value="15"]:checked),
-                :has(#subject:user-valid),
-                :has(#search_socid:user-valid),
-                .field_options_ref_customer:has(#options_ref_customer:user-valid),
-                .field_options_reseller:has(#search_options_reseller:user-valid),
-                .field_options_site:has(#search_options_site:user-valid),
-                :has(#categories option[value="54"]:checked)),
-        &:has(#contactid option:not([value="-1"])) tr:has(#search_socid) {   /* contacts chargés = tiers choisi */
-            & > td:first-child {
-                background: #e6f4ea !important;
-                box-shadow: inset 4px 0 0 #22a06b !important;
-                color: #1e7a4f !important;
-                font-weight: 700 !important;
-            }
-            & > td:last-child { background: #f4fbf6 !important; }
-            & > td:last-child::after { color: #1e7a4f; }
-        }
-
-        /* Les consignes sous chaque champ */
-        & :where(tr) > td:last-child::after {
-            display: block;
-            margin-top: 4px;
-            font-size: 12px;
-            font-weight: 600;
-            font-style: italic;
-            line-height: 1.35;
-            color: var(--violet);
-        }
-        & tr:is(:has(> td > input[name="ref"]), :has(#addedfile), .field_options_link_external_order, .field_options_source,
-                .field_options_perimeters, .field_options_cliNetworksTicketing_responsibility,
-                .field_options_cliNetworksTicketing_cause, .field_options_customer_priority) > td:last-child::after {
-            color: #6b7280;
-        }
-        & tr:has(> td > input[name="ref"]) > td:last-child::after { content: "Ne pas toucher"; }
-        & tr:has(#selecttype_code) > td:last-child::after { content: "✓ Mode mainteneur : remplis les champs en violet, ils passent au vert une fois bons"; }
-        & tr:has(#selectcategory_code) > td:last-child::after { content: "→ Panne unitaire = 1 seul site tombé · Panne collective = plusieurs sites · Panne site = équipement Backbone (NRO)"; }
-        & tr:has(#selectseverity_code) > td:last-child::after { content: "→ Critique"; }
-        & tr:has(#subject) > td:last-child::after { content: "→ Type de panne (coupure, dégradation…) + nom du client + prestation KFibre + n° du ticket SAV Kali"; }
-        & tr:has(#message) > td:last-child::after { content: "→ Infos SMITH (si possible, et si DC) + infos client : nom, adresse, contact, horaires"; }
-        & tr:has(#addedfile) > td:last-child::after { content: "Pas de fichier"; }
-        & tr:has(#search_socid) > td:last-child::after { content: "→ Mainteneur selon la zone (agents SMITH) : Axione = AXIONE AUTOLIQUIDATION TVA · Ensio = ENSIO SAS (ENSIO) · Autres = Koesio Networks"; }
-        & tr:has(#contactid) > td:last-child::after { content: "→ Maintenance Fibre"; }
-        & tr:has(#notify_tiers_at_create) > td:last-child::after { content: "→ Cocher la case"; }
-        & tr:has(#fk_user_assign) > td:last-child::after { content: "→ Utilisateur Kali"; }
-        & tr.field_options_queue > td:last-child::after { content: "→ Maintenance Fibre"; }
-        & tr.field_options_ref_customer > td:last-child::after { content: "→ Nom + numéro client (mêmes infos que le ticket SAV Kali)"; }
-        & tr.field_options_reseller > td:last-child::after { content: "→ Le revendeur ou Koesio Networks"; }
-        & tr.field_options_site > td:last-child::after { content: "→ Site client"; }
-        & tr:has(> td > .multiselectarraycategories #categories) > td:last-child::after { content: "→ Étiquette MAINTENEUR FIBRE"; }
-        & tr:is(.field_options_link_external_order, .field_options_source, .field_options_perimeters,
-                .field_options_cliNetworksTicketing_responsibility, .field_options_cliNetworksTicketing_cause,
-                .field_options_customer_priority) > td:last-child::after { content: "Laisser vide"; }
+        & > td:last-child { background: #faf8fd !important; }
     }
+    /* Laisser vide : grisé */
+    & tr:where(:has(#addedfile), .field_options_link_external_order, .field_options_source, .field_options_perimeters,
+               .field_options_cliNetworksTicketing_responsibility, .field_options_cliNetworksTicketing_cause,
+               .field_options_customer_priority) {
+        opacity: 0.45 !important;
+    }
+    /* Bon : vert */
+    & tr:is(:has(#selecttype_code),
+            :has(#selectcategory_code option:is([value="M-PU"], [value="M-PC"], [value="M-PS"]):checked),
+            :has(#selectseverity_code option[value="P1"]:checked),
+            :has(#contactid option:checked:not([value="-1"])),
+            :has(#notify_tiers_at_create:checked),
+            :has(#fk_user_assign option:checked:not([value="-1"])),
+            .field_options_queue:has(#options_queue option[value="15"]:checked),
+            :has(#subject:user-valid),
+            :has(#search_socid:user-valid),
+            .field_options_ref_customer:has(#options_ref_customer:user-valid),
+            .field_options_reseller:has(#search_options_reseller:user-valid),
+            .field_options_site:has(#search_options_site:user-valid),
+            :has(#categories option[value="54"]:checked)),
+    &:has(#contactid option:not([value="-1"])) tr:has(#search_socid) {   /* contacts chargés = tiers choisi */
+        & > td:first-child {
+            background: #e6f4ea !important;
+            box-shadow: inset 4px 0 0 #22a06b !important;
+            color: #1e7a4f !important;
+            font-weight: 700 !important;
+        }
+        & > td:last-child { background: #f4fbf6 !important; }
+        & > td:last-child::after { color: #1e7a4f; }
+    }
+
+    /* Les consignes sous chaque champ */
+    & :where(tr) > td:last-child::after {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        font-style: italic;
+        line-height: 1.35;
+        color: var(--violet);
+    }
+    & tr:is(:has(> td > input[name="ref"]), :has(#addedfile), .field_options_link_external_order, .field_options_source,
+            .field_options_perimeters, .field_options_cliNetworksTicketing_responsibility,
+            .field_options_cliNetworksTicketing_cause, .field_options_customer_priority) > td:last-child::after {
+        color: #6b7280;
+    }
+    & tr:has(> td > input[name="ref"]) > td:last-child::after { content: "Ne pas toucher"; }
+    & tr:has(#selecttype_code) > td:last-child::after { content: "✓ Mode mainteneur : remplis les champs en violet, ils passent au vert une fois bons"; }
+    & tr:has(#selectcategory_code) > td:last-child::after { content: "→ Panne unitaire = 1 seul site tombé · Panne collective = plusieurs sites · Panne site = équipement Backbone (NRO)"; }
+    & tr:has(#selectseverity_code) > td:last-child::after { content: "→ Critique"; }
+    & tr:has(#subject) > td:last-child::after { content: "→ Type de panne (coupure, dégradation…) + nom du client + prestation KFibre + n° du ticket SAV Kali"; }
+    & tr:has(#message) > td:last-child::after { content: "→ Infos SMITH (si possible, et si DC) + infos client : nom, adresse, contact, horaires"; }
+    & tr:has(#addedfile) > td:last-child::after { content: "Pas de fichier"; }
+    & tr:has(#search_socid) > td:last-child::after { content: "→ Mainteneur selon la zone (agents SMITH) : Axione = AXIONE AUTOLIQUIDATION TVA · Ensio = ENSIO SAS (ENSIO) · Autres = Koesio Networks"; }
+    & tr:has(#contactid) > td:last-child::after { content: "→ Maintenance Fibre"; }
+    & tr:has(#notify_tiers_at_create) > td:last-child::after { content: "→ Cocher la case"; }
+    & tr:has(#fk_user_assign) > td:last-child::after { content: "→ Utilisateur Kali"; }
+    & tr.field_options_queue > td:last-child::after { content: "→ Maintenance Fibre"; }
+    & tr.field_options_ref_customer > td:last-child::after { content: "→ Nom + numéro client (mêmes infos que le ticket SAV Kali)"; }
+    & tr.field_options_reseller > td:last-child::after { content: "→ Le revendeur ou Koesio Networks"; }
+    & tr.field_options_site > td:last-child::after { content: "→ Site client"; }
+    & tr:has(> td > .multiselectarraycategories #categories) > td:last-child::after { content: "→ Étiquette MAINTENEUR FIBRE"; }
+    & tr:is(.field_options_link_external_order, .field_options_source, .field_options_perimeters,
+            .field_options_cliNetworksTicketing_responsibility, .field_options_cliNetworksTicketing_cause,
+            .field_options_customer_priority) > td:last-child::after { content: "Laisser vide"; }
 }
 
 /* ===== Fenêtres de confirmation (Résoudre, Clôturer, Supprimer…) =====
@@ -2654,75 +2637,71 @@ html body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close {
    Ligne des filtres repliée en une fine bande rouge « Filtres ». Elle s'ouvre si la
    souris RESTE 0,6 s dessus, et reste ouverte tant qu'on tape dans un champ ou
    qu'une liste déroulante est ouverte. */
-@container style(--k-print: 1) {
-    html:root:root:root body {
-        & table.liste tr.liste_titre_filter {
-            & > td:first-child { position: relative; }
-            &:not(:focus-within) {
-                @container not style(--k-liste-ouverte: 1) {
-                    & > td {
-                        position: relative;
-                        height: 18px;
-                        padding-top: 0 !important;
-                        padding-bottom: 0 !important;
-                        line-height: 18px !important;
-                        transition: none;
-                    }
-                    &:hover > td {
-                        height: auto;
-                        padding-top: 6px !important;
-                        padding-bottom: 6px !important;
-                        line-height: normal !important;
-                        transition: height 0s 0.6s allow-discrete, padding 0s 0.6s, line-height 0s 0.6s allow-discrete, position 0s 0.6s allow-discrete;
-                    }
-                    /* Champs repliés dans un coin de 0 px (pas de barre de défilement horizontale) */
-                    & > td > :not(.select2-hidden-accessible) {
-                        position: absolute !important;
-                        visibility: hidden !important;
-                        left: 0 !important;
-                        top: 0 !important;
-                        max-width: 0 !important;
-                        max-height: 0 !important;
-                        overflow: hidden !important;
-                        transition: none;
-                    }
-                    &:hover > td > :not(.select2-hidden-accessible) {
-                        position: static !important;
-                        visibility: visible !important;
-                        left: auto !important;
-                        top: auto !important;
-                        max-width: none !important;
-                        max-height: none !important;
-                        overflow: visible !important;
-                        transition: position 0s 0.6s allow-discrete, visibility 0s 0.6s, left 0s 0.6s, top 0s 0.6s, max-width 0s 0.6s, max-height 0s 0.6s, overflow 0s 0.6s allow-discrete;
-                    }
-                    & > td:first-child::before {
-                        content: "\f002  Filtres  \f107";
-                        position: absolute;
-                        left: 8px;
-                        top: 0;
-                        line-height: 18px;
-                        color: rgba(255, 255, 255, 0.9);
-                        font-family: var(--font), var(--fa);
-                        font-weight: 900;
-                        font-size: 11px;
-                        letter-spacing: 0.05em;
-                        white-space: nowrap;
-                    }
-                    &:hover > td:first-child::before {
-                        visibility: hidden;
-                        transition: visibility 0s 0.6s;
-                    }
-                }
+html body:has(input[name="optioncss"][value="print"]) {
+    & table.liste tr.liste_titre_filter {
+        & > td:first-child { position: relative; }
+        &:not(:is(:focus-within, :has(.select2-container--open, .select2-container-active))) {
+            & > td {
+                position: relative;
+                height: 18px;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                line-height: 18px !important;
+                transition: none;
+            }
+            &:hover > td {
+                height: auto;
+                padding-top: 6px !important;
+                padding-bottom: 6px !important;
+                line-height: normal !important;
+                transition: height 0s 0.6s allow-discrete, padding 0s 0.6s, line-height 0s 0.6s allow-discrete, position 0s 0.6s allow-discrete;
+            }
+            /* Champs repliés dans un coin de 0 px (pas de barre de défilement horizontale) */
+            & > td > :not(.select2-hidden-accessible) {
+                position: absolute !important;
+                visibility: hidden !important;
+                left: 0 !important;
+                top: 0 !important;
+                max-width: 0 !important;
+                max-height: 0 !important;
+                overflow: hidden !important;
+                transition: none;
+            }
+            &:hover > td > :not(.select2-hidden-accessible) {
+                position: static !important;
+                visibility: visible !important;
+                left: auto !important;
+                top: auto !important;
+                max-width: none !important;
+                max-height: none !important;
+                overflow: visible !important;
+                transition: position 0s 0.6s allow-discrete, visibility 0s 0.6s, left 0s 0.6s, top 0s 0.6s, max-width 0s 0.6s, max-height 0s 0.6s, overflow 0s 0.6s allow-discrete;
+            }
+            & > td:first-child::before {
+                content: "\f002  Filtres  \f107";
+                position: absolute;
+                left: 8px;
+                top: 0;
+                line-height: 18px;
+                color: rgba(255, 255, 255, 0.9);
+                font-family: var(--font), var(--fa);
+                font-weight: 900;
+                font-size: 11px;
+                letter-spacing: 0.05em;
+                white-space: nowrap;
+            }
+            &:hover > td:first-child::before {
+                visibility: hidden;
+                transition: visibility 0s 0.6s;
             }
         }
-        /* Barre « TICKETS (n) … 200 / vues / + » masquée */
-        &.page-list table.table-fiche-title { display: none !important; }
-        /* Titres de colonnes plus compacts */
-        & table.liste tr.liste_titre:not(.liste_titre_filter) > :is(th, td) {
-            padding-top: 4px !important;
-            padding-bottom: 4px !important;
-        }
+    }
+    /* Barre « TICKETS (n) … 200 / vues / + » masquée */
+    &.page-list table.table-fiche-title { display: none !important; }
+    /* Titres de colonnes plus compacts */
+    & table.liste tr.liste_titre:not(.liste_titre_filter) > :is(th, td) {
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
     }
 }
 /* =====================================================================
@@ -2734,14 +2713,14 @@ html body .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close {
 /* ===== Neige qui tombe (2 couches, vitesses différentes), DERRIÈRE le tableau et les cartes =====
    Pour qu'elle se voie entre les blocs, les grands fonds de page deviennent transparents
    (même couleur : c'est le fond de la page qui se voit). */
-html:root:root:root body:not(.cke_editable),
-html:root:root:root body:not(.cke_editable) #id-container,
-html:root:root:root body:not(.cke_editable) #id-right,
-html:root:root:root body:not(.cke_editable) #id-left,
-html:root:root:root body:not(.cke_editable) .side-nav,
-html:root:root:root body:not(.cke_editable) #id-left .vmenu,
-html:root:root:root body:not(.cke_editable) #id-left .menu_top,
-html:root:root:root body:not(.cke_editable) #id-left > div {
+html:root:root:root:not(:has(> body.cke_editable)) body,
+html:root:root:root:not(:has(> body.cke_editable)) body #id-container,
+html:root:root:root:not(:has(> body.cke_editable)) body #id-right,
+html:root:root:root:not(:has(> body.cke_editable)) body #id-left,
+html:root:root:root:not(:has(> body.cke_editable)) body .side-nav,
+html:root:root:root:not(:has(> body.cke_editable)) body #id-left .vmenu,
+html:root:root:root:not(:has(> body.cke_editable)) body #id-left .menu_top,
+html:root:root:root:not(:has(> body.cke_editable)) body #id-left > div {
     background: transparent !important;
 }
 html:not(:has(> body.cke_editable))::before, html:not(:has(> body.cke_editable))::after {
@@ -2808,7 +2787,7 @@ html body #id-top .tmenudiv::before {
         radial-gradient(circle at 170px 36px, rgba(255, 255, 255, 0.95) 0 2.4px, transparent 3.3px);
     background-size: 160px 50px, 160px 50px, 160px 50px, 160px 50px, 160px 50px, 160px 50px, 220px 50px, 220px 50px, 220px 50px;
     background-repeat: repeat;
-    animation: kali-noel-neige-barre 5s steps(100) infinite;   /* 20 images/s : 1 px par pas, plus léger */
+    animation: kali-noel-neige-barre 5s steps(50) infinite;   /* 10 images/s : fluide et léger */
 }
 @keyframes kali-noel-neige-barre {
     from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 40px 0, 40px 0, 40px 0; }
@@ -2833,12 +2812,7 @@ html body #id-top li.tmenucompanylogo {
     }
 }
 
-/* Dessin de la guirlande, partagé par la barre du haut et les bandeaux rouges (scintillement en 16 paliers : plus léger) */
-:root {
-    --guirlande: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' width='120' height='26'><defs><filter id='g' x='-80%25' y='-80%25' width='260%25' height='260%25'><feGaussianBlur stdDeviation='2.2'/></filter></defs><style>.tw%7Banimation:tw 1.6s steps(16) infinite alternate%7D%40keyframes tw%7Bfrom%7Bopacity:1%7Dto%7Bopacity:.5%7D%7D</style><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%232d6a3e' stroke-width='1.6' fill='none'/><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%234c9a5c' stroke-width='.6' fill='none' stroke-dasharray='2 3'/><g style='animation-delay:-0.00s' class='tw'><circle cx='15' cy='16.4' r='6.5' fill='%23ffe066' filter='url(%23g)'/><rect x='13.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='15' cy='16.4' rx='2.8' ry='3.6' fill='%23ffe066'/><ellipse cx='15' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g style='animation-delay:-0.45s' class='tw'><circle cx='45' cy='16.4' r='6.5' fill='%23ffffff' filter='url(%23g)'/><rect x='43.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='45' cy='16.4' rx='2.8' ry='3.6' fill='%23ffffff'/><ellipse cx='45' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g style='animation-delay:-0.90s' class='tw'><circle cx='75' cy='16.4' r='6.5' fill='%235ee08a' filter='url(%23g)'/><rect x='73.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='75' cy='16.4' rx='2.8' ry='3.6' fill='%235ee08a'/><ellipse cx='75' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g style='animation-delay:-1.35s' class='tw'><circle cx='105' cy='16.4' r='6.5' fill='%236cc7ff' filter='url(%23g)'/><rect x='103.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='105' cy='16.4' rx='2.8' ry='3.6' fill='%236cc7ff'/><ellipse cx='105' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g></svg>");
-}
-
-/* ===== Guirlande lumineuse sous la barre du haut : drapée, ampoules qui scintillent ===== */
+/* ===== Guirlande lumineuse sous la barre du haut : drapée, ampoules lumineuses (fixes : plus léger) ===== */
 html body #id-top::after {
     content: "";
     position: absolute;
@@ -2847,7 +2821,7 @@ html body #id-top::after {
     bottom: -23px;
     height: 26px;
     pointer-events: none;
-    background: var(--guirlande) 0 0 / 120px 26px repeat-x;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' width='120' height='26'><defs><filter id='g' x='-80%25' y='-80%25' width='260%25' height='260%25'><feGaussianBlur stdDeviation='2.2'/></filter></defs><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%232d6a3e' stroke-width='1.6' fill='none'/><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%234c9a5c' stroke-width='.6' fill='none' stroke-dasharray='2 3'/><g><circle cx='15' cy='16.4' r='6.5' fill='%23ffe066' filter='url(%23g)'/><rect x='13.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='15' cy='16.4' rx='2.8' ry='3.6' fill='%23ffe066'/><ellipse cx='15' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g><circle cx='45' cy='16.4' r='6.5' fill='%23ffffff' filter='url(%23g)'/><rect x='43.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='45' cy='16.4' rx='2.8' ry='3.6' fill='%23ffffff'/><ellipse cx='45' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g><circle cx='75' cy='16.4' r='6.5' fill='%235ee08a' filter='url(%23g)'/><rect x='73.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='75' cy='16.4' rx='2.8' ry='3.6' fill='%235ee08a'/><ellipse cx='75' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g><circle cx='105' cy='16.4' r='6.5' fill='%236cc7ff' filter='url(%23g)'/><rect x='103.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='105' cy='16.4' rx='2.8' ry='3.6' fill='%236cc7ff'/><ellipse cx='105' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g></svg>") 0 0 / 120px 26px repeat-x;
 }
 
 /* ===== Traîneau du Père Noël : traverse la barre du haut toutes les 18 s =====
@@ -2877,19 +2851,17 @@ html body #id-top::before {
 /* ===== Père Noël qui passe la tête au-dessus du bloc FAVORIS (toutes les 12 s) =====
    Caché derrière le bloc (il est dessiné dessous), seule la tête dépasse. */
 @media (min-width: 1000px) {
-    @container style(--k-fav: 1) and (not style(--k-print: 1)) {
-        html:root:root:root body::before {
-            content: "🎅";
-            position: fixed;
-            left: 150px;
-            bottom: calc(var(--fav-h) + 14px - 16px);
-            font-size: 50px;
-            line-height: 1;
-            pointer-events: none;
-            z-index: 1000;   /* au-dessus des colonnes, sous le bloc FAVORIS (calque de la barre du haut) */
-            transform: translateY(56px);
-            animation: kali-noel-coucou 12s ease-in-out infinite;
-        }
+    html body::before {
+        content: "🎅";
+        position: fixed;
+        left: 150px;
+        bottom: calc(var(--fav-h) + 14px - 16px);
+        font-size: 50px;
+        line-height: 1;
+        pointer-events: none;
+        z-index: 1000;   /* au-dessus des colonnes, sous le bloc FAVORIS (calque de la barre du haut) */
+        transform: translateY(56px);
+        animation: kali-noel-coucou 12s ease-in-out infinite;
     }
 }
 @keyframes kali-noel-coucou {
@@ -2915,10 +2887,8 @@ html body .arearef[data-module-part="ticket"] {
     }
 }
 /* Ticket GTR : la pastille GTR est déjà en bas à droite, le sapin se décale */
-@container style(--k-gtr: 1) {
-    html:root:root:root body.mod-ticket .arearef[data-module-part="ticket"]::before {
-        right: 140px;
-    }
+html body.mod-ticket:has(td.ticket_extras_cliNetworksTicketing_gtr_status .badge:not(.badge-secondary)) .arearef[data-module-part="ticket"]::before {
+    right: 140px;
 }
 @keyframes kali-noel-sapin {
     from { transform: rotate(-2deg); }
@@ -2926,29 +2896,17 @@ html body .arearef[data-module-part="ticket"] {
 }
 
 /* ===== Guirlandes sur les bandeaux rouges (filtres des listes, recherche des événements) =====
-   Guirlande drapée (fil vert en vagues + ampoules qui scintillent chacune à son rythme).
-   Une seule par tableau : sur la ligne des filtres, sinon sur la 1re ligne rouge.
+   Guirlande drapée (fil vert en vagues + ampoules lumineuses, fixes pour ne pas ralentir Kali).
+   Une seule par tableau : sur la 1re ligne rouge (les filtres dans les listes).
    Dessinée sur toute la ligne (cases transparentes) pour qu'elle soit continue. */
-table { --k-filtres: 0; }
-table:has(tr.liste_titre_filter) { --k-filtres: 1; }
-@container not style(--k-print: 1) {
-    html:root:root:root:root:root body tr.liste_titre_filter:not(div.tabBar *) {
-        background: var(--guirlande) 0 0 / 120px 26px repeat-x, var(--head) !important;
-        & > :is(td, th) {
-            background: transparent !important;
-            padding-top: 22px !important;
-        }
-    }
-    @container style(--k-filtres: 0) {
-        html:root:root:root:root:root body tr.liste_titre:first-child:not(div.tabBar *) {
-            background: var(--guirlande) 0 0 / 120px 26px repeat-x, var(--head) !important;
-            & > :is(td, th) {
-                background: transparent !important;
-                padding-top: 22px !important;
-            }
-        }
+html:root body table tr:is(.liste_titre, .liste_titre_filter):first-child:not(div.tabBar *) {
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' width='120' height='26'><defs><filter id='g' x='-80%25' y='-80%25' width='260%25' height='260%25'><feGaussianBlur stdDeviation='2.2'/></filter></defs><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%232d6a3e' stroke-width='1.6' fill='none'/><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%234c9a5c' stroke-width='.6' fill='none' stroke-dasharray='2 3'/><g><circle cx='15' cy='16.4' r='6.5' fill='%23ffe066' filter='url(%23g)'/><rect x='13.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='15' cy='16.4' rx='2.8' ry='3.6' fill='%23ffe066'/><ellipse cx='15' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g><circle cx='45' cy='16.4' r='6.5' fill='%23ffffff' filter='url(%23g)'/><rect x='43.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='45' cy='16.4' rx='2.8' ry='3.6' fill='%23ffffff'/><ellipse cx='45' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g><circle cx='75' cy='16.4' r='6.5' fill='%235ee08a' filter='url(%23g)'/><rect x='73.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='75' cy='16.4' rx='2.8' ry='3.6' fill='%235ee08a'/><ellipse cx='75' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g><circle cx='105' cy='16.4' r='6.5' fill='%236cc7ff' filter='url(%23g)'/><rect x='103.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='105' cy='16.4' rx='2.8' ry='3.6' fill='%236cc7ff'/><ellipse cx='105' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g></svg>") 0 0 / 120px 26px repeat-x, var(--head) !important;
+    & > :is(td, th) {
+        background: transparent !important;
+        padding-top: 22px !important;
     }
 }
+
 /* ===== Petits décors ===== */
 @media (min-width: 1000px) {
     html:root body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu .bookmark-header::before {
