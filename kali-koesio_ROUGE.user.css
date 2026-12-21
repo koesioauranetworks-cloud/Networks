@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      6.8
+@version      7.1
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2713,17 +2713,17 @@ html body:has(input[name="optioncss"][value="print"]) {
 /* ===== Neige qui tombe (2 couches, vitesses différentes), DERRIÈRE le tableau et les cartes =====
    Pour qu'elle se voie entre les blocs, les grands fonds de page deviennent transparents
    (même couleur : c'est le fond de la page qui se voit). */
-html:root:root:root body,
-html:root:root:root body #id-container,
-html:root:root:root body #id-right,
-html:root:root:root body #id-left,
-html:root:root:root body .side-nav,
-html:root:root:root body #id-left .vmenu,
-html:root:root:root body #id-left .menu_top,
-html:root:root:root body #id-left > div {
+html:root:root:root:not(:has(body.cke_editable)) body,
+html:root:root:root:not(:has(body.cke_editable)) body #id-container,
+html:root:root:root:not(:has(body.cke_editable)) body #id-right,
+html:root:root:root:not(:has(body.cke_editable)) body #id-left,
+html:root:root:root:not(:has(body.cke_editable)) body .side-nav,
+html:root:root:root:not(:has(body.cke_editable)) body #id-left .vmenu,
+html:root:root:root:not(:has(body.cke_editable)) body #id-left .menu_top,
+html:root:root:root:not(:has(body.cke_editable)) body #id-left > div {
     background: transparent !important;
 }
-html::before, html::after {
+html:not(:has(body.cke_editable))::before, html:not(:has(body.cke_editable))::after {
     content: "";
     position: fixed;
     left: 0;
@@ -2736,7 +2736,7 @@ html::before, html::after {
     background-size: 300px 300px;
     will-change: transform;
 }
-html::before {
+html:not(:has(body.cke_editable))::before {
     background-image:
         radial-gradient(circle at 20px 30px, #ffffff 0 2px, rgba(150, 168, 210, 0.9) 2.6px, transparent 3.4px),
         radial-gradient(circle at 80px 120px, #ffffff 0 1.5px, rgba(150, 168, 210, 0.9) 2.1px, transparent 2.9px),
@@ -2751,7 +2751,7 @@ html::before {
     animation: kali-noel-neige 14s linear infinite;
     opacity: 0.9;
 }
-html::after {
+html:not(:has(body.cke_editable))::after {
     background-image:
         radial-gradient(circle at 30px 50px, #ffffff 0 3px, rgba(150, 168, 210, 0.9) 3.6px, transparent 4.4px),
         radial-gradient(circle at 130px 10px, #ffffff 0 2.5px, rgba(150, 168, 210, 0.9) 3.1px, transparent 3.9px),
@@ -2812,27 +2812,16 @@ html body #id-top li.tmenucompanylogo {
     }
 }
 
-/* ===== Guirlande lumineuse sous la barre du haut (clignote doucement) ===== */
+/* ===== Guirlande lumineuse sous la barre du haut : drapée, ampoules qui scintillent ===== */
 html body #id-top::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -7px;
-    height: 12px;
+    bottom: -23px;
+    height: 26px;
     pointer-events: none;
-    background:
-        radial-gradient(circle at 15px 7px, #ffd23f 0 3.5px, transparent 4.5px),
-        radial-gradient(circle at 45px 7px, #ff4d4d 0 3.5px, transparent 4.5px),
-        radial-gradient(circle at 75px 7px, #4dd37a 0 3.5px, transparent 4.5px),
-        radial-gradient(circle at 105px 7px, #4db8ff 0 3.5px, transparent 4.5px),
-        linear-gradient(transparent 2px, rgba(60, 40, 90, 0.5) 2px 3px, transparent 3px);
-    background-size: 120px 12px;
-    animation: kali-noel-guirlande 1.6s steps(2) infinite;
-}
-@keyframes kali-noel-guirlande {
-    0%   { filter: brightness(1.15) saturate(1.2); }
-    100% { filter: brightness(0.75) saturate(0.8); }
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' width='120' height='26'><defs><filter id='g' x='-80%25' y='-80%25' width='260%25' height='260%25'><feGaussianBlur stdDeviation='2.2'/></filter></defs><style>.tw%7Banimation:tw 1.6s ease-in-out infinite alternate%7D%40keyframes tw%7Bfrom%7Bopacity:1%7Dto%7Bopacity:.5%7D%7D</style><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%232d6a3e' stroke-width='1.6' fill='none'/><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%234c9a5c' stroke-width='.6' fill='none' stroke-dasharray='2 3'/><g style='animation-delay:-0.00s' class='tw'><circle cx='15' cy='16.4' r='6.5' fill='%23ffe066' filter='url(%23g)'/><rect x='13.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='15' cy='16.4' rx='2.8' ry='3.6' fill='%23ffe066'/><ellipse cx='15' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g style='animation-delay:-0.45s' class='tw'><circle cx='45' cy='16.4' r='6.5' fill='%23ffffff' filter='url(%23g)'/><rect x='43.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='45' cy='16.4' rx='2.8' ry='3.6' fill='%23ffffff'/><ellipse cx='45' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g style='animation-delay:-0.90s' class='tw'><circle cx='75' cy='16.4' r='6.5' fill='%235ee08a' filter='url(%23g)'/><rect x='73.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='75' cy='16.4' rx='2.8' ry='3.6' fill='%235ee08a'/><ellipse cx='75' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g style='animation-delay:-1.35s' class='tw'><circle cx='105' cy='16.4' r='6.5' fill='%236cc7ff' filter='url(%23g)'/><rect x='103.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='105' cy='16.4' rx='2.8' ry='3.6' fill='%236cc7ff'/><ellipse cx='105' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g></svg>") 0 0 / 120px 26px repeat-x;
 }
 
 /* ===== Traîneau du Père Noël : traverse la barre du haut toutes les 18 s =====
@@ -2914,10 +2903,10 @@ html:root:not(:has(input[name="optioncss"][value="print"])) body :is(
     table:has(tr.liste_titre_filter) tr.liste_titre_filter,
     table:not(:has(tr.liste_titre_filter)) tr.liste_titre:first-child
 ):not(div.tabBar *) {
-    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' width='120' height='24'><style>.tw%7Banimation:tw 1.8s ease-in-out infinite alternate%7D%40keyframes tw%7Bfrom%7Bopacity:1%7Dto%7Bopacity:.35%7D%7D</style><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%232d6a3e' stroke-width='1.6' fill='none'/><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%234c9a5c' stroke-width='.6' fill='none' stroke-dasharray='2 3'/><g style='animation-delay:-0.00s' class='tw'><circle cx='15' cy='16.4' r='6' fill='%23ffe066' opacity='.35'/><rect x='13.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='15' cy='16.4' rx='2.6' ry='3.4' fill='%23ffe066'/><ellipse cx='14.2' cy='15.4' rx='.8' ry='1.1' fill='%23fff' opacity='.8'/></g><g style='animation-delay:-0.45s' class='tw'><circle cx='45' cy='16.4' r='6' fill='%23ffffff' opacity='.35'/><rect x='43.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='45' cy='16.4' rx='2.6' ry='3.4' fill='%23ffffff'/><ellipse cx='44.2' cy='15.4' rx='.8' ry='1.1' fill='%23fff' opacity='.8'/></g><g style='animation-delay:-0.90s' class='tw'><circle cx='75' cy='16.4' r='6' fill='%235ee08a' opacity='.35'/><rect x='73.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='75' cy='16.4' rx='2.6' ry='3.4' fill='%235ee08a'/><ellipse cx='74.2' cy='15.4' rx='.8' ry='1.1' fill='%23fff' opacity='.8'/></g><g style='animation-delay:-1.35s' class='tw'><circle cx='105' cy='16.4' r='6' fill='%236cc7ff' opacity='.35'/><rect x='103.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='105' cy='16.4' rx='2.6' ry='3.4' fill='%236cc7ff'/><ellipse cx='104.2' cy='15.4' rx='.8' ry='1.1' fill='%23fff' opacity='.8'/></g></svg>") 0 0 / 120px 24px repeat-x, var(--head) !important;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' width='120' height='26'><defs><filter id='g' x='-80%25' y='-80%25' width='260%25' height='260%25'><feGaussianBlur stdDeviation='2.2'/></filter></defs><style>.tw%7Banimation:tw 1.6s ease-in-out infinite alternate%7D%40keyframes tw%7Bfrom%7Bopacity:1%7Dto%7Bopacity:.5%7D%7D</style><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%232d6a3e' stroke-width='1.6' fill='none'/><path d='M0 3 Q30 25 60 3 Q90 25 120 3' stroke='%234c9a5c' stroke-width='.6' fill='none' stroke-dasharray='2 3'/><g style='animation-delay:-0.00s' class='tw'><circle cx='15' cy='16.4' r='6.5' fill='%23ffe066' filter='url(%23g)'/><rect x='13.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='15' cy='16.4' rx='2.8' ry='3.6' fill='%23ffe066'/><ellipse cx='15' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g style='animation-delay:-0.45s' class='tw'><circle cx='45' cy='16.4' r='6.5' fill='%23ffffff' filter='url(%23g)'/><rect x='43.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='45' cy='16.4' rx='2.8' ry='3.6' fill='%23ffffff'/><ellipse cx='45' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g style='animation-delay:-0.90s' class='tw'><circle cx='75' cy='16.4' r='6.5' fill='%235ee08a' filter='url(%23g)'/><rect x='73.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='75' cy='16.4' rx='2.8' ry='3.6' fill='%235ee08a'/><ellipse cx='75' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g><g style='animation-delay:-1.35s' class='tw'><circle cx='105' cy='16.4' r='6.5' fill='%236cc7ff' filter='url(%23g)'/><rect x='103.4' y='11.2' width='3.2' height='2.6' rx='.6' fill='%233a3a3a'/><ellipse cx='105' cy='16.4' rx='2.8' ry='3.6' fill='%236cc7ff'/><ellipse cx='105' cy='16.9' rx='1.6' ry='2.2' fill='%23fff' opacity='.75'/></g></svg>") 0 0 / 120px 26px repeat-x, var(--head) !important;
     & > :is(td, th) {
         background: transparent !important;
-        padding-top: 20px !important;
+        padding-top: 22px !important;
     }
 }
 
