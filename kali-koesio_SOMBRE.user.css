@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      2.5
+@version      2.7
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -319,6 +319,13 @@ html:root {
             }
         }
         & .pagination.paginationref li.litext a { color: #b39dc8 !important; }
+    }
+    /* Fiche SITE : boutons, petits titres, noms, logo */
+    & body.mod-koesiosite .arearef {
+        --site-c: #c9b3ea; --site-bd: #4a3f5e;
+        --site-client-c: #c9b3ea; --site-site-c: #ced2df; --site-adr-c: #b0b4bf;
+        --site-bar: #4a3f5e; --site-cap: #a58cc8;
+        --site-logo-bg: #25202f; --site-logo-bd: #3c3249; --site-logo-c: #b49ad3;
     }
     /* Ticket mainteneur */
     & body:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] {
