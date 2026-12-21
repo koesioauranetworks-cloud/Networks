@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      4.4
+@version      4.8
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -669,6 +669,51 @@ html body table.liste tr.oddeven {
         background: #f4eefb !important;
         &:hover { background: #ebe2f7 !important; }
         & > td:first-child { box-shadow: inset 5px 0 0 var(--violet) !important; }
+    }
+}
+
+/* ===== Ticket « DC » : badge jaune « DC » sur le coin de l'étiquette INC/ASS et du statut =====
+   Repéré par « [DC] » (ou « DC » au début) dans le sujet, lu dans l'infobulle de la case.
+   Kali efface cette infobulle pendant le survol de la case Sujet : pour que les badges
+   ne clignotent pas, ils existent sur toutes les lignes (cachés) et une fois affichés,
+   ils mettent 24 h à se recacher (transition retardée) — ils restent donc visibles. */
+html body table.liste tr.oddeven {
+    & a[href*="ticket/card.php"] > span.fa-ticket-alt,
+    & > td > span.badge.badge-status:not(.badge-dot) {
+        position: relative !important;
+        overflow: visible !important;
+    }
+    & a[href*="ticket/card.php"] > span.fa-ticket-alt::after,
+    & > td > span.badge.badge-status:not(.badge-dot)::after {
+        content: "DC";
+        position: absolute;
+        border-radius: 4px;
+        background: #f5c518;
+        box-shadow: 0 0 0 1.5px var(--card, #ffffff);
+        color: #1a1a1a;
+        letter-spacing: 0.03em;
+        pointer-events: none;
+        visibility: hidden;
+        transition: visibility 0s 86400s;
+    }
+    /* Sur l'étiquette INC / ASS / MAINT */
+    & a[href*="ticket/card.php"] > span.fa-ticket-alt::after {
+        top: -7px;
+        right: -6px;
+        padding: 0 3px;
+        font: 800 8.5px/12px var(--font);
+    }
+    /* Sur le statut */
+    & > td > span.badge.badge-status:not(.badge-dot)::after {
+        top: -8px;
+        right: -8px;
+        padding: 0 4px;
+        font: 800 9px/13px var(--font);
+    }
+    /* Ticket DC : badges visibles */
+    &:has(td.tdoverflowbydiv:is([title*="[DC]" i], [title^="DC " i])) :is(a[href*="ticket/card.php"] > span.fa-ticket-alt, td > span.badge.badge-status:not(.badge-dot))::after {
+        visibility: visible;
+        transition: none;
     }
 }
 
