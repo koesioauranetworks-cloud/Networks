@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      4.8
+@version      5.0
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -635,7 +635,10 @@ html body table.liste {
    par l'infobulle Dolibarr dès qu'on passe la souris.
    Maintenance = type Maintenance OU file d'attente « Mainten… » (colonne affichée). */
 html body table.liste tr.oddeven {
-    & a[href*="ticket/card.php"] > span.fa-ticket-alt {
+    /* Seulement si la colonne Type est affichée (ou la file d'attente « Mainten… ») :
+       sinon l'icône ticket normale de Kali reste (pas de « AUTRE » partout) */
+    &:is(:has(> td.tdoverflowmax100.classfortooltip:not(.maxwidth150onsmartphone) > span[title]:only-child),
+         :has(> td[data-key="ticket.queue"][title*="mainten" i])) a[href*="ticket/card.php"] > span.fa-ticket-alt {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -670,6 +673,26 @@ html body table.liste tr.oddeven {
         &:hover { background: #ebe2f7 !important; }
         & > td:first-child { box-shadow: inset 5px 0 0 var(--violet) !important; }
     }
+}
+
+/* Colonne Type cachée : petite pastille lavande avec l'icône ticket violette
+   (à la place de l'icône verte de Kali) */
+html body table.liste tr.oddeven:not(:has(> td.tdoverflowmax100.classfortooltip:not(.maxwidth150onsmartphone) > span[title]:only-child),
+                                     :has(> td[data-key="ticket.queue"][title*="mainten" i])) a[href*="ticket/card.php"] > span.fa-ticket-alt {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 24px !important;
+    height: 18px !important;
+    margin-right: 6px !important;
+    padding: 0 !important;
+    border-radius: 6px !important;
+    background: var(--lav) !important;
+    color: var(--violet-btn) !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+    vertical-align: 1px !important;
 }
 
 /* ===== Ticket « DC » : badge jaune « DC » sur le coin de l'étiquette INC/ASS et du statut =====
