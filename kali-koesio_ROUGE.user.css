@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      6.6
+@version      6.7
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2762,9 +2762,10 @@ html:has(body.mod-ticket .arearef[data-module-part="ticket"])::after { opacity: 
     to   { transform: translateY(300px); }
 }
 
-/* ===== Neige dans la barre violette du haut (sur toutes les pages, même les tickets) =====
-   (dessinée sur un calque à part : le fond de la barre est bloqué par le thème) */
-html body #id-top .tmenudiv::before {
+/* ===== Neige dans la barre violette du haut : sur la fiche d'un ticket seulement
+   (ailleurs, la grande neige tombe déjà sur toute la page, barre comprise).
+   Dessinée sur un calque à part : le fond de la barre est bloqué par le thème. */
+html:has(body.mod-ticket .arearef[data-module-part="ticket"]) body #id-top .tmenudiv::before {
     content: "";
     position: absolute;
     inset: 0;
