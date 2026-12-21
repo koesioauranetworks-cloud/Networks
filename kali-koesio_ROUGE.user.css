@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.5
+@version      7.7
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2710,28 +2710,17 @@ html body:has(input[name="optioncss"][value="print"]) {
    Animations coupées si Windows demande « moins d'animations ».
    ===================================================================== */
 
-/* ===== Neige qui tombe (2 couches, vitesses différentes), DERRIÈRE le tableau et les cartes =====
-   Pour qu'elle se voie entre les blocs, les grands fonds de page deviennent transparents
-   (même couleur : c'est le fond de la page qui se voit). */
-html:root:root:root:not(:has(> body.cke_editable)) body,
-html:root:root:root:not(:has(> body.cke_editable)) body #id-container,
-html:root:root:root:not(:has(> body.cke_editable)) body #id-right,
-html:root:root:root:not(:has(> body.cke_editable)) body #id-left,
-html:root:root:root:not(:has(> body.cke_editable)) body .side-nav,
-html:root:root:root:not(:has(> body.cke_editable)) body #id-left .vmenu,
-html:root:root:root:not(:has(> body.cke_editable)) body #id-left .menu_top,
-html:root:root:root:not(:has(> body.cke_editable)) body #id-left > div {
-    background: transparent !important;
-}
+/* ===== Neige qui tombe : seulement sur le menu de gauche (2 couches, vitesses différentes).
+   Jamais sur le tableau ni dans la zone de texte des messages. */
 html:not(:has(> body.cke_editable))::before, html:not(:has(> body.cke_editable))::after {
     content: "";
     position: fixed;
     left: 0;
     top: -300px;
-    width: 100%;
+    width: 260px;              /* largeur du menu de gauche */
     height: calc(100vh + 300px);
     pointer-events: none;
-    z-index: -1;               /* DERRIÈRE le contenu : visible seulement dans les espaces vides */
+    z-index: 2000;
     background-repeat: repeat;
     background-size: 300px 300px;
     will-change: transform;
@@ -2768,7 +2757,7 @@ html:not(:has(> body.cke_editable))::after {
     to   { transform: translateY(300px); }
 }
 
-/* ===== Neige dans la barre violette du haut (toutes les pages : la grande neige passe derrière la barre).
+/* ===== Neige dans la barre violette du haut (toutes les pages).
    Dessinée sur un calque à part : le fond de la barre est bloqué par le thème. */
 html body #id-top .tmenudiv::before {
     content: "";
