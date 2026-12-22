@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.16
+@version      7.17
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -695,8 +695,11 @@ html body table.liste tr.oddeven:not(:has(> td.tdoverflowmax100.classfortooltip:
     vertical-align: 1px !important;
 }
 
-/* ===== Ticket « DC » : badge jaune « DC » sur le coin de l'étiquette INC/ASS et du statut =====
-   Repéré par « [DC] » (ou « DC » au début) dans le sujet, lu dans l'infobulle de la case.
+/* ===== Tickets « DC » et « RDV » : badge sur le coin de l'étiquette INC/ASS et du statut =====
+   DC  (jaune) : « [DC » dans le sujet (ex. [DC], [DC 12/01]), ou « DC » + espace au début.
+   RDV (bleu)  : « [RDV » dans le sujet (ex. [RDV], [RDV 14h]).
+   Les deux    : badge « DC RDV » moitié jaune, moitié bleu.
+   Le sujet est lu dans l'infobulle de la case.
    Kali efface cette infobulle pendant le survol de la case Sujet : pour que les badges
    ne clignotent pas, ils existent sur toutes les lignes (cachés) et une fois affichés,
    ils mettent 24 h à se recacher (transition retardée) — ils restent donc visibles. */
@@ -716,8 +719,10 @@ html body table.liste tr.oddeven {
         color: #1a1a1a;
         letter-spacing: 0.03em;
         pointer-events: none;
+        white-space: nowrap;
         visibility: hidden;
-        transition: visibility 0s 86400s;
+        transition: visibility 0s 86400s, content 0s 86400s, background 0s 86400s, top 0s 86400s;
+        transition-behavior: allow-discrete;
     }
     /* Sur l'étiquette INC / ASS / MAINT */
     & a[href*="ticket/card.php"] > span.fa-ticket-alt::after {
@@ -733,10 +738,22 @@ html body table.liste tr.oddeven {
         padding: 0 4px;
         font: 800 9px/13px var(--font);
     }
-    /* Ticket DC : badges visibles */
-    &:has(td.tdoverflowbydiv:is([title*="[DC]" i], [title^="DC " i])) :is(a[href*="ticket/card.php"] > span.fa-ticket-alt, td > span.badge.badge-status:not(.badge-dot))::after {
+    /* Ticket DC ou RDV : badges visibles */
+    &:has(td.tdoverflowbydiv:is([title*="[DC" i], [title^="DC " i], [title*="[RDV" i])) :is(a[href*="ticket/card.php"] > span.fa-ticket-alt, td > span.badge.badge-status:not(.badge-dot))::after {
         visibility: visible;
         transition: none;
+    }
+    /* RDV */
+    &:has(td.tdoverflowbydiv[title*="[RDV" i]) :is(a[href*="ticket/card.php"] > span.fa-ticket-alt, td > span.badge.badge-status:not(.badge-dot))::after {
+        content: "RDV";
+        background: #5fcdf0;
+    }
+    /* RDV est plus large : un peu plus haut pour ne pas cacher INC / ASS */
+    &:has(td.tdoverflowbydiv[title*="[RDV" i]) a[href*="ticket/card.php"] > span.fa-ticket-alt::after { top: -10px; }
+    /* DC + RDV */
+    &:has(td.tdoverflowbydiv[title*="[RDV" i]:is([title*="[DC" i], [title^="DC " i])) :is(a[href*="ticket/card.php"] > span.fa-ticket-alt, td > span.badge.badge-status:not(.badge-dot))::after {
+        content: "DC RDV";
+        background: linear-gradient(90deg, #f5c518 42%, #5fcdf0 42%);
     }
 }
 
