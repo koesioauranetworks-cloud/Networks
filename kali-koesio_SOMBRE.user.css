@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      2.7
+@version      2.8
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -10,11 +10,13 @@
 
 @-moz-document url-prefix("https://kali.koesio.com/") {
 /* =====================================================================
-   MODE SOMBRE – calque posé par-dessus le thème clair « Kali Koesio » (v4.0 ou plus).
+   MODE SOMBRE – calque posé par-dessus le thème clair « Kali Koesio » (v7.15 ou plus).
    1. Variables : le thème clair s'en sert partout (fonds, cartes, compteurs…),
       il suffit souvent de les changer ici.
    2. Couleurs que le thème clair écrit en dur (textes violets, bordures…).
    3. Base : éléments de Dolibarr que le thème clair ne touche pas.
+   Performances : ne pas écrire « body:has(…) » ni « html:has(…) » ici : chaque menu
+   ouvert ferait recalculer toute la page. Viser le bloc concerné, comme le thème clair.
    Le code utilise l'imbrication CSS (« & ») : navigateur récent requis.
    ===================================================================== */
 
@@ -58,7 +60,7 @@ html:root {
     & tr.oddeven, & .oddeven { background: var(--bg-2) !important; }
     & tr.oddeven:hover, & .oddeven:hover { background: var(--bg-3) !important; }
     & .cke, & .cke_inner, & .cke_contents, & .cke_wysiwyg_div, & .cke_wysiwyg_frame,
-    & .cke_editable, & body.cke_editable, &:has(body.cke_editable) { background: var(--card) !important; color: var(--text) !important; }
+    & .cke_editable, & body.cke_editable, &:has(> body.cke_editable) { background: var(--card) !important; color: var(--text) !important; }
     & .cke_top { background: var(--bg-2) !important; border-bottom: 1px solid var(--border) !important; }
     & .cke_chrome { border: 1px solid var(--border) !important; }
 
@@ -108,7 +110,7 @@ html:root {
 
     /* Bloc FAVORIS en bas à gauche */
     @media (min-width: 1000px) {
-        &:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item):not(:has(input[name="optioncss"][value="print"])) body::after {
+        & body #id-container::after {
             background: #4a3f5e !important;
         }
         & body #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu {
@@ -186,7 +188,7 @@ html:root {
     & body table.liste td[data-key="ticket.source"][title*="proacti" i]::before { background: #3a2d52 !important; border-color: #3a2d52 !important; color: #dccbf7 !important; }
     & body table.liste td[data-key="ticket.source"][title*="kapitano" i]::before { background: #2a2d36 !important; border-color: #3a3e4a !important; color: #c3c8d2 !important; }
     /* Message au-dessus des compteurs */
-    & body .div-table-responsive:has(tr.oddeven a[href*="ticket/card.php"])::before { color: #999ea9; }
+    & body.mod-ticket.page-list .div-table-responsive::before { color: #999ea9; }
     /* Pastille du nombre de choix dans les filtres */
     & table.liste tr.liste_titre_filter .select2-container:has(.select2-selection__choice + .select2-selection__choice)::after {
         background: #1b1d23;
@@ -278,7 +280,7 @@ html:root {
         & .tabsElemActive a.tab .badge { background: rgba(43, 43, 43, 0.25) !important; }
     }
     /* Tuiles de la colonne de droite */
-    & body:has(.arearef:is([data-module-part="ticket"], [data-module-part="societe"])) div.tabBar .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody {
+    & body div.tabBar:has(> .arearef:is([data-module-part="ticket"], [data-module-part="societe"])) .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody {
         & > tr:not(.liste_titre) {
             background: #25202f !important;
             border: 1px solid #393244 !important;
@@ -328,14 +330,14 @@ html:root {
         --site-logo-bg: #25202f; --site-logo-bd: #3c3249; --site-logo-c: #b49ad3;
     }
     /* Ticket mainteneur */
-    & body:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) .arearef[data-module-part="ticket"] {
+    & body div.tabBar:has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) > .arearef[data-module-part="ticket"] {
         background: linear-gradient(100deg, #2e2342 0%, #24212d 45%, #1b1d23 80%) !important;
         border-color: #4a3f5e !important;
         box-shadow: inset 6px 0 0 #7b5a9c, 0 2px 8px rgba(0, 0, 0, 0.4) !important;
         & .divphotoref .photoref { border-color: #7b5a9c !important; }
         & .statusref::before { background: #7b5a9c; }
     }
-    & body.mod-ticket:has(.arearef[data-module-part="ticket"]):has(a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) #id-top #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"] {
+    & body.mod-ticket #id-top:has(~ #id-container > #id-right > .fiche > .tabBar a[href*="/categories/viewcat.php"]:is([href$="?id=54"], [href*="?id=54&"])) #topmenu-bookmark-dropdown:not(.open) .dropdown-menu a.bookmark-item[href*="NET_Prestataires-Fibre-Koesio"] {
         background: #7b5a9c !important;
     }
 
@@ -436,7 +438,7 @@ html:root {
     }
 
     /* ===== Création de ticket mainteneur ===== */
-    & body form:has(#selecttype_code option[value="MAI"]:checked) {
+    & body form:not(#searchFormList):has(#selecttype_code option[value="MAI"]:checked) {
         & tr:where(:has(#selectcategory_code), :has(#selectseverity_code), :has(#subject), :has(#message),
                    :has(#search_socid), :has(#contactid), :has(#notify_tiers_at_create), :has(#fk_user_assign),
                    .field_options_queue, .field_options_ref_customer, .field_options_reseller, .field_options_site,
