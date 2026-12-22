@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.17
+@version      7.18
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -787,6 +787,13 @@ html body table.liste {
         color: #c62828 !important;
         font-weight: 700 !important;
     }
+}
+
+/* ===== Infobulles des listes : la souris passe à travers =====
+   Kali pose la bulle sur la ligne du dessous et la garde un moment : la ligne suivante
+   ne réagissait qu'après 0,5 s. Les bulles avec un lien restent cliquables (touche Alt). */
+html body.page-list .ui-tooltip:not(:has(a, button, input, select, .classfortooltip, .classforajaxtooltip)) {
+    pointer-events: none !important;
 }
 
 /* ===== Filtres à choix multiples (Type, État…) : 2 lignes max + pastille du nombre ===== */
