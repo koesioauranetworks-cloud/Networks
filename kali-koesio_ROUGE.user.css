@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.15
+@version      7.16
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2849,6 +2849,12 @@ html body #id-top::before {
         z-index: 1000;   /* au-dessus des colonnes, sous le bloc FAVORIS (calque de la barre du haut) */
         transform: translateY(56px);
         animation: kali-noel-coucou 12s ease-in-out 1;   /* une seule fois par page */
+        visibility: hidden;
+    }
+    /* Visible seulement quand le bloc FAVORIS est là pour le cacher : pas quand l'étoile est
+       ouverte, ni sans favoris, ni dans la vue impression (même condition que le trait) */
+    html body #id-top:has(#topmenu-bookmark-dropdown:not(.open) a.bookmark-item) ~ #id-container:not(:has(> #id-right > .fiche > form > input[name="optioncss"][value="print"]))::before {
+        visibility: visible;
     }
 }
 @keyframes kali-noel-coucou {
