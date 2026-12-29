@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.22
+@version      7.25
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2996,12 +2996,12 @@ html body.mod-ticket .filters-container > ul.timeline.timeline {
         &.timeline-code-ticket_msg_private_notif { --pt-l: "Non lu"; --pt-c: var(--pt-neutre); --pt-mot: "ouvert le"; }
         &:has(a[title$="statut Lu"]) { --pt-l: "Lu"; --pt-c: light-dark(#bc9526, #d0a93a); }
         &:has(a[title$="statut Pris en charge"]) { --pt-l: "Pris en charge"; --pt-c: light-dark(#9a9a24, #a8a832); }
-        &:has(a[title$="statut En cours"]) { --pt-l: "En cours"; --pt-c: light-dark(#25a580, #2fbf95); }
+        &:has(a[title$="statut En cours"]) { --pt-l: "En cours"; --pt-c: #2fbf95; }
         &:has(a[title$="statut Escaladé"]) { --pt-l: "Escaladé"; --pt-c: light-dark(#322f20, #d8d2b8); }
         &:has(a[title$="statut Retour escalade"]) { --pt-l: "Retour escalade"; --pt-c: light-dark(#5f00ba, #a04cf0); }
         &:has(a[title$="statut Attente retour client"]) { --pt-l: "Attente retour client"; --pt-c: light-dark(#c8701a, #e39a52); }
         &:has(a[title$="statut Attente retour demandeur"]) { --pt-l: "Attente retour demandeur"; --pt-c: light-dark(#c8701a, #e39a52); }
-        &:has(a[title$="statut Attente retour TIERS" i]) { --pt-l: "Attente retour tiers"; --pt-c: light-dark(#277d1e, #6fd062); }
+        &:has(a[title$="statut Attente retour TIERS" i]) { --pt-l: "Attente retour tiers"; --pt-c: #3f9d33; }
         &:has(a[title$="statut Réponse client"]) { --pt-l: "Réponse client"; --pt-c: light-dark(#d92d2d, #e84a4a); }
         &:has(a[title$="statut Réponse tiers" i]) { --pt-l: "Réponse tiers"; --pt-c: light-dark(#5f00ba, #a04cf0); }
         &:has(a[title$="statut Résolu"]) { --pt-l: "Résolu"; --pt-c: light-dark(#bca52b, #e0c23e); }
