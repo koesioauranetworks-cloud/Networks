@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.19
+@version      7.20
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2942,7 +2942,7 @@ html:root body table tr:is(.liste_titre, .liste_titre_filter):first-child:not(di
    Les échanges sont regroupés par état. Les lignes « Passage au statut … » deviennent des bandeaux gris
    (nom de l'état, date, personne) et la ligne sous les pastilles prend la couleur du statut.
    Le bandeau est EN BAS de son bloc : les échanges au-dessus ont eu lieu pendant cet état.
-     - souris sur un échange : la ligne de son état grossit
+     - souris sur un échange ou le fond gris autour : la ligne de son état grossit
      - souris sur la ligne : bulle avec l'état, le début et la fin
    Pour retirer cette fonction : supprimer tout ce qui suit, jusqu'à la fin du fichier.
    ===================================================================== */
@@ -3043,6 +3043,15 @@ body.mod-ticket .filters-container:has(a[href*="sortfield=a.datep&sortorder=asc"
     /* Survol d'un échange : la ligne de son état grossit, son bandeau fonce un peu */
     & > li:not(.timeline-code-ac_clinetworksticketing_status_modify):hover ~ :is(li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])), li:last-child.timeline-code-ticket_msg_private_notif) { --pt-barre: var(--pt-grosse); --pt-gris: 18%; }
     & > li:not(.timeline-code-ac_clinetworksticketing_status_modify):hover ~ li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])) ~ li { --pt-barre: var(--pt-petite); --pt-gris: 8%; }
+    /* Idem pour les lignes « Cause de résolution » */
+    & > li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Cause de r"]):hover ~ :is(li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])), li:last-child.timeline-code-ticket_msg_private_notif) { --pt-barre: var(--pt-grosse); --pt-gris: 18%; }
+    & > li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Cause de r"]):hover ~ li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])) ~ li { --pt-barre: var(--pt-petite); --pt-gris: 8%; }
+    /* Fond gris entre les échanges, dates et bandeaux : zone invisible, la ligne grossit aussi (sans bulle) */
+    & > li:is(:not(.timeline-code-ac_clinetworksticketing_status_modify), .timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Cause de r"])):not(.time-label:first-child, :last-child)::after {
+        content: "" !important; display: block !important; position: absolute !important; z-index: -1;
+        top: -20px; bottom: -47px; left: 48px; right: 0; pointer-events: auto;
+    }
+    & > .time-label:first-child + li:is(:not(.timeline-code-ac_clinetworksticketing_status_modify), .timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Cause de r"])):not(:last-child)::after { top: -50px; }
 
     /* ===== Bulle au survol de la ligne : état, début et fin =====
        La fin d'un état = la date du bandeau du dessus. Pendant le survol, les deux dates vont se placer
