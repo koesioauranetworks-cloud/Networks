@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.20
+@version      7.21
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -1570,6 +1570,21 @@ html body :is(.arearef .refid > span.valignmiddle:first-child, .arearef .refidno
         font-size: 0.8em;
         color: var(--violet);
         margin-left: 6px;
+    }
+}
+
+/* N° et titre : icône de copie à gauche, posée par-dessus, pour ne pas décaler le crayon.
+   (Référence client : l'icône reste à droite, son crayon est déjà à gauche) */
+html body:not(.mod-koesiosite) .arearef :is(.refid > span.valignmiddle:first-child, .refidno > span.smallonsmartphone):hover {
+    position: relative;
+    &::after {
+        position: absolute;
+        left: -20px;
+        top: 50%;
+        translate: 0 -50%;
+        margin: 0;
+        line-height: 1;
+        pointer-events: none;
     }
 }
 
