@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.21
+@version      7.22
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -2968,7 +2968,10 @@ html:root body table tr:is(.liste_titre, .liste_titre_filter):first-child:not(di
 @keyframes pt-defile { from { --pt-ecran: calc(0% - 58vh); } to { --pt-ecran: calc(100% + 42vh); } }
 @supports (z-index: calc(-1 * sibling-index())) and (anchor-scope: --a) and (animation-timeline: --a) {
 /* Seulement avec les échanges du plus récent au plus ancien (ordre normal de Kali) */
-body.mod-ticket .filters-container:has(a[href*="sortfield=a.datep&sortorder=asc"]) > ul.timeline {
+/* (En deux temps exprès : remettre ce « :has(…) » devant « ul.timeline » triple le temps d'affichage du ticket) */
+body.mod-ticket .filters-container:has(> form a[href*="sortfield=a.datep&sortorder=asc"]) { --pt-sens: 1; }
+@container style(--pt-sens: 1) {
+html body.mod-ticket .filters-container > ul.timeline.timeline {
     /* Couleurs des états (plus bas) : celles des étiquettes de Kali, light-dark(thème clair, thème sombre) */
     --pt-neutre: light-dark(#b4bcbc, #5a5f69);   /* Non lu */
     --pt-petite: 5px;        /* largeur de la ligne */
@@ -3119,6 +3122,7 @@ body.mod-ticket .filters-container:has(a[href*="sortfield=a.datep&sortorder=asc"
         & > .time:has(> .fa-clock) { position: absolute; top: calc(var(--pt-y) + 56px); }
         & .messaging-author { margin-left: var(--pt-date) !important; }
     }
+}
 }
 }
 }
