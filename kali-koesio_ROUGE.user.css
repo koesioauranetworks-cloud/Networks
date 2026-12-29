@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.18
+@version      7.19
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -17,6 +17,7 @@
      3. Menu de gauche             8. Fiche ticket (cartes, bandeau, tuiles)
      4. Listes, GTR, GTI           9. Échanges du ticket (timeline)
      5. Tableau de bord           10. Création ticket mainteneur, divers
+    11. Parcours du ticket : dans sa propre partie, tout à la fin du fichier
    Le code utilise l'imbrication CSS (« & ») : navigateur récent requis.
    ===================================================================== */
 
@@ -2934,4 +2935,166 @@ html:root body table tr:is(.liste_titre, .liste_titre_filter):first-child:not(di
 }
 
 /* ---- FIN ---- */
+}
+
+/* =====================================================================
+   11. PARCOURS DU TICKET (page d'un ticket seulement)
+   Les échanges sont regroupés par état. Les lignes « Passage au statut … » deviennent des bandeaux gris
+   (nom de l'état, date, personne) et la ligne sous les pastilles prend la couleur du statut.
+   Le bandeau est EN BAS de son bloc : les échanges au-dessus ont eu lieu pendant cet état.
+     - souris sur un échange : la ligne de son état grossit
+     - souris sur la ligne : bulle avec l'état, le début et la fin
+   Pour retirer cette fonction : supprimer tout ce qui suit, jusqu'à la fin du fichier.
+   ===================================================================== */
+@-moz-document url-prefix("https://kali.koesio.com/ticket/card.php") {
+@property --pt-n { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --pt-barre { syntax: "<length>"; inherits: true; initial-value: 6px; }
+@property --pt-ecran { syntax: "<length-percentage>"; inherits: true; initial-value: 0px; }
+@keyframes pt-defile { from { --pt-ecran: calc(0% - 58vh); } to { --pt-ecran: calc(100% + 42vh); } }
+@supports (z-index: calc(-1 * sibling-index())) and (anchor-scope: --a) and (animation-timeline: --a) {
+/* Seulement avec les échanges du plus récent au plus ancien (ordre normal de Kali) */
+body.mod-ticket .filters-container:has(a[href*="sortfield=a.datep&sortorder=asc"]) > ul.timeline {
+    /* Couleurs des états (plus bas) : celles des étiquettes de Kali, light-dark(thème clair, thème sombre) */
+    --pt-neutre: light-dark(#b4bcbc, #5a5f69);   /* Non lu */
+    --pt-petite: 5px;        /* largeur de la ligne */
+    --pt-grosse: 18px;       /* largeur de la ligne sous la souris */
+    --pt-fond: var(--bg, #ffffff);
+    isolation: isolate; view-timeline: --pt-vue block;
+
+    /* Ligne avant le premier changement d'état */
+    &::before {
+        z-index: -99999;
+        left: calc(27px - var(--pt-petite) / 2) !important; width: var(--pt-petite) !important;
+        background: var(--pt-neutre) !important; border-radius: 0 !important;
+    }
+    /* Deux « Pris en charge » de suite : on garde le premier */
+    & > li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"]) { display: none !important; }
+
+    & > :is(li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])), li:last-child.timeline-code-ticket_msg_private_notif) {
+        --pt-l: "Autre état"; --pt-c: light-dark(#777777, #9aa0ab); --pt-mot: "à partir du"; --pt-gris: 8%;
+        --pt-barre: var(--pt-petite); --pt-n: sibling-index();
+        display: contents !important;
+        anchor-scope: --pt-moi;
+        &.timeline-code-ticket_msg_private_notif { --pt-l: "Non lu"; --pt-c: var(--pt-neutre); --pt-mot: "ouvert le"; }
+        &:has(a[title$="statut Lu"]) { --pt-l: "Lu"; --pt-c: light-dark(#bc9526, #d0a93a); }
+        &:has(a[title$="statut Pris en charge"]) { --pt-l: "Pris en charge"; --pt-c: light-dark(#9a9a24, #a8a832); }
+        &:has(a[title$="statut En cours"]) { --pt-l: "En cours"; --pt-c: light-dark(#25a580, #2fbf95); }
+        &:has(a[title$="statut Escaladé"]) { --pt-l: "Escaladé"; --pt-c: light-dark(#322f20, #d8d2b8); }
+        &:has(a[title$="statut Retour escalade"]) { --pt-l: "Retour escalade"; --pt-c: light-dark(#5f00ba, #a04cf0); }
+        &:has(a[title$="statut Attente retour client"]) { --pt-l: "Attente retour client"; --pt-c: light-dark(#c8701a, #e39a52); }
+        &:has(a[title$="statut Attente retour demandeur"]) { --pt-l: "Attente retour demandeur"; --pt-c: light-dark(#c8701a, #e39a52); }
+        &:has(a[title$="statut Attente retour TIERS" i]) { --pt-l: "Attente retour tiers"; --pt-c: light-dark(#277d1e, #6fd062); }
+        &:has(a[title$="statut Réponse client"]) { --pt-l: "Réponse client"; --pt-c: light-dark(#d92d2d, #e84a4a); }
+        &:has(a[title$="statut Réponse tiers" i]) { --pt-l: "Réponse tiers"; --pt-c: light-dark(#5f00ba, #a04cf0); }
+        &:has(a[title$="statut Résolu"]) { --pt-l: "Résolu"; --pt-c: light-dark(#bca52b, #e0c23e); }
+        &:has(a[title$="statut Annulé"]) { --pt-l: "Annulé"; --pt-c: light-dark(#b4bcbc, #6b727c); }
+        &:has(a:is([title$="statut Cloturé"], [title$="statut Clôturé"])) { --pt-l: "Clôturé"; --pt-c: light-dark(#b4bcbc, #6b727c); --pt-mot: "le"; }
+
+        /* Zone invisible à survoler, SOUS la pastille : elle ouvre la bulle de l'état d'avant (voir « Bulle ») */
+        &::before {
+            content: "" !important; display: block !important; position: absolute !important;
+            z-index: calc(-50000 + var(--pt-n)); top: calc(anchor(--pt-moi bottom) - 16px); bottom: 0; left: 6px; width: 42px;
+            pointer-events: auto; cursor: help;
+        }
+        /* Ligne de couleur, centrée sous les pastilles rondes : les états plus récents passent par-dessus */
+        &::after {
+            content: "" !important; display: block !important; position: absolute !important;
+            z-index: calc(-1 * sibling-index());
+            left: 0; right: 0; top: 0; bottom: calc(anchor(--pt-moi bottom) + 21px); pointer-events: none;
+            background: linear-gradient(90deg, var(--pt-fond) calc(27px - var(--pt-barre) / 2), var(--pt-c) calc(27px - var(--pt-barre) / 2) calc(27px + var(--pt-barre) / 2), var(--pt-fond) calc(27px + var(--pt-barre) / 2) 50px, transparent 50px);
+            transition: --pt-barre 0.15s;
+        }
+        & > :is(span.fas, span.fa) {
+            display: block !important; position: relative !important; top: 0 !important; clear: both; margin: -5px 0 -37px !important;
+            anchor-name: --pt-moi, var(--pt-ancre, --pt-rien);
+        }
+        &.timeline-code-ticket_msg_private_notif > :is(span.fas, span.fa) { margin: -1px 0 -33px !important; }
+
+        /* Bandeau gris : nom de l'état, date, personne. Il reste collé en bas de l'écran tant qu'on lit son bloc */
+        & > .timeline-item.timeline-item {
+            position: var(--pt-fixe, sticky) !important; bottom: 0; z-index: calc(1000 - var(--pt-n));
+            display: flex !important; align-items: center; gap: 0 10px;
+            height: 32px; box-sizing: border-box; margin: 0 0 20px 50px !important; padding: 0 14px !important;
+            background: color-mix(in srgb, var(--text, #222222) var(--pt-gris), var(--pt-fond)) !important;
+            border: 0 !important; border-radius: 6px !important; box-shadow: none !important; opacity: 1 !important;
+            &, & * { color: var(--text, #222222) !important; opacity: 1 !important; }
+            & .timeline-header { display: contents !important; }
+            & .timeline-header::before { content: "▲ " var(--pt-l); order: 1; font: 700 15px/32px var(--font, Arial, sans-serif); white-space: nowrap; }
+            & > .time { float: none !important; padding: 0 !important; font: 400 13.5px/32px var(--font, Arial, sans-serif) !important; white-space: nowrap; }
+            & > .time:has(> .fa-clock) { order: 3; }
+            & > .time > .fa-clock { display: none !important; }
+            & .messaging-title { order: 2; display: block !important; font-size: 0 !important; margin: 0 !important; }
+            & .messaging-title * { display: none !important; }
+            & .messaging-title::before { content: var(--pt-mot) !important; all: unset; font: 400 13.5px/32px var(--font, Arial, sans-serif); white-space: nowrap; }
+            & .messaging-author { order: 4; float: none !important; margin: 0 !important; }
+            & > :is(.timeline-body, .timeline-footer) { display: none !important; }
+            & > .time.timeline-header-action2 { order: 9; margin-left: auto !important; opacity: 0.55 !important; }
+        }
+    }
+    /* État actuel : seule étiquette en couleur */
+    & > :nth-child(1 of li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"]))) { --pt-mot: "depuis le"; }
+    & > :nth-child(1 of li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"]))) > .timeline-item.timeline-item .timeline-header::after {
+        content: "État actuel"; order: 0; padding: 0 9px; border: 1.5px solid var(--pt-c); border-radius: 11px;
+        background: color-mix(in srgb, var(--pt-c) 20%, var(--pt-fond)); color: var(--text, #222222);
+        font: 700 11px/17px var(--font, Arial, sans-serif); white-space: nowrap;
+    }
+    & > :nth-child(1 of li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"]))):has(a:is([title$="statut Cloturé"], [title$="statut Clôturé"])) { --pt-mot: "le"; }
+
+    /* Survol d'un échange : la ligne de son état grossit, son bandeau fonce un peu */
+    & > li:not(.timeline-code-ac_clinetworksticketing_status_modify):hover ~ :is(li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])), li:last-child.timeline-code-ticket_msg_private_notif) { --pt-barre: var(--pt-grosse); --pt-gris: 18%; }
+    & > li:not(.timeline-code-ac_clinetworksticketing_status_modify):hover ~ li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])) ~ li { --pt-barre: var(--pt-petite); --pt-gris: 8%; }
+
+    /* ===== Bulle au survol de la ligne : état, début et fin =====
+       La fin d'un état = la date du bandeau du dessus. Pendant le survol, les deux dates vont se placer
+       dans la bulle, puis reviennent dans leur bandeau. --pt-ecran = milieu de l'écran, il suit le défilement. La souris traverse les pastilles et les bandeaux, sauf les liens. */
+    & > li, & > li > span, & > :is(li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])), li:last-child.timeline-code-ticket_msg_private_notif) > .timeline-item.timeline-item { pointer-events: none; }
+    & > li > .timeline-item, & > li > .timeline-item a { pointer-events: auto; }
+    & > li.time-label:first-child { position: static !important; }
+    & > li.time-label:first-child::before {
+        content: "" !important; display: block !important; position: absolute !important; z-index: -60000;
+        top: 0; bottom: 0; left: 6px; width: 42px; pointer-events: auto; cursor: help;
+    }
+
+    /* Interrupteur : bulle ouverte = --pt-oui est vide ; fermée = --pt-oui est « initial » */
+    & > li {
+        --pt-oui: initial;
+        --pt-voir: var(--pt-oui) block;
+        --pt-ancre: var(--pt-oui) --pt-debut;
+        --pt-pos: var(--pt-oui) absolute;
+        --pt-fixe: var(--pt-oui) static;
+        --pt-anime: var(--pt-oui) pt-defile;
+        --pt-trou: var(--pt-oui) var(--pt-date);
+        --pt-date: 125px;
+        --pt-lignes: "\A Début\A Fin";
+    }
+    & > li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])):hover ~ :is(li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])), li:last-child.timeline-code-ticket_msg_private_notif), & > li.time-label:first-child:hover ~ :is(li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])), li:last-child.timeline-code-ticket_msg_private_notif) { --pt-oui: ; --pt-barre: var(--pt-grosse); --pt-gris: 18%; }
+    & > li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])):hover ~ li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])) ~ li, & > li.time-label:first-child:hover ~ li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])) ~ li { --pt-oui: initial; --pt-barre: var(--pt-petite); --pt-gris: 8%; }
+    & > li.time-label:first-child:hover { anchor-name: --pt-fin; }
+    & > li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])):hover > span { anchor-name: --pt-moi, --pt-fin !important; }
+    & > :nth-child(1 of li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"]))) { --pt-lignes: "\A Début\A Fin          en cours"; }
+    & > :nth-child(1 of li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"]))):has(a:is([title$="statut Cloturé"], [title$="statut Clôturé"], [title$="statut Annulé"])) { --pt-lignes: "\A Le"; }
+    &:not(:has(> .timeline-code-ac_clinetworksticketing_status_modify)) > li:last-child.timeline-code-ticket_msg_private_notif { --pt-lignes: "\A Début\A Fin          en cours"; }
+
+    & > :is(li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])), li:last-child.timeline-code-ticket_msg_private_notif) > .timeline-item.timeline-item {
+        --pt-y: clamp(anchor(--pt-fin bottom, 0px) + 3px, var(--pt-ecran), anchor(--pt-debut top, 100%) - 98px);
+        animation: var(--pt-anime, none) linear both; animation-timeline: --pt-vue;
+        &::after {
+            content: var(--pt-l) var(--pt-lignes); display: var(--pt-voir, none);
+            position: absolute; z-index: 8000; top: var(--pt-y); left: 56px;
+            width: 250px; height: 94px; box-sizing: border-box; padding: 9px 12px 8px 18px;
+            border: 1px solid color-mix(in srgb, var(--text, #222222) 25%, var(--pt-fond)); border-radius: 8px;
+            background: var(--card, #ffffff); color: var(--text, #222222);
+            box-shadow: inset 6px 0 0 var(--pt-c), 0 6px 20px rgba(0, 0, 0, 0.28);
+            font: 700 14px/25px var(--font, Arial, sans-serif); white-space: pre; pointer-events: none;
+        }
+        & > .time:has(> .fa-clock) { position: var(--pt-pos, static); z-index: 8001; top: calc(var(--pt-y) + 31px); left: 124px; pointer-events: none; }
+        & .messaging-author { margin-left: var(--pt-trou, 0px) !important; }
+    }
+    & > li.timeline-code-ac_clinetworksticketing_status_modify:has(a[title^="Passage au statut"]):not(:has(a[title$="statut Pris en charge"]):has(+ .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"], + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + :not(.time-label, .timeline-code-ac_clinetworksticketing_status_modify) + .timeline-code-ac_clinetworksticketing_status_modify a[title$="statut Pris en charge"])):hover > .timeline-item.timeline-item {
+        position: static !important; animation-name: pt-defile;
+        & > .time:has(> .fa-clock) { position: absolute; top: calc(var(--pt-y) + 56px); }
+        & .messaging-author { margin-left: var(--pt-date) !important; }
+    }
+}
+}
 }
