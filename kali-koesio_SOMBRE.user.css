@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      2.9
+@version      2.9.1
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -281,7 +281,7 @@ html:root {
         & .tabsElemActive a.tab .badge { background: rgba(43, 43, 43, 0.25) !important; }
     }
     /* Tuiles de la colonne de droite */
-    & body div.tabBar:has(> .arearef:is([data-module-part="ticket"], [data-module-part="societe"])) .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody {
+    & body div.tabBar > .arearef:is([data-module-part="ticket"], [data-module-part="societe"]) ~ * .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody {
         & > tr:not(.liste_titre) {
             background: #25202f !important;
             border: 1px solid #393244 !important;
@@ -442,7 +442,7 @@ html:root {
     }
 
     /* ===== Création de ticket mainteneur ===== */
-    & body form:not(#searchFormList):has(#selecttype_code option[value="MAI"]:checked) {
+    & body form#form_create_ticket:has(#selecttype_code option[value="MAI"]:checked) {
         & tr:where(:has(#selectcategory_code), :has(#selectseverity_code), :has(#subject), :has(#message),
                    :has(#search_socid), :has(#contactid), :has(#notify_tiers_at_create), :has(#fk_user_assign),
                    .field_options_queue, .field_options_ref_customer, .field_options_reseller, .field_options_site,
