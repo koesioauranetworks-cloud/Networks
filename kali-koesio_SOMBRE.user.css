@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      2.8
+@version      2.9
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -49,7 +49,8 @@ html:root {
     color-scheme: dark;
 
     /* Bases du thème répétées ici, un cran plus fortes que les règles de Dolibarr */
-    &, & body, & #id-container, & #id-right { background: var(--bg) !important; color: var(--text) !important; }
+    & { color: var(--text) !important; }   /* pas de fond ici : celui de « body » remplit la page */
+    & body, & #id-container, & #id-right { background: var(--bg) !important; color: var(--text) !important; }
     & a, & a:visited { color: var(--link) !important; }
     & #id-top, & #id-top * { color: #ffffff !important; background-color: transparent !important; }
     & #id-top { background-color: var(--violet) !important; }
@@ -60,7 +61,7 @@ html:root {
     & tr.oddeven, & .oddeven { background: var(--bg-2) !important; }
     & tr.oddeven:hover, & .oddeven:hover { background: var(--bg-3) !important; }
     & .cke, & .cke_inner, & .cke_contents, & .cke_wysiwyg_div, & .cke_wysiwyg_frame,
-    & .cke_editable, & body.cke_editable, &:has(> body.cke_editable) { background: var(--card) !important; color: var(--text) !important; }
+    & .cke_editable, & body.cke_editable { background: var(--card) !important; color: var(--text) !important; }
     & .cke_top { background: var(--bg-2) !important; border-bottom: 1px solid var(--border) !important; }
     & .cke_chrome { border: 1px solid var(--border) !important; }
 
@@ -414,8 +415,11 @@ html:root {
                 border: 1px dashed #3f384a !important;
                 border-left: 3px solid #b9a7d3 !important;
             }
-            & .timeline-header .messaging-title, & .timeline-header .messaging-title *:not([class*="fa"]) { color: #b0b4bf !important; }
+            & .timeline-header .messaging-title { color: #b0b4bf !important; }
         }
+        &:has(> span.fa-user-cog):not([class*="msg_private"]) { --k-action-s: 1; }
+        /* (à part pour la vitesse : pas de « :has(…) … * ») */
+        @container style(--k-action-s: 1) { &:not([class*="msg_private"]):nth-child(n) > .timeline-item .timeline-header .messaging-title *:not([class*="fa"]) { color: #b0b4bf !important; } }
         /* Notifications */
         &.timeline-code-ticket_msg_private_notif > .timeline-item {
             &.timeline-item {
