@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.29
+@version      7.29.1
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -1483,11 +1483,11 @@ html body div.tabs {
 
 /* ===== Colonne de droite (ticket, client) : bandeaux arrondis + champs en TUILES ===== */
 /* Espace avant le bandeau « Message initial » */
-html body div.tabBar:has(> .arearef[data-module-part="ticket"]) .fichehalfright table.tableforfield:not(.bordertopimp):has(> tbody > tr.liste_titre:first-child) {
+html body div.tabBar > .arearef[data-module-part="ticket"] ~ * .fichehalfright table.tableforfield:not(.bordertopimp):has(> tbody > tr.liste_titre:first-child) {
     margin-top: 16px !important;
 }
 
-html body div.tabBar:has(> .arearef:is([data-module-part="ticket"], [data-module-part="societe"])) .fichehalfright table.tableforfield {
+html body div.tabBar > .arearef:is([data-module-part="ticket"], [data-module-part="societe"]) ~ * .fichehalfright table.tableforfield {
     /* Bandeaux : même largeur que les tuiles, coins arrondis, barre violette, crayon à droite */
     &:has(> tbody > tr.liste_titre:first-child) { border-top: none !important; }
     & > tbody > tr.liste_titre {
@@ -1616,7 +1616,7 @@ html body div.tabBar:has(> .arearef:is([data-module-part="ticket"], [data-module
 }
 
 /* Boutons de changement de statut toujours tout en bas de la colonne de droite */
-html body div.tabBar:has(> .arearef[data-module-part="ticket"]) .fichehalfright {
+html body div.tabBar > .arearef[data-module-part="ticket"] ~ * .fichehalfright {
     &:has(.navBarForStatus) {
         display: flex !important;
         flex-direction: column !important;
@@ -1671,7 +1671,7 @@ html body td.valuefield li.select2-search-choice-dolibarr {
 
 /* Tuile « Assigné à » : grande photo ronde à gauche de la tuile (libellé + nom à droite),
    nom plus grand. Photo 52 px posée par-dessus : la tuile garde sa hauteur. */
-html body div.tabBar:has(> .arearef[data-module-part="ticket"]) .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr {
+html body div.tabBar > .arearef[data-module-part="ticket"] ~ * .fichehalfright table.tableforfield:not(:has(.longmessagecut)) > tbody > tr {
     &:has(> td a[href*="/user/card.php"] img.photouserphoto) {
         position: relative !important;
         padding-left: 76px !important;
@@ -1698,7 +1698,7 @@ html body div.tabBar:has(> .arearef[data-module-part="ticket"]) .fichehalfright 
    Type | Symptôme, puis Tags | Sévérité, puis Assigné à sur toute la largeur.
    (« > * » reste HORS du bloc « :has(…) » : voir « Vitesse » au début du fichier) */
 html body div.tabBar .fichehalfright > * { grid-column: 1 / -1; order: 20; }
-html body div.tabBar:has(> .arearef[data-module-part="ticket"]) .fichehalfright:has(> table.tableforfield) {
+html body div.tabBar > .arearef[data-module-part="ticket"] ~ * .fichehalfright:has(> table.tableforfield) {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -2613,8 +2613,9 @@ html body ul.timeline .timeline-header .messaging-author {
    (Champs texte : verts dès qu'on a tapé dedans. Le Message reste violet :
    le CSS ne voit pas ce qu'on écrit dans l'éditeur.)
    ===================================================================== */
-/* « :not(#searchFormList) » : ne pas surveiller le formulaire qui contient les listes (lenteur) */
-html body form:not(#searchFormList):has(#selecttype_code option[value="MAI"]:checked) {
+/* « #form_create_ticket » (création et modification) : sans ce nom, Chrome vérifie ces règles sur
+   toutes les lignes de toutes les pages, et la zone de texte d'un ticket s'ouvre plus lentement */
+html body form#form_create_ticket:has(#selecttype_code option[value="MAI"]:checked) {
     /* À remplir : violet */
     & tr:where(:has(#selectcategory_code), :has(#selectseverity_code), :has(#subject), :has(#message),
                :has(#search_socid), :has(#contactid), :has(#notify_tiers_at_create), :has(#fk_user_assign),
