@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.27
+@version      7.28
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -853,7 +853,7 @@ table.liste tr.liste_titre_filter {
 /* =====================================================================
    5. TABLEAU DE BORD : COMPTEURS PAR STATUT (liste des tickets)
    12 cartes, + « Annulé » et « Autre » seulement s'il y en a.
-   Les cartes sont dessinées sur la dernière ligne du tableau et se placent
+   Les cartes sont dessinées sur la dernière ligne de ticket et se placent
    toutes seules (12, 6 ou 3 par ligne selon la largeur du tableau).
    ---------------------------------------------------------------------
    TUTO : UN NOUVEAU STATUT APPARAÎT DANS DOLIBARR
@@ -945,7 +945,9 @@ html body.mod-ticket.page-list .div-table-responsive {
     }
 
     /* Les cartes : position (--i), statut présent (--on), couleur, compteur, libellé */
-    & table.liste > tbody:last-of-type > tr.oddeven:last-child > td {
+    /* « nth-last-child(1 of .oddeven) » = dernière ligne de TICKET : si une colonne de nombres est affichée
+       (Progression…), Kali ajoute une ligne « Total » en dessous, et « :last-child » ne trouvait plus rien */
+    & table.liste > tbody:last-of-type > tr:nth-last-child(1 of .oddeven) > td {
         position: static !important;
         --on: 1;
         --col: mod(var(--i), var(--cols));
@@ -1054,6 +1056,7 @@ html body form > input[name="optioncss"][value="print"] ~ * table.liste :is(tr.l
 html body form > input[name="optioncss"][value="print"] ~ .div-table-responsive.div-table-responsive.div-table-responsive.div-table-responsive::before { content: "ⓘ  Compteurs calculés uniquement sur les tickets affichés sur cette page (selon les filtres et le nombre de lignes par page)"; }
 html body.mod-ticket.page-list .div-table-responsive:has(table.liste tr.liste_titre:not(.liste_titre_filter) > :first-child:active):not(:has(table.liste tr.liste_titre:not(.liste_titre_filter) > :first-child > :active)) { --filtre: 0; transition: none; }
 @container not style(--filtre: 0) {
+    html body.mod-ticket.page-list .div-table-responsive table.liste tr:is(.liste_total, .liste_grandtotal) { visibility: collapse; }   /* total des tickets cachés compris */
     html body.mod-ticket.page-list .div-table-responsive #checkforselects { pointer-events: none; opacity: 0.3; }
     html body.mod-ticket.page-list .div-table-responsive::before { color: var(--violet-btn) !important; font-weight: 700 !important; }
 }
