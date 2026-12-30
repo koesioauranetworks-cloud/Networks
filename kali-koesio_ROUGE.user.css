@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.29.1
+@version      7.29.2
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -631,6 +631,78 @@ html body table.liste {
     & td[data-key="ticket.source"][title*="kapitano" i]::before {
         content: "Kapitano";
         --bg-o: #f1f2f5; --bd: #d6d9e0; --fg: #4b5563;
+    }
+}
+
+/* ===== Titre des listes (Tickets, Tiers, Commandes…) : icône en pastille, total en badge, bouton « Exporter » =====
+   Le total de Kali est écrit « (18) » : la police « k-sans-parentheses » réduit les parenthèses à rien.
+   light-dark(thème clair, thème sombre) */
+@font-face { font-family: "k-sans-parentheses"; src: local("Arial"); unicode-range: U+28-29; size-adjust: 0%; }
+html body.bodyforlist table.table-fiche-title {
+    & td.col-picto:has(> span.pictotitle) { width: 46px !important; }
+    & td.col-picto > span.pictotitle {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 36px !important;
+        height: 36px;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 10px;
+        background: var(--lav) !important;
+        color: light-dark(var(--violet), #b9a3dc) !important;
+        font-size: 17px !important;
+        line-height: 1 !important;
+    }
+    & .titre:has(> .print-barre-liste) {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 10px;
+    }
+    & .print-barre-liste {
+        color: light-dark(var(--violet), #cdbdea) !important;
+        font: 800 20px/1.2 var(--font) !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+    }
+    /* Total */
+    & .totalnboflines.totalnboflines {
+        margin: 0 !important;
+        padding: 0 11px;
+        border-radius: 999px;
+        background: var(--violet-btn);
+        color: #ffffff !important;
+        opacity: 1 !important;
+        font: 700 13.5px/24px "k-sans-parentheses", var(--font) !important;
+        letter-spacing: 0;
+        font-variant-numeric: tabular-nums;
+    }
+    /* Export CSV */
+    & a.export {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-sizing: border-box;
+        height: 26px;
+        padding: 0 11px 0 8px;
+        border: 1px solid light-dark(#ddd2ee, #4a4260);
+        border-radius: 999px;
+        background: var(--card);
+        transition: background 0.18s ease;
+        &:hover { background: var(--lav); }
+        &::after {
+            content: "Exporter";
+            color: light-dark(var(--violet), #cdbdea);
+            font: 600 12.5px/1 var(--font);
+            letter-spacing: 0;
+            text-transform: none;
+        }
+        & img {
+            width: 16px !important;
+            height: 16px !important;
+            margin: 0 !important;
+        }
     }
 }
 
