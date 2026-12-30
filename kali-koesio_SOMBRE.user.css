@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - mode sombre
 @namespace    koesio
-@version      2.9.1
+@version      2.9.2
 @description  Calque sombre à activer EN PLUS du thème Kali Koesio (désactiver Dark Reader sur Kali)
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_SOMBRE.user.css
@@ -366,6 +366,10 @@ html:root {
         & .messaging-title, & .messaging-title *:not([class*="fa"]):not([class*="picto"]):not([class*="icon"]) { color: #dedede !important; }
         & .messaging-title :is([class*="lock"], [class*="picto"], [class*="fa-"]) { color: #f4bf71 !important; }
     }
+    /* Date et heure à droite, « Contact concerné », titre « Événements sur le ticket » : Dolibarr les écrit
+       en couleur foncée. Sans !important exprès : les bandeaux du parcours gardent leurs couleurs. */
+    & body ul.timeline > li > .timeline-item > :is(.time, .timeline-footer) { color: #b9bec8; }
+    & body table.table-fiche-title div.titre { color: #b49ad3; }
     & body ul.timeline > li {
         & > :is(span.fas, span.fa) {
             border: 2px solid #333333 !important;
