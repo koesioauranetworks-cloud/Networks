@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.29.2
+@version      7.29.7
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -706,6 +706,44 @@ html body.bodyforlist table.table-fiche-title {
     }
 }
 
+/* ===== Boutons de page (en haut à droite des listes) : nombre par page, n° de page, flèches, vues, « + » ===== */
+html body.bodyforlist table.table-fiche-title .pagination {
+    --bp-bd: light-dark(#ddd2ee, #4a4260);
+    --bp-c: light-dark(var(--violet), #cdbdea);
+    & .paginationcombolimit .select2-selection, & input.pageplusone {
+        height: 30px !important;
+        box-sizing: border-box;
+        border: 1px solid var(--bp-bd) !important;
+        border-radius: 999px !important;
+        background: var(--card) !important;
+        color: var(--bp-c) !important;
+        font-weight: 600 !important;
+    }
+    & .select2-selection__rendered, & .paginationlastpage a { color: var(--bp-c) !important; font-weight: 600; }
+    & a:is(.paginationnext, .paginationprevious), & .paginationafterarrows a.btnTitle {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: auto;
+        min-width: 0 !important;
+        height: 30px !important;
+        padding: 0 14px !important;
+        border: 1px solid var(--bp-bd) !important;
+        border-radius: 999px !important;
+        background: var(--card) !important;
+        transition: background 0.18s ease;
+    }
+    & a:is(.paginationnext, .paginationprevious) { width: 30px; padding: 0 !important; }
+    & a:is(.paginationnext, .paginationprevious, .btnTitle), & a:is(.paginationnext, .paginationprevious, .btnTitle) * { color: var(--bp-c) !important; }
+    & a:is(.paginationnext, .paginationprevious, .btnTitle):hover { background: var(--lav) !important; }
+    /* Vue choisie et « + » : violet plein */
+    & a.btnTitle:is(.btnTitleSelected, .btnTitlePlus) { background: var(--violet-btn) !important; border-color: var(--violet-btn) !important; }
+    & a.btnTitle.btnTitlePlus:hover { background: var(--violet-btn-hover) !important; }
+    & a.btnTitle:is(.btnTitleSelected, .btnTitlePlus) * { color: #ffffff !important; }
+    & a.btnTitle .btnTitle-icon { padding: 0 !important; font-size: 15px !important; }
+}
+
 /* ===== Type de ticket : étiquette devant la référence =====
    INC = Support - Incident, ASS = Support - Assistance, MAINT = Maintenance, AUTRE = le reste.
    On lit le libellé du type (« Support - Incident ») : le code caché (INC) est effacé
@@ -1166,6 +1204,53 @@ html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_ti
 /* Aucun ticket trouvé : pas de place réservée ni de message */
 html body.mod-ticket.page-list .div-table-responsive table.liste:has(> tbody > tr:last-child > td[colspan]:only-child) { margin-top: 0 !important; }
 html body.mod-ticket.page-list .div-table-responsive:has(> div > table.liste > tbody > tr:last-child > td[colspan]:only-child)::before { display: none; }
+
+/* ===== En-tête figé : filtres et noms de colonnes restent en haut quand on descend =====
+   49px = barre du haut (50px) moins 1px ; 69px = hauteur de la ligne des filtres (tickets).
+   Les lignes rouges se chevauchent un peu (ombres de 3px) : sinon, selon le zoom, un trait clair passe entre elles.
+   Autres listes : seulement les noms de colonnes (la ligne des filtres n'a pas la même hauteur partout).
+   « overflow: auto clip » : le tableau défile encore de gauche à droite, mais plus de haut en bas.
+   Navigateur trop ancien : ce bloc est ignoré, la liste reste comme avant.
+   Une ligne figée devient le repère des zones à cliquer des cartes : elles sont donc remontées de --recul
+   (la marge réservée aux cartes, la même que « margin-top » dans la partie 5). */
+@supports named-feature(single-axis-scroll-container) {
+@media screen and (min-width: 1000px) and (min-height: 500px) {
+    html body.bodyforlist .div-table-responsive:has(> table.liste, > * > table.liste) { overflow: auto clip !important; }
+    html body.bodyforlist .div-table-responsive table.liste tr.liste_titre:not(.liste_titre_filter) {
+        position: sticky;
+        top: 49px;
+        z-index: 30;
+        box-shadow: 0 4px 8px -2px rgba(40, 20, 60, 0.28);
+    }
+    html body.mod-ticket.page-list .div-table-responsive.div-table-responsive table.liste {
+        --recul: calc(round(up, var(--total) / var(--cols), 1) * (var(--card-h) + var(--gap)) + var(--gap) + var(--note-h));
+        & tr.liste_titre_filter { position: sticky; top: 49px; z-index: 31; height: 69px; box-shadow: 0 3px 0 var(--head); }
+        & tr.liste_titre:not(.liste_titre_filter) { top: 118px; box-shadow: 0 -3px 0 var(--head), 0 4px 8px -2px rgba(40, 20, 60, 0.28); }
+        & :is(tr.liste_titre_filter > td:nth-child(-n+12), tr.liste_titre:not(.liste_titre_filter) > :first-child)::after {
+            left: calc(var(--col) * 100cqi / var(--cols) + var(--gap) / 2);
+            top: calc(var(--note-h) + var(--gap) + var(--row) * (var(--card-h) + var(--gap)) - var(--recul));
+        }
+        & tr.liste_titre_filter > td:nth-child(-n+12)::after { width: calc((100cqi / var(--cols) - var(--gap)) * min(1, var(--on, 0)) * min(1, max(var(--filtre) - 1 - var(--i), var(--i) + 1 - var(--filtre)))); }
+        & tr.liste_titre:not(.liste_titre_filter) > :first-child::after {
+            top: calc(var(--note-h) + var(--gap) + var(--row) * (var(--card-h) + var(--gap)) - var(--recul) - 69px);
+            width: calc((100cqi / var(--cols) - var(--gap)) * min(1, var(--filtre)));
+        }
+    }
+    /* Infobulles : elles passent DERRIÈRE l'en-tête figé quand on descend.
+       Souris sur l'en-tête (ou le menu de gauche) : c'est lui qui recule, son infobulle reste devant. */
+    html body.bodyforlist .ui-tooltip { z-index: 25 !important; }
+    html body.bodyforlist :is(#id-top:hover, .ui-dialog:not([style*="display: none"])) ~ .ui-tooltip { z-index: 9999 !important; }
+    html body.bodyforlist .side-nav:hover { z-index: 24; }
+    html body.bodyforlist .div-table-responsive table.liste tr.liste_titre:not(.liste_titre_filter):hover { z-index: 24; }
+    html body.bodyforlist .div-table-responsive table.liste tr.liste_titre_filter:hover + tr.liste_titre:not(.liste_titre_filter) { z-index: 23; }
+    html body.mod-ticket.page-list .div-table-responsive.div-table-responsive table.liste tr.liste_titre_filter:hover { z-index: 24; }
+    /* Vue « impression » : pas de barre du haut, filtres repliés → seulement les noms de colonnes */
+    html body.page-list form > input[name="optioncss"][value="print"] ~ * table.liste.liste.liste.liste {
+        & tr.liste_titre_filter { position: static; height: auto; box-shadow: none; }
+        & tr.liste_titre:not(.liste_titre_filter) { top: 0; }
+    }
+}
+}
 
 /* =====================================================================
    6. BADGES DE STATUT
