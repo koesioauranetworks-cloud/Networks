@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Kali Koesio - thème + Rep client "rouge"
 @namespace    koesio
-@version      7.25
+@version      7.26
 @description  Thème gris et violet pour Kali
 @author       Koesio
 @updateURL    https://raw.githubusercontent.com/koesioauranetworks-cloud/Networks/refs/heads/main/kali-koesio_ROUGE.user.css
@@ -867,6 +867,7 @@ table.liste tr.liste_titre_filter {
      3. « Les cartes » : ligne nth-child(12) → --label (et --c, la couleur)
      4. Liste des statuts connus (Ctrl+H, 2 endroits) :
         .badge-status6, .badge-status7  →  .badge-status505, .badge-status7
+     5. « Cliquer sur une carte » : ligne --filtre: 12 → remplacer .badge-status6 et le nom
    Pour AJOUTER une carte : demander à Claude avec la classe et le titre.
    ===================================================================== */
 
@@ -915,7 +916,7 @@ html body.mod-ticket.page-list .div-table-responsive {
 
     /* Petit message au-dessus des cartes */
     &::before {
-        content: "ⓘ  Compteurs calculés uniquement sur les tickets affichés sur cette page (selon les filtres et le nombre de lignes par page)";
+        content: "ⓘ  Compteurs calculés uniquement sur les tickets affichés sur cette page (selon les filtres et le nombre de lignes par page). Cliquer sur une carte pour ne voir que ses tickets.";
         position: absolute;
         top: 2px;
         left: 4px;
@@ -1016,6 +1017,70 @@ html body.mod-ticket.page-list .div-table-responsive {
         }
     }
 }
+
+/* ===== Cliquer sur une carte : n'afficher que les tickets de cet état =====
+   Recliquer sur la carte (ou recharger la page) : tout revient. Seuls les tickets déjà affichés sur la page
+   sont triés ; les compteurs ne changent pas. Les cartes à 0 ne sont pas cliquables.
+   Principe, sans JavaScript : --filtre = numéro de la carte. Il change pendant l'appui, puis une transition
+   dont le délai est immense (9999999 s) l'empêche de revenir à 0.
+   Les zones à cliquer appartiennent à la ligne des filtres : celles des tickets surligneraient une ligne.
+   Un ticket coché reste toujours visible, et « tout cocher » est bloqué tant qu'un filtre est actif :
+   on ne peut pas agir sur des tickets cachés. Vue « impression » : cartes non cliquables. */
+@property --filtre { syntax: "<integer>"; inherits: true; initial-value: 0; }
+html body.mod-ticket.page-list .div-table-responsive {
+    transition: --filtre 0s 9999999s;
+    & table.liste tr.liste_titre_filter > td {
+        &:nth-child(-n+12) { pointer-events: none; }   /* le rouge vide entre les filtres ne déclenche rien */
+        &:nth-child(-n+12)::after { z-index: 22; width: calc((100% / var(--cols) - var(--gap)) * min(1, var(--on, 0)) * min(1, max(var(--filtre) - 1 - var(--i), var(--i) + 1 - var(--filtre)))); }
+    }
+    /* Carte choisie : contour violet, et zone pour l'annuler (elle appartient à la 1re case des titres) */
+    & table.liste tr.liste_titre:not(.liste_titre_filter) > :first-child::after { --i: calc(var(--filtre) - 1); z-index: 23; width: calc((100% / var(--cols) - var(--gap)) * min(1, var(--filtre))); outline: calc(3px * min(1, var(--filtre))) solid var(--violet-btn); }
+    & :is(table.liste tr.liste_titre_filter > td:nth-child(-n+12), table.liste tr.liste_titre:not(.liste_titre_filter) > :first-child)::after {
+        content: "";
+        position: absolute;
+        --col: mod(var(--i), var(--cols));
+        --row: round(down, var(--i) / var(--cols), 1);
+        left: calc(var(--col) * 100% / var(--cols) + var(--gap) / 2);
+        top: calc(var(--note-h) + var(--gap) + var(--row) * (var(--card-h) + var(--gap)));
+        height: var(--card-h);
+        border-radius: 10px;
+        pointer-events: auto;
+        cursor: pointer;
+    }
+}
+:where(body.mod-ticket.page-list tr.liste_titre_filter > td > *) { pointer-events: auto; }   /* les filtres restent cliquables */
+html body form > input[name="optioncss"][value="print"] ~ * table.liste :is(tr.liste_titre_filter > td, tr.liste_titre > :first-child)::after { content: none !important; }
+html body form > input[name="optioncss"][value="print"] ~ .div-table-responsive.div-table-responsive.div-table-responsive.div-table-responsive::before { content: "ⓘ  Compteurs calculés uniquement sur les tickets affichés sur cette page (selon les filtres et le nombre de lignes par page)"; }
+html body.mod-ticket.page-list .div-table-responsive:has(table.liste tr.liste_titre:not(.liste_titre_filter) > :first-child:active):not(:has(table.liste tr.liste_titre:not(.liste_titre_filter) > :first-child > :active)) { --filtre: 0; transition: none; }
+@container not style(--filtre: 0) {
+    html body.mod-ticket.page-list .div-table-responsive #checkforselects { pointer-events: none; opacity: 0.3; }
+    html body.mod-ticket.page-list .div-table-responsive::before { color: var(--violet-btn) !important; font-weight: 700 !important; }
+}
+/* Une ligne par carte : l'appui, puis les tickets à cacher et le message */
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(1) { --i: 0; --on: var(--s1, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(1):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 1; transition: none; } }
+@container style(--filtre: 1) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Non lu » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status0, .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(2) { --i: 1; --on: var(--s2, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(2):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 2; transition: none; } }
+@container style(--filtre: 2) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Lu » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status1, .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(3) { --i: 2; --on: var(--s3, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(3):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 3; transition: none; } }
+@container style(--filtre: 3) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Prise en charge » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status2, .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(4) { --i: 3; --on: var(--s4, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(4):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 4; transition: none; } }
+@container style(--filtre: 4) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « En cours » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status4, .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(5) { --i: 4; --on: var(--s5, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(5):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 5; transition: none; } }
+@container style(--filtre: 5) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Attente client » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status3[title="Attente retour client"], .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(6) { --i: 5; --on: var(--s6, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(6):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 6; transition: none; } }
+@container style(--filtre: 6) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Attente tiers » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status7, .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(7) { --i: 6; --on: var(--s7, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(7):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 7; transition: none; } }
+@container style(--filtre: 7) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Réponse client » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status501, .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(8) { --i: 7; --on: var(--s8, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(8):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 8; transition: none; } }
+@container style(--filtre: 8) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Réponse tiers » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(:is(.badge-status502, .badge[title="Réponse tiers"]), .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(9) { --i: 8; --on: var(--s9, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(9):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 9; transition: none; } }
+@container style(--filtre: 9) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Escaladé » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status503, .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(10) { --i: 9; --on: var(--s10, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(10):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 10; transition: none; } }
+@container style(--filtre: 10) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Retour escalade » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status504, .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(11) { --i: 10; --on: var(--s11, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(11):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 11; transition: none; } }
+@container style(--filtre: 11) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Résolu » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status3[title="Résolu"], .checkforselect:checked)) { visibility: collapse; } } }
+html body.mod-ticket.page-list .div-table-responsive { & table.liste tr.liste_titre_filter > td:nth-child(12) { --i: 11; --on: var(--s12, 0); } &:has(table.liste tr.liste_titre_filter > td:nth-child(12):active):not(:has(table.liste tr.liste_titre_filter > td > :active)) { --filtre: 12; transition: none; } }
+@container style(--filtre: 12) { html body.mod-ticket.page-list .div-table-responsive { &::before { content: "▶  Filtre « Clôturé » : les autres tickets de la page sont cachés. Recliquer sur la carte pour tout revoir." !important; } & table.liste tr.oddeven:not(:has(.badge-status6, .checkforselect:checked)) { visibility: collapse; } } }
 
 /* Aucun ticket trouvé : pas de place réservée ni de message */
 html body.mod-ticket.page-list .div-table-responsive table.liste:has(> tbody > tr:last-child > td[colspan]:only-child) { margin-top: 0 !important; }
